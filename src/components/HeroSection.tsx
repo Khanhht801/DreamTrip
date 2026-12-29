@@ -1,8 +1,7 @@
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
-import { motion, useScroll, useSpring, useTransform } from 'motion/react';
+import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
 import { getLenisInstance, smoothScrollTo } from '../lib/smoothScroll';
-import BlurText from './BlurText';
 import ClosingSection from './ClosingSection';
 import ComposeCrossingSection from './ComposeCrossingSection';
 import ConsultationSection from './ConsultationSection';
@@ -28,9 +27,22 @@ export default function HeroSection() {
   const [activeSection, setActiveSection] = useState<NavSection>('home');
   const [modal, setModal] = useState<ActiveModal>(null);
   const [videoFailed, setVideoFailed] = useState(false);
+  const [videoReady, setVideoReady] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
+  const showVideo = !videoFailed && !prefersReducedMotion;
 
   const heroSectionRef = useRef<HTMLElement>(null);
   const heroVideoRef = useRef<HTMLVideoElement>(null);
+  const videoStartedRef = useRef(false);
+
+  // An unreachable media host must not leave the browser loading indefinitely.
+  useEffect(() => {
+    if (!showVideo) return;
+    const timeout = window.setTimeout(() => {
+      if (!videoStartedRef.current) setVideoFailed(true);
+    }, 8000);
+    return () => window.clearTimeout(timeout);
+  }, [showVideo]);
 
   const { scrollYProgress } = useScroll();
   const progressScaleX = useSpring(scrollYProgress, {
@@ -68,7 +80,7 @@ export default function HeroSection() {
 
     observer.observe(heroEl);
     return () => observer.disconnect();
-  }, [videoFailed]);
+  }, [showVideo]);
 
   // Freeze smooth page scroll while a modal dialog is open
   useEffect(() => {
@@ -125,27 +137,31 @@ export default function HeroSection() {
         className="relative min-h-screen w-full overflow-hidden bg-background flex flex-col"
       >
         {/* Background video and resilient poster fallback (z-0) */}
-        {!videoFailed ? (
+        <img
+          src={HERO_POSTER_URL}
+          alt=""
+          fetchPriority="high"
+          className="absolute inset-0 w-full h-full object-cover z-0"
+        />
+        {showVideo && (
           <video
             ref={heroVideoRef}
-            className="absolute inset-0 w-full h-full object-cover z-0 transform-gpu"
+            className={`absolute inset-0 w-full h-full object-cover z-0 transform-gpu ${videoReady ? 'opacity-100' : 'opacity-0'}`}
+            aria-hidden="true"
             autoPlay
             loop
             muted
             playsInline
-            preload="auto"
+            preload="metadata"
             poster={HERO_POSTER_URL}
             onError={() => setVideoFailed(true)}
+            onPlaying={() => {
+              videoStartedRef.current = true;
+              setVideoReady(true);
+            }}
           >
-            <source src={HERO_VIDEO_URL} type="video/mp4" />
+            <source src={HERO_VIDEO_URL} type="video/mp4" onError={() => setVideoFailed(true)} />
           </video>
-        ) : (
-          <img
-            src={HERO_POSTER_URL}
-            alt="Toàn cảnh thung lũng núi cao và tầng mây trắng từ trên không"
-            referrerPolicy="no-referrer"
-            className="absolute inset-0 w-full h-full object-cover z-0"
-          />
         )}
 
         {/* Subtle overlay on top of video + gentle bottom scrim for partner readability */}
@@ -167,11 +183,11 @@ export default function HeroSection() {
           {/* Hero Content (centered) with gentle GPU scroll glide */}
           <motion.main
             style={{ y: heroContentY, opacity: heroContentOpacity }}
-            className="flex-1 flex flex-col items-center justify-center text-center px-4 pt-24 will-change-transform"
+            className="hero-content-enter flex-1 flex flex-col items-center justify-center text-center px-4 pt-24 will-change-transform"
           >
             {/* a) Nhãn nhỏ */}
             <motion.div
-              initial={{ filter: 'blur(8px)', opacity: 0, y: 14 }}
+              initial={false}
               animate={{ filter: 'blur(0px)', opacity: 1, y: 0 }}
               transition={{ duration: 0.9, delay: 0.08, ease: 'easeOut' }}
               className="liquid-glass rounded-full px-1 py-1 mb-4 inline-flex items-center gap-2.5"
@@ -185,19 +201,15 @@ export default function HeroSection() {
             </motion.div>
 
             {/* b) Tiêu đề chính (Playfair Display — nới leading và tracking để dấu tiếng Việt thanh thoát) */}
-            <BlurText
-              text="Vượt Qua Tầng Mây Chạm Tới Những Miền Bình Yên"
+            <h1
               className="text-4xl sm:text-6xl md:text-7xl lg:text-[4.65rem] font-heading italic font-medium text-foreground leading-[1.12] max-w-4xl justify-center tracking-[-0.02em]"
-              delay={95}
-              animateBy="words"
-              direction="bottom"
-              stepDuration={0.55}
-              easing="easeOut"
-            />
+            >
+              Vượt Qua Tầng Mây Chạm Tới Những Miền Bình Yên
+            </h1>
 
             {/* c) Mô tả ngắn */}
             <motion.p
-              initial={{ filter: 'blur(10px)', opacity: 0, y: 20 }}
+              initial={false}
               animate={{ filter: 'blur(0px)', opacity: 1, y: 0 }}
               transition={{ duration: 1.05, delay: 0.55, ease: 'easeOut' }}
               className="mt-4 text-sm md:text-base text-white/95 max-w-2xl font-body font-light leading-relaxed"
@@ -209,7 +221,7 @@ export default function HeroSection() {
 
             {/* d) 2 nút hành động chính */}
             <motion.div
-              initial={{ filter: 'blur(10px)', opacity: 0, y: 20 }}
+              initial={false}
               animate={{ filter: 'blur(0px)', opacity: 1, y: 0 }}
               transition={{ duration: 1.05, delay: 0.75, ease: 'easeOut' }}
               className="flex flex-wrap items-center justify-center gap-3.5 sm:gap-5 mt-6"
@@ -237,7 +249,7 @@ export default function HeroSection() {
           {/* Thanh đối tác ở cuối Hero */}
           <footer className="flex flex-col items-center gap-4 pb-8 px-4">
             <motion.div
-              initial={{ opacity: 0, y: 12 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, delay: 0.85, ease: 'easeOut' }}
               className="liquid-glass rounded-full px-4 py-1 text-xs font-medium text-white font-body"
@@ -252,7 +264,7 @@ export default function HeroSection() {
               {PARTNERS.map((partner, idx) => (
                 <motion.li
                   key={partner}
-                  initial={{ opacity: 0, y: 12, filter: 'blur(4px)' }}
+                  initial={false}
                   animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
                   transition={{
                     duration: 0.85,
