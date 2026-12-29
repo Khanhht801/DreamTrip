@@ -139,9 +139,14 @@ export default function HeroSection() {
 
             {/* b) Tiêu đề chính (Playfair Display — nới leading và tracking để dấu tiếng Việt thanh thoát) */}
             <h1
-              className="text-4xl sm:text-6xl md:text-7xl lg:text-[4.65rem] font-heading italic font-medium text-foreground leading-[1.12] max-w-4xl justify-center tracking-[-0.02em]"
+              className="w-full max-w-5xl font-heading italic text-foreground leading-[1.15] tracking-[-0.02em]"
             >
-              Khám phá Việt Nam theo cách của bạn
+              <span className="block whitespace-nowrap text-[clamp(1.75rem,6vw,4.65rem)] font-medium">
+                Khám phá Việt Nam
+              </span>
+              <strong className="mt-2 block whitespace-nowrap text-[clamp(1rem,4.5vw,3.3rem)] font-bold">
+                Mỗi hành trình, một câu chuyện
+              </strong>
             </h1>
 
             {/* c) Mô tả ngắn */}
