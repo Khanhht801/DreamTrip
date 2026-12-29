@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUpRight } from 'lucide-react';
+import { ArrowDown } from 'lucide-react';
 import { motion, useScroll, useSpring, useTransform } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
 import { getLenisInstance, smoothScrollTo } from '../lib/smoothScroll';
@@ -10,6 +10,7 @@ import DepartureLedgerSection from './DepartureLedgerSection';
 import ElevationAtlasSection from './ElevationAtlasSection';
 import ExperiencesSection from './ExperiencesSection';
 import HeroBackground from './HeroBackground';
+import HeroSearch from './HeroSearch';
 import JourneySection from './JourneySection';
 import MissionModals, { type ActiveModal } from './MissionModals';
 import Navbar, { type NavSection } from './Navbar';
@@ -155,31 +156,16 @@ export default function HeroSection() {
               và nhịp đi của bạn.
             </motion.p>
 
-            {/* d) 2 nút hành động chính */}
-            <motion.div
-              initial={false}
-              animate={{ filter: 'blur(0px)', opacity: 1, y: 0 }}
-              transition={{ duration: 1.05, delay: 0.75, ease: 'easeOut' }}
-              className="flex flex-wrap items-center justify-center gap-3.5 sm:gap-5 mt-6"
-            >
-              <button
-                type="button"
-                onClick={() => handleClaimSpot()}
-                className="liquid-glass-strong rounded-full px-6 py-2.5 text-sm font-medium text-foreground font-body inline-flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer transition-transform duration-150 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-              >
-                <span>Bắt đầu hành trình</span>
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </button>
+            <HeroSearch onSelectTour={handleClaimSpot} />
 
-              <button
-                type="button"
-                onClick={() => smoothScrollTo('#consultation')}
-                className="liquid-glass rounded-full px-6 py-2.5 text-sm font-medium text-foreground font-body inline-flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer transition-transform duration-150 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-              >
-                <span>Nhận tư vấn</span>
-                <ArrowDown className="h-4 w-4" aria-hidden="true" />
-              </button>
-            </motion.div>
+            <button
+              type="button"
+              onClick={() => smoothScrollTo('#consultation')}
+              className="mt-4 mb-8 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full px-3 text-sm font-medium text-white underline underline-offset-4 transition-colors hover:text-white/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+              <span>Nhận tư vấn</span>
+              <ArrowDown className="h-4 w-4" aria-hidden="true" />
+            </button>
           </motion.main>
 
           {/* Thanh đối tác ở cuối Hero */}
