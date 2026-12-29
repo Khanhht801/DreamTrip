@@ -63,17 +63,22 @@ export default function ConsultationSection() {
       return;
     }
 
-    if (!trimmedEmail && !trimmedPhone) {
-      setError('Vui lòng để lại email hoặc số điện thoại để chúng tôi liên hệ lại.');
+    if (!trimmedEmail) {
+      setError('Vui lòng nhập địa chỉ email của bạn.');
       return;
     }
 
-    if (trimmedEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
       setError('Vui lòng nhập địa chỉ email hợp lệ.');
       return;
     }
 
-    if (trimmedPhone && !/^[+\d][\d\s\-()]{6,}$/.test(trimmedPhone)) {
+    if (!trimmedPhone) {
+      setError('Vui lòng nhập số điện thoại của bạn.');
+      return;
+    }
+
+    if (!/^[+\d][\d\s\-()]{6,}$/.test(trimmedPhone)) {
       setError('Vui lòng nhập số điện thoại hợp lệ.');
       return;
     }
@@ -257,7 +262,7 @@ export default function ConsultationSection() {
                       Thông tin chuyến đi dự kiến
                     </h3>
                     <span className="text-xs font-body text-white/65">
-                      Cần email hoặc số điện thoại
+                      Các mục có dấu * là bắt buộc
                     </span>
                   </div>
 
@@ -273,6 +278,7 @@ export default function ConsultationSection() {
                         id="consult-name"
                         type="text"
                         autoComplete="name"
+                        required
                         value={fullName}
                         onChange={(e) => setFullName(e.target.value)}
                         placeholder="Nguyễn Minh Thư"
@@ -285,12 +291,13 @@ export default function ConsultationSection() {
                         htmlFor="consult-email"
                         className="block font-body text-xs font-medium text-white/85 mb-1.5"
                       >
-                        Địa chỉ email
+                        Địa chỉ email *
                       </label>
                       <input
                         id="consult-email"
                         type="email"
                         autoComplete="email"
+                        required
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="ban@email.com"
@@ -303,12 +310,13 @@ export default function ConsultationSection() {
                         htmlFor="consult-phone"
                         className="block font-body text-xs font-medium text-white/85 mb-1.5"
                       >
-                        Số điện thoại / Zalo
+                        Số điện thoại / Zalo *
                       </label>
                       <input
                         id="consult-phone"
                         type="tel"
                         autoComplete="tel"
+                        required
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="+84 912 345 678"
