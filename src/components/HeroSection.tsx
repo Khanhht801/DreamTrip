@@ -157,7 +157,9 @@ export default function HeroSection() {
               className="mt-4 text-sm md:text-base text-white/95 max-w-2xl font-body font-light leading-relaxed"
             >
               Từ cảnh quan Ninh Bình, bản làng Sa Pa đến di sản miền Trung và
-              biển đảo Phú Quốc. Chọn hành trình phù hợp với thời gian, sở thích
+              biển đảo Phú Quốc.
+              <br />
+              Chọn hành trình phù hợp với thời gian, sở thích
               và nhịp đi của bạn.
             </motion.p>
 
