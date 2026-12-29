@@ -2,7 +2,8 @@ import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { motion, useScroll, useSpring, useTransform } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
 import { getLenisInstance, smoothScrollTo } from '../lib/smoothScroll';
-import { CONTENT_NOTICE, IMAGE_NOTICE } from '../lib/tours';
+import { CONTENT_NOTICE } from '../lib/tours';
+import { DESTINATION_IMAGES } from '../lib/destinationImages';
 import ClosingSection from './ClosingSection';
 import ComposeCrossingSection from './ComposeCrossingSection';
 import ConsultationSection from './ConsultationSection';
@@ -18,9 +19,6 @@ import SeasonalCompassSection from './SeasonalCompassSection';
 import StoriesSection from './StoriesSection';
 import TourCollectionSection from './TourCollectionSection';
 import WorldsSection from './WorldsSection';
-
-const HERO_VIDEO_URL =
-  'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260306_115329_5e00c9c5-4d69-49b7-94c3-9c31c60bb644.mp4';
 
 const TRAVEL_THEMES = ['Di sản', 'Thiên nhiên', 'Biển đảo', 'Văn hóa', 'Nghỉ dưỡng'] as const;
 
@@ -98,10 +96,10 @@ export default function HeroSection() {
         id="home"
         className="relative min-h-screen w-full overflow-hidden bg-background flex flex-col"
       >
-        <HeroBackground videoUrl={HERO_VIDEO_URL} />
+        <HeroBackground image={DESTINATION_IMAGES.taXua.cover} />
 
         {/* Subtle overlay on top of video + gentle bottom scrim for partner readability */}
-        <div className="absolute inset-0 bg-black/5 z-0" aria-hidden="true" />
+        <div className="absolute inset-0 bg-black/30 z-0" aria-hidden="true" />
         <div
           className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-black/10 z-0 pointer-events-none"
           aria-hidden="true"
@@ -213,7 +211,7 @@ export default function HeroSection() {
                 </motion.li>
               ))}
             </ul>
-            <p className="max-w-3xl text-center text-xs text-white/85 font-body leading-relaxed">{CONTENT_NOTICE} {IMAGE_NOTICE}</p>
+            <p className="max-w-3xl text-center text-xs text-white/85 font-body leading-relaxed">{CONTENT_NOTICE}</p>
           </footer>
         </div>
       </section>
@@ -257,7 +255,6 @@ export default function HeroSection() {
       {/* Interactive Modals triggered by user clicks */}
       <MissionModals
         modal={modal}
-        videoUrl={HERO_VIDEO_URL}
         onClose={handleCloseModal}
         onOpenClaim={() => handleClaimSpot()}
       />

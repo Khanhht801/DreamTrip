@@ -36,5 +36,18 @@ Ví dụ: `ta-xua/cover.jpg` có đường dẫn trên website là
 `/images/destinations/ta-xua/cover.jpg`.
 
 Các thư mục đã được tạo sẵn bằng file `.gitkeep`; có thể giữ nguyên file này.
-Chép ảnh vào chưa tự thay ảnh trên website. Sau khi có ảnh, cần cập nhật các
-đường dẫn sử dụng trong mã nguồn. Hiện website vẫn dùng bộ ảnh minh họa cũ.
+
+## Ảnh đang dùng trên website
+
+Đã kết nối 28 ảnh được cung cấp trong 14 thư mục, giữ nguyên tên file gốc.
+`src/lib/destinationImages.ts` quản lý đường dẫn, mô tả và vai trò ảnh bìa/ảnh
+chi tiết. Khi thêm hoặc đổi tên file, cập nhật manifest này để website dùng ảnh mới.
+
+- Các thẻ điểm đến và ảnh bìa tour dùng ảnh bìa tương ứng.
+- Tour liên tuyến có bộ ảnh của từng điểm dừng trong phần chi tiết tour.
+- Banner đầu trang dùng ảnh biển mây Tà Xùa.
+- Nền góc chia sẻ dùng ảnh phố Hà Nội; cuối trang dùng ảnh Hội An.
+- Ảnh điểm đến trong mục lưu trú mô tả cảnh quan, không xác nhận cơ sở lưu trú.
+
+Một số ảnh có kích thước nhỏ hơn khuyến nghị. Có thể thay bằng ảnh cùng nội
+dung ở độ phân giải cao hơn sau này, rồi cập nhật đường dẫn nếu tên file thay đổi.

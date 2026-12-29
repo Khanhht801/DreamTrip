@@ -1,9 +1,9 @@
-import IllustrationNote from './IllustrationNote';
 import { ArrowUpRight, Calendar, Compass, Footprints, Users } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useMemo, useState } from 'react';
 import { LUXURY_EASE, LUXURY_VIEWPORT } from '../lib/motionConfig';
 import { CONTENT_NOTICE, TOUR_LIST } from '../lib/tours';
+import TourPhotoGallery from './TourPhotoGallery';
 
 type TourDurationFilter = 'all' | 'short' | 'long';
 
@@ -86,7 +86,6 @@ export default function TourCollectionSection({
             <h2 className="font-heading italic font-medium text-3xl sm:text-5xl md:text-[3.35rem] text-foreground leading-[1.12] tracking-[-0.02em] text-balance">
               Khám phá Việt Nam theo nhịp riêng
             </h2>
-            <IllustrationNote />
           </div>
 
           <div
@@ -264,6 +263,8 @@ export default function TourCollectionSection({
               <p className="text-sm font-body font-light text-white/90 leading-relaxed">
                 {activeTour.summary}
               </p>
+
+              <TourPhotoGallery key={activeTour.id} photos={activeTour.photos} />
 
                   <div className="mt-5 pt-4 border-t border-white/15 grid grid-cols-2 sm:grid-cols-4 gap-4">
                     <div>

@@ -1,4 +1,3 @@
-import IllustrationNote from './IllustrationNote';
 import { ArrowUpRight } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useState } from 'react';
@@ -8,7 +7,7 @@ import { TOURS } from '../lib/tours';
 const WAYPOINTS = [TOURS.ninhBinh, TOURS.saPa, TOURS.phuQuoc, TOURS.daLat].map((tour) => ({
   id: tour.id, altitude: tour.duration, shortLabel: tour.region,
   zoneMeta: `Khởi hành từ ${tour.departurePoint} · ${tour.pace}`,
-  title: tour.region, stayLabel: 'Loại hình lưu trú tham khảo', description: tour.summary,
+  title: tour.region, stayLabel: 'Cảnh quan tại điểm đến', description: tour.summary,
   lodgingSpec: `${tour.stayName}. Cơ sở, hạng phòng và tiện nghi được xác nhận theo báo giá.`,
   culinaryRitual: 'Món ăn và thực đơn cần thống nhất theo nhu cầu, dị ứng và chế độ ăn của nhóm.',
   featuredRoutes: tour.title, recommendedTour: tour.title, ctaLabel: 'hành trình này',
@@ -47,7 +46,6 @@ export default function ElevationAtlasSection({
             <h2 className="font-heading italic font-medium text-3xl sm:text-5xl md:text-[3.35rem] text-foreground leading-[1.12] tracking-[-0.02em] text-balance max-w-2xl">
               Chọn không gian nghỉ phù hợp
             </h2>
-            <IllustrationNote />
           </div>
 
           <p className="text-sm md:text-base text-white/85 max-w-md font-body font-light leading-relaxed">

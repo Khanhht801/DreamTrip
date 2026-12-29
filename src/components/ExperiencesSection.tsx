@@ -1,9 +1,9 @@
-import IllustrationNote from './IllustrationNote';
 import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useState } from 'react';
 import { LUXURY_EASE, LUXURY_VIEWPORT } from '../lib/motionConfig';
 import { TOURS } from '../lib/tours';
+import { DESTINATION_IMAGES } from '../lib/destinationImages';
 
 interface DayMoment {
   id: string;
@@ -16,10 +16,10 @@ interface DayMoment {
 }
 
 const DAY_MOMENTS: DayMoment[] = [
-  { id: 'heritage', tabLabel: 'Di sản', timeMeta: 'Ninh Bình · Lịch trình gợi ý', title: 'Giữa núi đá vôi và dấu tích cố đô', description: TOURS.ninhBinh.summary, imageSrc: TOURS.ninhBinh.imageSrc, imageAlt: TOURS.ninhBinh.imageAlt },
-  { id: 'highlands', tabLabel: 'Bản làng', timeMeta: 'Sa Pa · Lịch trình gợi ý', title: 'Tìm hiểu đời sống vùng cao', description: TOURS.saPa.summary, imageSrc: TOURS.saPa.imageSrc, imageAlt: TOURS.saPa.imageAlt },
-  { id: 'coffee', tabLabel: 'Cà phê', timeMeta: 'Đà Lạt · Lịch trình gợi ý', title: 'Một khoảng nghỉ trên cao nguyên', description: TOURS.daLat.summary, imageSrc: TOURS.daLat.imageSrc, imageAlt: TOURS.daLat.imageAlt },
-  { id: 'island', tabLabel: 'Biển đảo', timeMeta: 'Phú Quốc · Lịch trình gợi ý', title: 'Thư giãn theo nhịp sống đảo', description: TOURS.phuQuoc.summary, imageSrc: TOURS.phuQuoc.imageSrc, imageAlt: TOURS.phuQuoc.imageAlt },
+  { id: 'heritage', tabLabel: 'Di sản', timeMeta: 'Ninh Bình · Lịch trình gợi ý', title: 'Giữa núi đá vôi và dấu tích cố đô', description: TOURS.ninhBinh.summary, imageSrc: DESTINATION_IMAGES.ninhBinh.detail.src, imageAlt: DESTINATION_IMAGES.ninhBinh.detail.alt },
+  { id: 'highlands', tabLabel: 'Bản làng', timeMeta: 'Sa Pa · Lịch trình gợi ý', title: 'Tìm hiểu đời sống vùng cao', description: TOURS.saPa.summary, imageSrc: DESTINATION_IMAGES.saPa.detail.src, imageAlt: DESTINATION_IMAGES.saPa.detail.alt },
+  { id: 'coffee', tabLabel: 'Cà phê', timeMeta: 'Đà Lạt · Lịch trình gợi ý', title: 'Một khoảng nghỉ trên cao nguyên', description: TOURS.daLat.summary, imageSrc: DESTINATION_IMAGES.daLat.detail.src, imageAlt: DESTINATION_IMAGES.daLat.detail.alt },
+  { id: 'island', tabLabel: 'Biển đảo', timeMeta: 'Phú Quốc · Lịch trình gợi ý', title: 'Thư giãn theo nhịp sống đảo', description: TOURS.phuQuoc.summary, imageSrc: DESTINATION_IMAGES.phuQuoc.detail.src, imageAlt: DESTINATION_IMAGES.phuQuoc.detail.alt },
 ];
 
 interface ExperiencesSectionProps {
@@ -61,7 +61,6 @@ export default function ExperiencesSection({
           <h2 className="font-heading italic font-medium text-3xl sm:text-5xl md:text-[3.35rem] text-foreground leading-[1.12] tracking-[-0.02em] text-balance max-w-2xl">
             Những trải nghiệm mang dấu ấn Việt Nam
           </h2>
-            <IllustrationNote />
           <p className="mt-3 text-sm md:text-base text-white/90 max-w-xl font-body font-light leading-relaxed">
             Chọn trải nghiệm gần với sở thích của bạn, từ di sản và bản làng
             đến văn hóa cà phê và những ngày nghỉ biển.

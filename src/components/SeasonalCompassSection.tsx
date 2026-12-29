@@ -1,4 +1,3 @@
-import IllustrationNote from './IllustrationNote';
 import { ArrowUpRight } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useState } from 'react';
@@ -48,7 +47,6 @@ export default function SeasonalCompassSection({
             <h2 className="font-heading italic font-medium text-3xl sm:text-5xl md:text-[3.35rem] text-foreground leading-[1.12] tracking-[-0.02em] text-balance">
               Chọn trải nghiệm bạn yêu thích
             </h2>
-            <IllustrationNote />
           </div>
 
           <div

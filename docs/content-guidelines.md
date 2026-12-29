@@ -34,8 +34,11 @@ Danh mục hiện có 9 lịch trình biên tập, chưa phải sản phẩm đ�
   chưa có nguồn đáng tin cậy theo địa điểm và thời điểm cụ thể.
 - Không công bố giá, số chỗ, ngày khởi hành, đối tác, đánh giá khách hàng hoặc
   tiện nghi lưu trú giả định. Trạng thái hiện tại: “Liên hệ tư vấn”, “Chưa mở bán”.
-- Các ảnh/video cũ chỉ là minh họa ý tưởng. Không gắn nhãn là ảnh chụp địa danh
-  Việt Nam; cần thay bằng ảnh đúng nơi, có quyền sử dụng trước khi mở bán.
+- Ảnh điểm đến lấy từ bộ 28 ảnh do người dùng cung cấp tại
+  `public/images/destinations/`, khai báo ở `src/lib/destinationImages.ts`.
+  Giữ nguyên ảnh gốc; dùng mô tả theo nội dung ảnh và địa điểm được cung cấp.
+  Không dùng ảnh cảnh quan làm bằng chứng xác nhận tiện nghi nơi lưu trú.
+  Các ảnh minh họa cũ trong `src/assets/images/` không còn được trang sử dụng.
 - Form hiện chỉ xem trước dữ liệu trong bộ nhớ trình duyệt, chưa gửi yêu cầu.
   Chỉ đổi nội dung sang gửi thành công sau khi có kết quả lưu từ hệ thống thật.
 

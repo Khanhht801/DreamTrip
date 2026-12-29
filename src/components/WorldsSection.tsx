@@ -1,9 +1,9 @@
-import IllustrationNote from './IllustrationNote';
 import { ArrowUpRight, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useMemo, useState } from 'react';
 import { LUXURY_EASE, LUXURY_VIEWPORT } from '../lib/motionConfig';
 import { TOURS } from '../lib/tours';
+import { DESTINATION_IMAGES } from '../lib/destinationImages';
 
 type HorizonCategory = 'all' | 'valleys' | 'lakes' | 'highlands';
 
@@ -51,7 +51,7 @@ const HORIZONS: HorizonWorld[] = [
     subtitle: 'Tìm hiểu nhịp sống ven sông và chợ nổi Cái Răng.',
     description: 'Cần Thơ là điểm dừng để tìm hiểu văn hóa sông nước, chợ nổi Cái Răng và nhịp sống quanh bến Ninh Kiều. Lịch đi thuyền cần được kiểm tra theo điều kiện vận hành và hoạt động thực tế.',
     elevation: 'Miền Nam', season: 'Theo điều kiện đường thủy', duration: `Tour liên tuyến · ${TOURS.mekong.duration}`,
-    imageSrc: TOURS.mekong.imageSrc, imageAlt: TOURS.mekong.imageAlt },
+    imageSrc: DESTINATION_IMAGES.canTho.cover.src, imageAlt: DESTINATION_IMAGES.canTho.cover.alt },
 ];
 
 const FILTERS: Array<{ id: HorizonCategory; label: string }> = [
@@ -108,7 +108,6 @@ export default function WorldsSection({ onClaimSpot }: WorldsSectionProps) {
             <h2 className="font-heading italic font-medium text-3xl sm:text-5xl md:text-[3.35rem] text-foreground leading-[1.12] tracking-[-0.02em] text-balance">
               Từ miền di sản đến biển đảo
             </h2>
-            <IllustrationNote />
           </div>
 
           <div

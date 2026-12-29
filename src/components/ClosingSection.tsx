@@ -3,14 +3,13 @@ import { motion } from 'motion/react';
 import { useState } from 'react';
 import { LUXURY_EASE, LUXURY_VIEWPORT } from '../lib/motionConfig';
 import { smoothScrollTo } from '../lib/smoothScroll';
-import { IMAGE_NOTICE } from '../lib/tours';
+import { DESTINATION_IMAGES } from '../lib/destinationImages';
 
 interface ClosingSectionProps {
   onClaimSpot: () => void;
 }
 
-const PREFOOTER_IMAGE =
-  '/src/assets/images/prefooter_lake_horizon_1796532468557.jpg';
+const PREFOOTER_IMAGE = DESTINATION_IMAGES.hoiAn.cover;
 
 const FOOTER_LINKS: Array<{ href: string; label: string }> = [
   { href: '#home', label: 'Trang chủ' },
@@ -51,8 +50,8 @@ export default function ClosingSection({ onClaimSpot }: ClosingSectionProps) {
         >
           {!backdropError ? (
             <img
-              src={PREFOOTER_IMAGE}
-              alt="Ảnh phong cảnh minh họa, không đại diện cho điểm đến Việt Nam cụ thể"
+              src={PREFOOTER_IMAGE.src}
+              alt={PREFOOTER_IMAGE.alt}
               loading="lazy"
               decoding="async"
               referrerPolicy="no-referrer"
@@ -186,7 +185,6 @@ export default function ClosingSection({ onClaimSpot }: ClosingSectionProps) {
             <span>© {new Date().getFullYear()} DreamTrip · Khám phá Việt Nam</span>
             <span>Lịch trình gợi ý · Chưa mở bán</span>
           </div>
-          <p className="mt-4 text-center text-xs text-white/75 font-body">{IMAGE_NOTICE}</p>
         </motion.footer>
       </div>
     </section>

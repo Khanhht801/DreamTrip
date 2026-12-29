@@ -2,6 +2,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useState } from 'react';
 import { LUXURY_EASE, LUXURY_VIEWPORT } from '../lib/motionConfig';
+import { DESTINATION_IMAGES } from '../lib/destinationImages';
 
 interface ReflectionStory {
   id: string;
@@ -17,7 +18,7 @@ const STORIES: ReflectionStory[] = [
   { id: 'planning', quote: 'Trước khi quyết định, hãy kiểm tra điểm khởi hành, dịch vụ bao gồm, phụ thu và phương án khi thời tiết thay đổi.', author: 'Chuẩn bị rõ ràng', role: 'Gợi ý từ DreamTrip', journey: 'Chủ động trước mỗi chuyến đi' },
 ];
 
-const BACKDROP_URL = '/src/assets/images/stories_sky_blossoms_1796532356178.jpg';
+const BACKDROP_URL = DESTINATION_IMAGES.haNoi.detail.src;
 
 export default function StoriesSection() {
   const [activeIndex, setActiveIndex] = useState(0);

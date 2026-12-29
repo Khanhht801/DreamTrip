@@ -1,9 +1,9 @@
-import IllustrationNote from './IllustrationNote';
 import { ArrowUpRight, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useState } from 'react';
 import { LUXURY_EASE, LUXURY_VIEWPORT } from '../lib/motionConfig';
 import { TOURS } from '../lib/tours';
+import { DESTINATION_IMAGES } from '../lib/destinationImages';
 
 interface SanctuaryFrame {
   id: string;
@@ -21,11 +21,11 @@ interface SanctuaryFrame {
 const SANCTUARY_FRAMES: SanctuaryFrame[] = [
   { id: 'da-lat', badge: 'Đà Lạt · Cao nguyên', title: 'Khoảng nghỉ giữa thiên nhiên',
     subtitle: 'Dành thời gian cho cà phê, cảnh quan và những buổi dạo bộ.', story: TOURS.daLat.summary,
-    coordinates: 'Lịch trình gợi ý · Đà Lạt', imageSrc: TOURS.daLat.imageSrc, imageAlt: TOURS.daLat.imageAlt,
+    coordinates: 'Lịch trình gợi ý · Đà Lạt', imageSrc: DESTINATION_IMAGES.daLat.detail.src, imageAlt: DESTINATION_IMAGES.daLat.detail.alt,
     colClass: 'md:col-span-7', aspectClass: 'aspect-[16/10]' },
   { id: 'sa-pa', badge: 'Sa Pa · Thung lũng và bản làng', title: 'Một nhịp đi gần gũi',
     subtitle: 'Khám phá cảnh quan và tìm hiểu đời sống địa phương.', story: TOURS.saPa.summary,
-    coordinates: 'Lịch trình gợi ý · Sa Pa', imageSrc: TOURS.saPa.imageSrc, imageAlt: TOURS.saPa.imageAlt,
+    coordinates: 'Lịch trình gợi ý · Sa Pa', imageSrc: DESTINATION_IMAGES.saPa.detail.src, imageAlt: DESTINATION_IMAGES.saPa.detail.alt,
     colClass: 'md:col-span-5 md:mt-6', aspectClass: 'aspect-[16/10] md:aspect-[4/3]' },
 ];
 
@@ -78,7 +78,6 @@ export default function SanctuarySection({ onClaimSpot }: SanctuarySectionProps)
           <h2 className="font-heading italic font-medium text-3xl sm:text-5xl md:text-[3.4rem] text-foreground leading-[1.12] tracking-[-0.02em] max-w-3xl text-balance">
             Mỗi miền đất, một cách cảm nhận.
           </h2>
-            <IllustrationNote />
 
           <p className="mt-4 text-sm md:text-base text-white/90 max-w-xl font-body font-light leading-relaxed">
             Từ thung lũng vùng cao đến phố cổ và biển đảo, DreamTrip gợi ý

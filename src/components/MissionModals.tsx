@@ -1,18 +1,16 @@
-import { ArrowUpRight, Check, Pause, Play, Volume2, VolumeX, X } from 'lucide-react';
+import { ArrowUpRight, Check, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
-import { type FormEvent, useEffect, useRef, useState } from 'react';
-import { FORM_NOTICE, IMAGE_NOTICE, TOUR_LIST, TOUR_OPTIONS, TOURS } from '../lib/tours';
+import { type FormEvent, useEffect, useState } from 'react';
+import { FORM_NOTICE, TOUR_LIST, TOUR_OPTIONS, TOURS } from '../lib/tours';
 import type { NavSection } from './Navbar';
 
 export type ActiveModal =
   | null
   | { type: 'claim'; preselectedVoyage?: string }
-  | { type: 'liftoff' }
   | { type: 'info'; section: Exclude<NavSection, 'home'> };
 
 interface MissionModalsProps {
   modal: ActiveModal;
-  videoUrl: string;
   onClose: () => void;
   onOpenClaim: () => void;
 }
@@ -38,7 +36,6 @@ const SECTION_DETAILS: Record<Exclude<NavSection, 'home'>, {
 
 export default function MissionModals({
   modal,
-  videoUrl,
   onClose,
   onOpenClaim,
 }: MissionModalsProps) {
@@ -48,10 +45,6 @@ export default function MissionModals({
   const [email, setEmail] = useState('');
   const [error, setError] = useState('');
   const [submitted, setSubmitted] = useState(false);
-
-  const modalVideoRef = useRef<HTMLVideoElement>(null);
-  const [isPlaying, setIsPlaying] = useState(true);
-  const [isMuted, setIsMuted] = useState(true);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -64,10 +57,6 @@ export default function MissionModals({
   }, [modal, onClose]);
 
   useEffect(() => {
-    if (modal?.type === 'liftoff') {
-      setIsPlaying(true);
-      setIsMuted(true);
-    }
     if (modal?.type === 'claim') {
       setSubmitted(false);
       setError('');
@@ -99,25 +88,6 @@ export default function MissionModals({
     onClose();
   };
 
-  const togglePlay = () => {
-    const video = modalVideoRef.current;
-    if (!video) return;
-    if (video.paused) {
-      void video.play();
-      setIsPlaying(true);
-    } else {
-      video.pause();
-      setIsPlaying(false);
-    }
-  };
-
-  const toggleMute = () => {
-    const video = modalVideoRef.current;
-    if (!video) return;
-    video.muted = !video.muted;
-    setIsMuted(video.muted);
-  };
-
   return (
     <AnimatePresence>
       {modal && (
@@ -132,93 +102,6 @@ export default function MissionModals({
           role="dialog"
           aria-modal="true"
         >
-          {modal.type === 'liftoff' && (
-            <motion.div
-              initial={{ opacity: 0, scale: 0.96, y: 12 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.96, y: 12 }}
-              transition={{ duration: 0.35, ease: 'easeOut' }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-5xl rounded-3xl overflow-hidden bg-slate-950 border border-white/20 shadow-2xl"
-            >
-              <div className="flex items-center justify-between px-6 py-4 border-b border-white/15 bg-slate-950/90">
-                <div>
-                  <h2 className="font-heading italic text-2xl text-white">
-                    Cảm hứng cho những chuyến đi
-                  </h2>
-                  <p className="font-body text-xs text-white/70">
-                    {IMAGE_NOTICE}
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={resetAndClose}
-                  aria-label="Đóng video"
-                  className="h-10 w-10 rounded-full flex items-center justify-center text-white/80 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
-                >
-                  <X className="h-5 w-5" />
-                </button>
-              </div>
-
-              <div className="relative aspect-video w-full bg-black">
-                <video
-                  ref={modalVideoRef}
-                  src={videoUrl}
-                  autoPlay
-                  loop
-                  muted={isMuted}
-                  playsInline
-                  className="w-full h-full object-cover"
-                />
-                <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={togglePlay}
-                      className="bg-slate-950/80 backdrop-blur-md border border-white/20 text-white rounded-full px-4 py-2 text-xs font-medium font-body inline-flex items-center gap-2 cursor-pointer hover:bg-slate-900 transition-colors"
-                    >
-                      {isPlaying ? (
-                        <>
-                          <Pause className="h-3.5 w-3.5" />
-                          <span>Tạm dừng</span>
-                        </>
-                      ) : (
-                        <>
-                          <Play className="h-3.5 w-3.5 fill-current" />
-                          <span>Phát</span>
-                        </>
-                      )}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={toggleMute}
-                      aria-label={isMuted ? 'Bật âm thanh' : 'Tắt âm thanh'}
-                      className="bg-slate-950/80 backdrop-blur-md border border-white/20 text-white rounded-full p-2 cursor-pointer hover:bg-slate-900 transition-colors"
-                    >
-                      {isMuted ? (
-                        <VolumeX className="h-4 w-4" />
-                      ) : (
-                        <Volume2 className="h-4 w-4" />
-                      )}
-                    </button>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() => {
-                      resetAndClose();
-                      onOpenClaim();
-                    }}
-                    className="bg-white text-black rounded-full px-4 py-2 text-xs font-medium font-body inline-flex items-center gap-1.5 cursor-pointer hover:bg-white/90 transition-colors"
-                  >
-                    <span>Tìm hiểu tour</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" />
-                  </button>
-                </div>
-              </div>
-            </motion.div>
-          )}
-
           {modal.type === 'info' && (
             <motion.div
               initial={{ opacity: 0, scale: 0.96, y: 12 }}
