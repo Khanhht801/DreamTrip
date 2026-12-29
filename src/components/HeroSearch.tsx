@@ -25,14 +25,14 @@ export default function HeroSearch({ onSelectTour }: HeroSearchProps) {
   };
 
   return (
-    <div className="mt-6 w-full max-w-3xl text-left font-body">
+    <div className="mt-6 w-full max-w-xl text-left font-body">
       <form
         role="search"
         aria-label="Tìm kiếm hành trình"
         onSubmit={handleSubmit}
-        className="liquid-glass-strong flex min-h-16 items-center gap-2 rounded-full border border-white/65 p-2 pl-4 sm:min-h-[72px] sm:gap-4 sm:pl-7 focus-within:ring-2 focus-within:ring-white/70 focus-within:ring-offset-2 focus-within:ring-offset-transparent"
+        className="liquid-glass-strong flex min-h-12 items-center gap-2 rounded-full border border-white/65 p-1.5 pl-4 sm:gap-3 sm:pl-5 focus-within:ring-2 focus-within:ring-white/70 focus-within:ring-offset-2 focus-within:ring-offset-transparent"
       >
-        <Search className="h-5 w-5 shrink-0 text-white sm:h-7 sm:w-7" aria-hidden="true" />
+        <Search className="h-5 w-5 shrink-0 text-white" aria-hidden="true" />
         <label htmlFor="hero-destination" className="sr-only">Bạn muốn đi đâu?</label>
         <input
           id="hero-destination"
@@ -45,14 +45,14 @@ export default function HeroSearch({ onSelectTour }: HeroSearchProps) {
           }}
           placeholder="Bạn muốn đi đâu?"
           autoComplete="off"
-          className="min-w-0 flex-1 bg-transparent py-2 text-base text-white outline-none placeholder:text-white/95 sm:text-xl"
+          className="min-w-0 flex-1 bg-transparent py-1.5 text-base text-white outline-none placeholder:text-white/95"
         />
         <button
           type="submit"
-          className="inline-flex min-h-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-slate-900 shadow-sm transition-colors hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:min-h-12 sm:px-6 sm:text-lg"
+          className="inline-flex min-h-9 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-full bg-white px-4 py-1.5 text-sm font-semibold text-slate-900 shadow-sm transition-colors hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         >
           Tìm kiếm
-          <ArrowRight className="hidden h-5 w-5 sm:block" aria-hidden="true" />
+          <ArrowRight className="hidden h-4 w-4 sm:block" aria-hidden="true" />
         </button>
       </form>
 
