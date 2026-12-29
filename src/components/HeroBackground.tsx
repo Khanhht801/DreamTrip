@@ -3,10 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 
 type VideoState = 'loading' | 'ready' | 'fallback';
 
-export default function HeroBackground({ videoUrl, mobileVideoUrl }: {
-  videoUrl: string;
-  mobileVideoUrl: string;
-}) {
+export default function HeroBackground({ videoUrl }: { videoUrl: string }) {
   const [state, setState] = useState<VideoState>('loading');
   const [visible, setVisible] = useState(true);
   const reducedMotion = useReducedMotion();
@@ -39,12 +36,6 @@ export default function HeroBackground({ videoUrl, mobileVideoUrl }: {
     });
   }, [showVideo, visible]);
 
-  useEffect(() => {
-    if (!showVideo || !visible || state !== 'loading') return;
-    const timeout = window.setTimeout(() => setState('fallback'), 12000);
-    return () => window.clearTimeout(timeout);
-  }, [showVideo, visible, state]);
-
   return (
     <div
       ref={containerRef}
@@ -57,6 +48,7 @@ export default function HeroBackground({ videoUrl, mobileVideoUrl }: {
       {showVideo && (
         <video
           ref={videoRef}
+          src={videoUrl}
           className="hero-background-video"
           autoPlay
           loop
@@ -67,10 +59,7 @@ export default function HeroBackground({ videoUrl, mobileVideoUrl }: {
           onLoadedData={() => setState('ready')}
           onPlaying={() => setState('ready')}
           onError={() => setState('fallback')}
-        >
-          <source src={mobileVideoUrl} media="(max-width: 767px)" type="video/mp4" />
-          <source src={videoUrl} type="video/mp4" onError={() => setState('fallback')} />
-        </video>
+        />
       )}
     </div>
   );

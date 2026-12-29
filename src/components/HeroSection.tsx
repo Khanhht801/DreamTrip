@@ -18,8 +18,8 @@ import StoriesSection from './StoriesSection';
 import TourCollectionSection from './TourCollectionSection';
 import WorldsSection from './WorldsSection';
 
-const HERO_VIDEO_URL = '/videos/hero-desktop.mp4';
-const HERO_MOBILE_VIDEO_URL = '/videos/hero-mobile.mp4';
+const HERO_VIDEO_URL =
+  'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260306_115329_5e00c9c5-4d69-49b7-94c3-9c31c60bb644.mp4';
 
 const PARTNERS = ['Aeon', 'Vela', 'Apex', 'Orbit', 'Zeno'] as const;
 
@@ -97,7 +97,7 @@ export default function HeroSection() {
         id="home"
         className="relative min-h-screen w-full overflow-hidden bg-background flex flex-col"
       >
-        <HeroBackground videoUrl={HERO_VIDEO_URL} mobileVideoUrl={HERO_MOBILE_VIDEO_URL} />
+        <HeroBackground videoUrl={HERO_VIDEO_URL} />
 
         {/* Subtle overlay on top of video + gentle bottom scrim for partner readability */}
         <div className="absolute inset-0 bg-black/5 z-0" aria-hidden="true" />
