@@ -163,7 +163,7 @@ export default function ExperiencesSection({
                     <img
                       src={moment.imageSrc}
                       alt={isActive ? moment.imageAlt : ''}
-                      loading="eager"
+                      loading="lazy"
                       decoding="async"
                       fetchPriority={isActive ? 'auto' : 'low'}
                       referrerPolicy="no-referrer"

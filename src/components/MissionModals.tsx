@@ -13,7 +13,6 @@ export type ActiveModal =
 interface MissionModalsProps {
   modal: ActiveModal;
   videoUrl: string;
-  posterUrl: string;
   onClose: () => void;
   onOpenClaim: () => void;
 }
@@ -127,7 +126,6 @@ const SECTION_DETAILS: Record<
 export default function MissionModals({
   modal,
   videoUrl,
-  posterUrl,
   onClose,
   onOpenClaim,
 }: MissionModalsProps) {
@@ -253,7 +251,6 @@ export default function MissionModals({
                 <video
                   ref={modalVideoRef}
                   src={videoUrl}
-                  poster={posterUrl}
                   autoPlay
                   loop
                   muted={isMuted}

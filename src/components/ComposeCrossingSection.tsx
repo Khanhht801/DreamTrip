@@ -379,7 +379,7 @@ export default function ComposeCrossingSection({
                           <img
                             src={preview.imageSrc}
                             alt={isActive ? preview.imageAlt : ''}
-                            loading="eager"
+                            loading="lazy"
                             decoding="async"
                             fetchPriority={isActive ? 'auto' : 'low'}
                             referrerPolicy="no-referrer"

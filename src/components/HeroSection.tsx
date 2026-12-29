@@ -1,5 +1,5 @@
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
-import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react';
+import { motion, useScroll, useSpring, useTransform } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
 import { getLenisInstance, smoothScrollTo } from '../lib/smoothScroll';
 import ClosingSection from './ClosingSection';
@@ -8,6 +8,7 @@ import ConsultationSection from './ConsultationSection';
 import DepartureLedgerSection from './DepartureLedgerSection';
 import ElevationAtlasSection from './ElevationAtlasSection';
 import ExperiencesSection from './ExperiencesSection';
+import HeroBackground from './HeroBackground';
 import JourneySection from './JourneySection';
 import MissionModals, { type ActiveModal } from './MissionModals';
 import Navbar, { type NavSection } from './Navbar';
@@ -17,32 +18,16 @@ import StoriesSection from './StoriesSection';
 import TourCollectionSection from './TourCollectionSection';
 import WorldsSection from './WorldsSection';
 
-const HERO_VIDEO_URL =
-  'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260306_115329_5e00c9c5-4d69-49b7-94c3-9c31c60bb644.mp4';
-const HERO_POSTER_URL = '/images/hero_bg.jpeg';
+const HERO_VIDEO_URL = '/videos/hero-desktop.mp4';
+const HERO_MOBILE_VIDEO_URL = '/videos/hero-mobile.mp4';
 
 const PARTNERS = ['Aeon', 'Vela', 'Apex', 'Orbit', 'Zeno'] as const;
 
 export default function HeroSection() {
   const [activeSection, setActiveSection] = useState<NavSection>('home');
   const [modal, setModal] = useState<ActiveModal>(null);
-  const [videoFailed, setVideoFailed] = useState(false);
-  const [videoReady, setVideoReady] = useState(false);
-  const prefersReducedMotion = useReducedMotion();
-  const showVideo = !videoFailed && !prefersReducedMotion;
 
   const heroSectionRef = useRef<HTMLElement>(null);
-  const heroVideoRef = useRef<HTMLVideoElement>(null);
-  const videoStartedRef = useRef(false);
-
-  // An unreachable media host must not leave the browser loading indefinitely.
-  useEffect(() => {
-    if (!showVideo) return;
-    const timeout = window.setTimeout(() => {
-      if (!videoStartedRef.current) setVideoFailed(true);
-    }, 8000);
-    return () => window.clearTimeout(timeout);
-  }, [showVideo]);
 
   const { scrollYProgress } = useScroll();
   const progressScaleX = useSpring(scrollYProgress, {
@@ -57,30 +42,6 @@ export default function HeroSection() {
   });
   const heroContentY = useTransform(heroScrollProgress, [0, 1], [0, 64]);
   const heroContentOpacity = useTransform(heroScrollProgress, [0, 0.78], [1, 0]);
-
-  // Pause background video decoding once Hero is scrolled offscreen for silky scrolling below
-  useEffect(() => {
-    const heroEl = heroSectionRef.current;
-    if (!heroEl) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        const video = heroVideoRef.current;
-        if (!video) return;
-        if (entry.isIntersecting) {
-          void video.play().catch(() => {
-            /* ignore autoplay interruption */
-          });
-        } else {
-          video.pause();
-        }
-      },
-      { threshold: 0.01 }
-    );
-
-    observer.observe(heroEl);
-    return () => observer.disconnect();
-  }, [showVideo]);
 
   // Freeze smooth page scroll while a modal dialog is open
   useEffect(() => {
@@ -136,33 +97,7 @@ export default function HeroSection() {
         id="home"
         className="relative min-h-screen w-full overflow-hidden bg-background flex flex-col"
       >
-        {/* Background video and resilient poster fallback (z-0) */}
-        <img
-          src={HERO_POSTER_URL}
-          alt=""
-          fetchPriority="high"
-          className="absolute inset-0 w-full h-full object-cover z-0"
-        />
-        {showVideo && (
-          <video
-            ref={heroVideoRef}
-            className={`absolute inset-0 w-full h-full object-cover z-0 transform-gpu ${videoReady ? 'opacity-100' : 'opacity-0'}`}
-            aria-hidden="true"
-            autoPlay
-            loop
-            muted
-            playsInline
-            preload="metadata"
-            poster={HERO_POSTER_URL}
-            onError={() => setVideoFailed(true)}
-            onPlaying={() => {
-              videoStartedRef.current = true;
-              setVideoReady(true);
-            }}
-          >
-            <source src={HERO_VIDEO_URL} type="video/mp4" onError={() => setVideoFailed(true)} />
-          </video>
-        )}
+        <HeroBackground videoUrl={HERO_VIDEO_URL} mobileVideoUrl={HERO_MOBILE_VIDEO_URL} />
 
         {/* Subtle overlay on top of video + gentle bottom scrim for partner readability */}
         <div className="absolute inset-0 bg-black/5 z-0" aria-hidden="true" />
@@ -321,7 +256,6 @@ export default function HeroSection() {
       <MissionModals
         modal={modal}
         videoUrl={HERO_VIDEO_URL}
-        posterUrl={HERO_POSTER_URL}
         onClose={handleCloseModal}
         onOpenClaim={() => handleClaimSpot()}
       />

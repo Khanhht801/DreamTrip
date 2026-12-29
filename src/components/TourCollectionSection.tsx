@@ -478,7 +478,7 @@ export default function TourCollectionSection({
                       <img
                         src={tour.imageSrc}
                         alt={isActive ? tour.imageAlt : ''}
-                        loading="eager"
+                        loading="lazy"
                         decoding="async"
                         fetchPriority={isActive ? 'auto' : 'low'}
                         referrerPolicy="no-referrer"

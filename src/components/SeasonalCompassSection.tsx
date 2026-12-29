@@ -232,7 +232,7 @@ export default function SeasonalCompassSection({
                       <img
                         src={item.imageSrc}
                         alt={isActive ? item.imageAlt : ''}
-                        loading="eager"
+                        loading="lazy"
                         decoding="async"
                         fetchPriority={isActive ? 'auto' : 'low'}
                         referrerPolicy="no-referrer"

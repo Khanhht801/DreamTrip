@@ -345,7 +345,7 @@ export default function ElevationAtlasSection({
                         <img
                           src={wp.imageSrc}
                           alt={isActive ? wp.imageAlt : ''}
-                          loading="eager"
+                          loading="lazy"
                           decoding="async"
                           fetchPriority={isActive ? 'auto' : 'low'}
                           referrerPolicy="no-referrer"
