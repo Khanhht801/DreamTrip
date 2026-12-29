@@ -45,18 +45,18 @@ chi tiết. Khi thêm hoặc đổi tên file, cập nhật manifest này để 
 
 - Các thẻ điểm đến và ảnh bìa tour dùng ảnh bìa tương ứng.
 - Tour liên tuyến có bộ ảnh của từng điểm dừng trong phần chi tiết tour.
-- Banner đầu trang dùng ảnh hồ Đăk Ke, Măng Đen; ảnh Tà Xùa dùng trong các mục điểm đến và tour.
+- Banner đầu trang giữ video nền ban đầu; ảnh Tà Xùa dùng trong các mục điểm đến và tour.
 - Nền góc chia sẻ dùng ảnh phố Hà Nội; cuối trang dùng ảnh Hội An.
 - Ảnh điểm đến trong mục lưu trú mô tả cảnh quan, không xác nhận cơ sở lưu trú.
 
 Một số ảnh có kích thước nhỏ hơn khuyến nghị. Có thể thay bằng ảnh cùng nội
 dung ở độ phân giải cao hơn sau này, rồi cập nhật đường dẫn nếu tên file thay đổi.
 
-## Ảnh hero hồ Đăk Ke
+## Ảnh hồ Đăk Ke đã lưu
 
-Ngoài bộ 28 ảnh điểm đến, ảnh được người dùng chọn cho hero được lưu tại
+Ngoài bộ 28 ảnh điểm đến, ảnh hồ Đăk Ke được lưu tại
 `mang-den/dak-ke-mai-anh-dao.jpg` (1.200 × 800 px), khai báo bằng `HERO_IMAGE`
-trong `src/lib/destinationImages.ts`. Ảnh này thay video nền hero.
+trong `src/lib/destinationImages.ts`. Ảnh được giữ lại để tham khảo; hero hiện dùng video nền ban đầu.
 
 Nguồn: [Mai anh đào Măng Đen nở rộ sát Tết – VnExpress, 23/01/2025](https://vnexpress.net/mai-anh-dao-mang-den-no-ro-sat-tet-4842109.html),
 ảnh hồ Đăk Ke có tên gốc `DSCF9578-1737532373.jpg`.
