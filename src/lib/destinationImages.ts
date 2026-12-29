@@ -4,6 +4,12 @@ export interface DestinationPhoto {
   destination: string;
 }
 
+export const HERO_IMAGE: DestinationPhoto = {
+  src: '/images/destinations/mang-den/dak-ke-mai-anh-dao.jpg',
+  alt: 'Hoa mai anh đào hồng bên hồ Đăk Ke, Măng Đen, giữa mặt nước xanh và rừng thông',
+  destination: 'Hồ Đăk Ke · Măng Đen',
+};
+
 function destinationImages(
   folder: string,
   destination: string,

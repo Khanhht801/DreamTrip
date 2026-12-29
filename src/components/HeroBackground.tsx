@@ -1,64 +1,20 @@
-import { useReducedMotion } from 'motion/react';
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
+import type { DestinationPhoto } from '../lib/destinationImages';
 
-type VideoState = 'loading' | 'ready' | 'fallback';
-
-export default function HeroBackground({ videoUrl }: { videoUrl: string }) {
-  const [state, setState] = useState<VideoState>('loading');
-  const [visible, setVisible] = useState(true);
-  const reducedMotion = useReducedMotion();
-  const containerRef = useRef<HTMLDivElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const showVideo = !reducedMotion && state !== 'fallback';
-
-  useEffect(() => {
-    const container = containerRef.current;
-    if (!container) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => setVisible(entry.isIntersecting),
-      { threshold: 0.01 }
-    );
-    observer.observe(container);
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!showVideo || !video) return;
-    if (!visible) {
-      video.pause();
-      return;
-    }
-    void video.play().catch((error: unknown) => {
-      // A visibility change can interrupt play(); that is not a media failure.
-      if (error instanceof DOMException && error.name === 'AbortError') return;
-      setState('fallback');
-    });
-  }, [showVideo, visible]);
+export default function HeroBackground({ image }: { image: DestinationPhoto }) {
+  const [failed, setFailed] = useState(false);
 
   return (
-    <div
-      ref={containerRef}
-      aria-hidden="true"
-      className="hero-background"
-      data-state={reducedMotion ? 'fallback' : state}
-      data-visible={visible}
-    >
+    <div aria-hidden="true" className="hero-background" data-state={failed ? 'fallback' : 'ready'}>
       <div className="hero-background-skeleton" />
-      {showVideo && (
-        <video
-          ref={videoRef}
-          src={videoUrl}
-          className="hero-background-video"
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="auto"
-          tabIndex={-1}
-          onLoadedData={() => setState('ready')}
-          onPlaying={() => setState('ready')}
-          onError={() => setState('fallback')}
+      {!failed && (
+        <img
+          src={image.src}
+          alt=""
+          className="hero-background-image"
+          fetchPriority="high"
+          decoding="async"
+          onError={() => setFailed(true)}
         />
       )}
     </div>
