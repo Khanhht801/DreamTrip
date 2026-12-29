@@ -75,7 +75,7 @@ export default function SanctuarySection({ onClaimSpot }: SanctuarySectionProps)
             Cảm hứng khám phá Việt Nam
           </div>
 
-          <h2 className="font-heading italic font-medium text-3xl sm:text-5xl md:text-[3.4rem] text-foreground leading-[1.12] tracking-[-0.02em] max-w-3xl text-balance">
+          <h2 className="max-w-full whitespace-nowrap font-heading italic font-medium text-[clamp(0.875rem,4.7vw,3.4rem)] text-foreground leading-[1.12] tracking-[-0.02em]">
             Mỗi miền đất, một cách cảm nhận.
           </h2>
 
