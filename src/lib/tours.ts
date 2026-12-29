@@ -77,6 +77,13 @@ export const TOURS = {
       ['Thung lũng Mường Hoa', 'Khám phá thung lũng cùng người hướng dẫn, chọn cung đi bộ phù hợp.', 'Tìm hiểu sinh hoạt bản làng; xin phép trước khi chụp ảnh người dân.'],
       ['Sa Pa – Hà Nội', 'Dạo quanh trung tâm Sa Pa hoặc nghỉ tại nơi lưu trú.', 'Trả phòng và trở về Hà Nội theo lịch xe đã xác nhận.'],
     ]),
+  taXua: defineTour('ta-xua-3n2d', 'Tà Xùa – Săn mây và nhịp sống vùng cao', 'Tà Xùa · Sơn La', 'Hà Nội', 'Vừa phải · Đường núi và đi bộ',
+    'Dành thời gian cho cảnh quan núi rừng Tà Xùa, tìm hiểu nhịp sống địa phương và đón bình minh khi thời tiết phù hợp. Khả năng gặp biển mây phụ thuộc điều kiện thực tế, không được cam kết trước.',
+    'Homestay hoặc nhà nghỉ tại Tà Xùa', 'horizon_golden_ridge_1796531686408', [
+      ['Hà Nội – Tà Xùa', 'Khởi hành từ Hà Nội bằng phương tiện đã thống nhất; có thời gian nghỉ trên đường.', 'Đến Tà Xùa, nhận phòng, nghỉ ngơi và tham khảo điều kiện thời tiết cho ngày tiếp theo.'],
+      ['Bình minh và cảnh quan vùng cao', 'Đón bình minh tại điểm ngắm cảnh được lựa chọn theo thời tiết và điều kiện đường đi; không cam kết có biển mây.', 'Dạo bộ cung ngắn phù hợp thể lực, tìm hiểu sinh hoạt địa phương theo lịch tiếp đón.'],
+      ['Tà Xùa – Hà Nội', 'Nghỉ ngơi, thưởng thức đồ uống địa phương và trả phòng; giờ đi được thống nhất với nhóm.', 'Di chuyển trở về Hà Nội, kết thúc tại điểm hẹn.'],
+    ]),
   phuQuoc: defineTour('phu-quoc-3n2d', 'Phú Quốc – Kỳ nghỉ biển đảo', 'Phú Quốc', 'Phú Quốc', 'Nhẹ nhàng · Nghỉ dưỡng',
     'Kết hợp nghỉ biển, tìm hiểu sản vật địa phương và thời gian tự do. Hoạt động trên biển chỉ thực hiện khi điều kiện an toàn cho phép.',
     'Khách sạn hoặc resort tại Phú Quốc', 'tour_lakeside_canoe_1796613063989', [
@@ -126,7 +133,7 @@ export const TOUR_OPTIONS = TOUR_LIST.map((tour) => ({ value: tour.title, label:
 
 export const TRAVEL_STYLES = [
   { id: 'heritage', label: 'Di sản và cảnh quan', shortTour: TOURS.ninhBinh, longTour: TOURS.northernHeritage },
-  { id: 'highlands', label: 'Bản làng và vùng cao', shortTour: TOURS.saPa, longTour: TOURS.northwestern },
+  { id: 'highlands', label: 'Bản làng và vùng cao', shortTour: TOURS.taXua, longTour: TOURS.northwestern },
   { id: 'coast', label: 'Biển và văn hóa', shortTour: TOURS.phuQuoc, longTour: TOURS.centralHeritage },
   { id: 'local', label: 'Nhịp sống địa phương', shortTour: TOURS.daLat, longTour: TOURS.mekong },
 ] as const;

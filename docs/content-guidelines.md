@@ -6,13 +6,14 @@
 điểm đến, lịch trình, loại hình lưu trú và trạng thái báo giá. Các section,
 bộ lọc và danh sách lựa chọn trong form lấy dữ liệu từ đây.
 
-Danh mục hiện có 8 lịch trình biên tập, chưa phải sản phẩm đã xác nhận mở bán:
+Danh mục hiện có 9 lịch trình biên tập, chưa phải sản phẩm đã xác nhận mở bán:
 
 | Hành trình | Thời lượng | Điểm khởi hành / kết thúc |
 | --- | --- | --- |
 | Ninh Bình – Tràng An và cố đô | 2 ngày 1 đêm | Hà Nội / Hà Nội |
 | Đà Lạt – Cao nguyên và cà phê | 3 ngày 2 đêm | Đà Lạt / Đà Lạt |
 | Sa Pa – Bản làng và thung lũng | 3 ngày 2 đêm | Hà Nội / Hà Nội |
+| Tà Xùa – Săn mây và nhịp sống vùng cao | 3 ngày 2 đêm | Hà Nội / Hà Nội |
 | Phú Quốc – Kỳ nghỉ biển đảo | 3 ngày 2 đêm | Phú Quốc / Phú Quốc |
 | Hà Nội – Ninh Bình – Hạ Long | 5 ngày 4 đêm | Hà Nội / Hà Nội |
 | Huế – Đà Nẵng – Hội An | 5 ngày 4 đêm | Huế / Đà Nẵng |
@@ -55,3 +56,4 @@ không phải sản phẩm do nguồn tham khảo cung cấp.
 - [Ninh Bình – Vietnam Tourism](https://vietnam.travel/place-to-go/red-river-delta/ninh-binh/)
 - [Hội An – Vietnam Tourism](https://vietnam.travel/place-to-go/central-vietnam/hoi-an/)
 - [Phú Quốc – Vietnam Tourism](https://vietnam.travel/place-to-go/mekong-delta/phu-quoc/)
+- [Tà Xùa – Vietnam Tourism](https://vietnam.travel/vi/things-to-do/ta-xua-staircase-thousand-clouds/)
