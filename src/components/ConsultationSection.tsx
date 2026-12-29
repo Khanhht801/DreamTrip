@@ -1,8 +1,8 @@
-import { ArrowUpRight, Check } from 'lucide-react';
-import { AnimatePresence, motion } from 'motion/react';
+import { ArrowUpRight } from 'lucide-react';
+import { motion } from 'motion/react';
 import { type FormEvent, useState } from 'react';
 import { LUXURY_EASE, LUXURY_VIEWPORT } from '../lib/motionConfig';
-import { FORM_NOTICE, TOUR_OPTIONS as CATALOG_OPTIONS } from '../lib/tours';
+import { TOUR_OPTIONS as CATALOG_OPTIONS } from '../lib/tours';
 
 const TOUR_OPTIONS = [
   {
@@ -30,14 +30,8 @@ const ADVISORY_POINTS = [
   { index: '03.', title: 'Làm rõ ngân sách và dịch vụ', detail: 'Báo giá cần ghi rõ lưu trú, phương tiện, bữa ăn, vé tham quan, phụ thu và điều kiện đổi hoặc hủy.' },
 ];
 
-interface SubmittedSummary {
-  fullName: string;
-  contact: string;
-  tour: string;
-  season: string;
-  guests: string;
-  notes: string;
-}
+const CONSULTATION_URL = 'https://script.google.com/macros/s/AKfycbyMhsKlJTJ2AVIUEaka9Yb4DvFtyJpvS-08GEt5wxS9Jl3X-k-vNZzRNa5cmi98SavN7g/exec';
+const FORM_NOTICE = 'Kết quả gửi hiển thị trong tab mới. Đăng ký tư vấn chưa xác nhận đặt tour.';
 
 export default function ConsultationSection() {
   const [fullName, setFullName] = useState('');
@@ -48,59 +42,44 @@ export default function ConsultationSection() {
   const [guests, setGuests] = useState<string>(GUEST_OPTIONS[1]);
   const [notes, setNotes] = useState('');
   const [error, setError] = useState('');
-  const [submittedData, setSubmittedData] = useState<SubmittedSummary | null>(
-    null
-  );
 
-  const handleSubmit = (e: FormEvent) => {
-    e.preventDefault();
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     const trimmedName = fullName.trim();
     const trimmedEmail = email.trim();
     const trimmedPhone = phone.trim();
 
     if (!trimmedName) {
+      e.preventDefault();
       setError('Vui lòng nhập họ và tên của bạn.');
       return;
     }
 
     if (!trimmedEmail) {
+      e.preventDefault();
       setError('Vui lòng nhập địa chỉ email của bạn.');
       return;
     }
 
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+      e.preventDefault();
       setError('Vui lòng nhập địa chỉ email hợp lệ.');
       return;
     }
 
     if (!trimmedPhone) {
+      e.preventDefault();
       setError('Vui lòng nhập số điện thoại của bạn.');
       return;
     }
 
-    if (!/^[+\d][\d\s\-()]{6,}$/.test(trimmedPhone)) {
-      setError('Vui lòng nhập số điện thoại hợp lệ.');
+    if (!/^0\d{9}$/.test(trimmedPhone)) {
+      e.preventDefault();
+      setError('Vui lòng nhập đúng 10 chữ số, bắt đầu bằng số 0.');
       return;
     }
 
     setError('');
-    setSubmittedData({
-      fullName: trimmedName,
-      contact: [trimmedEmail, trimmedPhone].filter(Boolean).join(' · '),
-      tour: selectedTour,
-      season: seasonWindow,
-      guests,
-      notes: notes.trim(),
-    });
-  };
-
-  const handleReset = () => {
-    setSubmittedData(null);
-    setFullName('');
-    setEmail('');
-    setPhone('');
-    setNotes('');
-    setError('');
+    // Allow the browser to POST the form and display the Apps Script response.
   };
 
   return (
@@ -120,7 +99,7 @@ export default function ConsultationSection() {
           >
             <div>
               <div className="liquid-glass rounded-full px-3.5 py-1 text-xs font-medium text-white font-body inline-block mb-3">
-                Chuẩn bị yêu cầu tư vấn
+                Đăng ký tư vấn
               </div>
 
               <h2 className="font-heading italic font-medium text-3xl sm:text-5xl md:text-[3.2rem] text-foreground leading-[1.12] tracking-[-0.02em] text-balance">
@@ -128,8 +107,8 @@ export default function ConsultationSection() {
               </h2>
 
               <p className="mt-3 text-sm md:text-base text-white/90 font-body font-light leading-relaxed max-w-md">
-                Chọn hành trình, thời gian dự kiến và mong muốn của nhóm để xem
-                lại thông tin trước khi liên hệ. {FORM_NOTICE}
+                Chọn hành trình, thời gian dự kiến và mong muốn của nhóm để
+                gửi yêu cầu tư vấn đến DreamTrip. {FORM_NOTICE}
               </p>
 
               <div className="mt-8 pt-6 border-t border-white/20 space-y-5">
@@ -179,269 +158,217 @@ export default function ConsultationSection() {
             transition={{ duration: 0.95, delay: 0.08, ease: LUXURY_EASE }}
             className="lg:col-span-7 liquid-glass-strong rounded-[32px] p-6 sm:p-8 md:p-9 shadow-2xl flex flex-col justify-center"
           >
-            <AnimatePresence mode="wait">
-              {submittedData ? (
-                <motion.div
-                  key="consultation-confirmed"
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.5, ease: LUXURY_EASE }}
-                  className="py-6 sm:py-10 text-center"
-                >
-                  <div className="mx-auto h-12 w-12 rounded-full bg-white text-black flex items-center justify-center mb-4">
-                    <Check className="h-6 w-6" aria-hidden="true" />
-                  </div>
+            <motion.form
+              key="consultation-form"
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.45, ease: LUXURY_EASE }}
+              action={CONSULTATION_URL}
+              method="POST"
+              target="_blank"
+              rel="noopener noreferrer"
+              onSubmit={handleSubmit}
+              noValidate
+              className="space-y-4"
+            >
+              <div className="flex flex-wrap items-baseline justify-between gap-2 pb-3 border-b border-white/15">
+                <h3 className="font-heading italic font-medium text-2xl sm:text-3xl text-white leading-snug">
+                  Thông tin chuyến đi dự kiến
+                </h3>
+                <span className="text-xs font-body text-white/65">
+                  Các mục có dấu * là bắt buộc
+                </span>
+              </div>
 
-                  <h3 className="font-heading italic font-medium text-2xl sm:text-3xl text-white leading-snug">
-                    Bản xem trước yêu cầu
-                  </h3>
-
-                  <p className="mt-2.5 text-sm font-body font-light text-white/85 max-w-md mx-auto leading-relaxed">
-                    Cảm ơn{' '}
-                    <span className="text-white font-medium">
-                      {submittedData.fullName}
-                    </span>
-                    . Đây là thông tin liên hệ bạn đã nhập:{' '}
-                    <span className="text-white font-medium">
-                      {submittedData.contact}
-                    </span>
-                    .
-                  </p>
-
-                  <div className="mt-6 pt-5 border-t border-white/15 max-w-md mx-auto text-left grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-body">
-                    <div>
-                      <span className="block text-white/60">Hành trình quan tâm</span>
-                      <span className="text-white font-medium mt-0.5 block">
-                        {submittedData.tour}
-                      </span>
-                    </div>
-                    <div>
-                      <span className="block text-white/60">Thời điểm dự kiến</span>
-                      <span className="text-white font-medium mt-0.5 block">
-                        {submittedData.season}
-                      </span>
-                    </div>
-                    <div>
-                      <span className="block text-white/60">Số lượng khách</span>
-                      <span className="text-white font-medium mt-0.5 block tabular-nums">
-                        {submittedData.guests}
-                      </span>
-                    </div>
-                    {submittedData.notes && (
-                      <div className="sm:col-span-2">
-                        <span className="block text-white/60">Ghi chú thêm</span>
-                        <span className="text-white/90 font-light mt-0.5 block">
-                          {submittedData.notes}
-                        </span>
-                      </div>
-                    )}
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={handleReset}
-                    className="mt-7 bg-white text-black rounded-full px-6 py-2.5 text-sm font-medium font-body cursor-pointer transition-transform duration-150 hover:scale-[1.02] active:scale-[0.98] hover:bg-white/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="sm:col-span-2">
+                  <label
+                    htmlFor="consult-name"
+                    className="block font-body text-xs font-medium text-white/85 mb-1.5"
                   >
-                    Soạn yêu cầu khác
-                  </button>
-                </motion.div>
-              ) : (
-                <motion.form
-                  key="consultation-form"
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -8 }}
-                  transition={{ duration: 0.45, ease: LUXURY_EASE }}
-                  onSubmit={handleSubmit}
-                  noValidate
-                  className="space-y-4"
+                    Họ và tên *
+                  </label>
+                  <input
+                    id="consult-name"
+                    name="fullName"
+                    maxLength={100}
+                    type="text"
+                    autoComplete="name"
+                    required
+                    value={fullName}
+                    onChange={(e) => setFullName(e.target.value)}
+                    placeholder="Nguyễn Minh Thư"
+                    className="w-full rounded-2xl bg-white/10 border border-white/20 px-4 py-2.5 text-sm font-body text-white placeholder:text-white/45 focus:outline-none focus:border-white transition-colors duration-150"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="consult-email"
+                    className="block font-body text-xs font-medium text-white/85 mb-1.5"
+                  >
+                    Địa chỉ email *
+                  </label>
+                  <input
+                    id="consult-email"
+                    name="email"
+                    maxLength={254}
+                    type="email"
+                    autoComplete="email"
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="ban@email.com"
+                    className="w-full rounded-2xl bg-white/10 border border-white/20 px-4 py-2.5 text-sm font-body text-white placeholder:text-white/45 focus:outline-none focus:border-white transition-colors duration-150"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="consult-phone"
+                    className="block font-body text-xs font-medium text-white/85 mb-1.5"
+                  >
+                    Số điện thoại / Zalo *
+                  </label>
+                  <input
+                    id="consult-phone"
+                    name="phone"
+                    maxLength={10}
+                    minLength={10}
+                    pattern="0[0-9]{9}"
+                    inputMode="numeric"
+                    type="tel"
+                    autoComplete="tel"
+                    required
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    placeholder="0912345678"
+                    className="w-full rounded-2xl bg-white/10 border border-white/20 px-4 py-2.5 text-sm font-body text-white placeholder:text-white/45 focus:outline-none focus:border-white transition-colors duration-150 tabular-nums"
+                  />
+                </div>
+
+                <div className="sm:col-span-2">
+                  <label
+                    htmlFor="consult-tour"
+                    className="block font-body text-xs font-medium text-white/85 mb-1.5"
+                  >
+                    Hành trình hoặc trải nghiệm quan tâm
+                  </label>
+                  <select
+                    id="consult-tour"
+                    name="tour"
+                    value={selectedTour}
+                    onChange={(e) => setSelectedTour(e.target.value)}
+                    className="w-full rounded-2xl bg-white/10 border border-white/20 px-4 py-2.5 text-sm font-body text-white focus:outline-none focus:border-white transition-colors duration-150"
+                  >
+                    {TOUR_OPTIONS.map((tour) => (
+                      <option
+                        key={tour.value}
+                        value={tour.value}
+                        className="bg-slate-900 text-white"
+                      >
+                        {tour.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="consult-season"
+                    className="block font-body text-xs font-medium text-white/85 mb-1.5"
+                  >
+                    Thời gian dự kiến đi
+                  </label>
+                  <select
+                    id="consult-season"
+                    name="season"
+                    value={seasonWindow}
+                    onChange={(e) => setSeasonWindow(e.target.value)}
+                    className="w-full rounded-2xl bg-white/10 border border-white/20 px-4 py-2.5 text-sm font-body text-white focus:outline-none focus:border-white transition-colors duration-150"
+                  >
+                    {SEASON_WINDOWS.map((windowLabel) => (
+                      <option
+                        key={windowLabel}
+                        value={windowLabel}
+                        className="bg-slate-900 text-white"
+                      >
+                        {windowLabel}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="consult-guests"
+                    className="block font-body text-xs font-medium text-white/85 mb-1.5"
+                  >
+                    Số lượng khách
+                  </label>
+                  <select
+                    id="consult-guests"
+                    name="guests"
+                    value={guests}
+                    onChange={(e) => setGuests(e.target.value)}
+                    className="w-full rounded-2xl bg-white/10 border border-white/20 px-4 py-2.5 text-sm font-body text-white focus:outline-none focus:border-white transition-colors duration-150 tabular-nums"
+                  >
+                    {GUEST_OPTIONS.map((option) => (
+                      <option
+                        key={option}
+                        value={option}
+                        className="bg-slate-900 text-white"
+                      >
+                        {option}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="sm:col-span-2">
+                  <label
+                    htmlFor="consult-notes"
+                    className="block font-body text-xs font-medium text-white/85 mb-1.5"
+                  >
+                    Yêu cầu đặc biệt hoặc câu hỏi
+                  </label>
+                  <textarea
+                    id="consult-notes"
+                    name="notes"
+                    maxLength={2000}
+                    rows={3}
+                    value={notes}
+                    onChange={(e) => setNotes(e.target.value)}
+                    placeholder="Ngày đi cụ thể, điểm khởi hành, ngân sách, chế độ ăn hoặc yêu cầu phòng riêng..."
+                    className="w-full rounded-2xl bg-white/10 border border-white/20 px-4 py-2.5 text-sm font-body text-white placeholder:text-white/45 focus:outline-none focus:border-white transition-colors duration-150 resize-none"
+                  />
+                </div>
+              </div>
+
+              {error && (
+                <p
+                  className="text-xs font-body font-medium text-rose-100 bg-rose-950/55 border border-rose-300/35 rounded-xl px-3.5 py-2"
+                  role="alert"
                 >
-                  <div className="flex flex-wrap items-baseline justify-between gap-2 pb-3 border-b border-white/15">
-                    <h3 className="font-heading italic font-medium text-2xl sm:text-3xl text-white leading-snug">
-                      Thông tin chuyến đi dự kiến
-                    </h3>
-                    <span className="text-xs font-body text-white/65">
-                      Các mục có dấu * là bắt buộc
-                    </span>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div className="sm:col-span-2">
-                      <label
-                        htmlFor="consult-name"
-                        className="block font-body text-xs font-medium text-white/85 mb-1.5"
-                      >
-                        Họ và tên *
-                      </label>
-                      <input
-                        id="consult-name"
-                        type="text"
-                        autoComplete="name"
-                        required
-                        value={fullName}
-                        onChange={(e) => setFullName(e.target.value)}
-                        placeholder="Nguyễn Minh Thư"
-                        className="w-full rounded-2xl bg-white/10 border border-white/20 px-4 py-2.5 text-sm font-body text-white placeholder:text-white/45 focus:outline-none focus:border-white transition-colors duration-150"
-                      />
-                    </div>
-
-                    <div>
-                      <label
-                        htmlFor="consult-email"
-                        className="block font-body text-xs font-medium text-white/85 mb-1.5"
-                      >
-                        Địa chỉ email *
-                      </label>
-                      <input
-                        id="consult-email"
-                        type="email"
-                        autoComplete="email"
-                        required
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        placeholder="ban@email.com"
-                        className="w-full rounded-2xl bg-white/10 border border-white/20 px-4 py-2.5 text-sm font-body text-white placeholder:text-white/45 focus:outline-none focus:border-white transition-colors duration-150"
-                      />
-                    </div>
-
-                    <div>
-                      <label
-                        htmlFor="consult-phone"
-                        className="block font-body text-xs font-medium text-white/85 mb-1.5"
-                      >
-                        Số điện thoại / Zalo *
-                      </label>
-                      <input
-                        id="consult-phone"
-                        type="tel"
-                        autoComplete="tel"
-                        required
-                        value={phone}
-                        onChange={(e) => setPhone(e.target.value)}
-                        placeholder="+84 912 345 678"
-                        className="w-full rounded-2xl bg-white/10 border border-white/20 px-4 py-2.5 text-sm font-body text-white placeholder:text-white/45 focus:outline-none focus:border-white transition-colors duration-150 tabular-nums"
-                      />
-                    </div>
-
-                    <div className="sm:col-span-2">
-                      <label
-                        htmlFor="consult-tour"
-                        className="block font-body text-xs font-medium text-white/85 mb-1.5"
-                      >
-                        Hành trình hoặc trải nghiệm quan tâm
-                      </label>
-                      <select
-                        id="consult-tour"
-                        value={selectedTour}
-                        onChange={(e) => setSelectedTour(e.target.value)}
-                        className="w-full rounded-2xl bg-white/10 border border-white/20 px-4 py-2.5 text-sm font-body text-white focus:outline-none focus:border-white transition-colors duration-150"
-                      >
-                        {TOUR_OPTIONS.map((tour) => (
-                          <option
-                            key={tour.value}
-                            value={tour.value}
-                            className="bg-slate-900 text-white"
-                          >
-                            {tour.label}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-
-                    <div>
-                      <label
-                        htmlFor="consult-season"
-                        className="block font-body text-xs font-medium text-white/85 mb-1.5"
-                      >
-                        Thời gian dự kiến đi
-                      </label>
-                      <select
-                        id="consult-season"
-                        value={seasonWindow}
-                        onChange={(e) => setSeasonWindow(e.target.value)}
-                        className="w-full rounded-2xl bg-white/10 border border-white/20 px-4 py-2.5 text-sm font-body text-white focus:outline-none focus:border-white transition-colors duration-150"
-                      >
-                        {SEASON_WINDOWS.map((windowLabel) => (
-                          <option
-                            key={windowLabel}
-                            value={windowLabel}
-                            className="bg-slate-900 text-white"
-                          >
-                            {windowLabel}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-
-                    <div>
-                      <label
-                        htmlFor="consult-guests"
-                        className="block font-body text-xs font-medium text-white/85 mb-1.5"
-                      >
-                        Số lượng khách
-                      </label>
-                      <select
-                        id="consult-guests"
-                        value={guests}
-                        onChange={(e) => setGuests(e.target.value)}
-                        className="w-full rounded-2xl bg-white/10 border border-white/20 px-4 py-2.5 text-sm font-body text-white focus:outline-none focus:border-white transition-colors duration-150 tabular-nums"
-                      >
-                        {GUEST_OPTIONS.map((option) => (
-                          <option
-                            key={option}
-                            value={option}
-                            className="bg-slate-900 text-white"
-                          >
-                            {option}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-
-                    <div className="sm:col-span-2">
-                      <label
-                        htmlFor="consult-notes"
-                        className="block font-body text-xs font-medium text-white/85 mb-1.5"
-                      >
-                        Yêu cầu đặc biệt hoặc câu hỏi
-                      </label>
-                      <textarea
-                        id="consult-notes"
-                        rows={3}
-                        value={notes}
-                        onChange={(e) => setNotes(e.target.value)}
-                        placeholder="Ngày đi cụ thể, điểm khởi hành, ngân sách, chế độ ăn hoặc yêu cầu phòng riêng..."
-                        className="w-full rounded-2xl bg-white/10 border border-white/20 px-4 py-2.5 text-sm font-body text-white placeholder:text-white/45 focus:outline-none focus:border-white transition-colors duration-150 resize-none"
-                      />
-                    </div>
-                  </div>
-
-                  {error && (
-                    <p
-                      className="text-xs font-body font-medium text-rose-100 bg-rose-950/55 border border-rose-300/35 rounded-xl px-3.5 py-2"
-                      role="alert"
-                    >
-                      {error}
-                    </p>
-                  )}
-
-                  <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <span className="text-xs font-body font-light text-white/75">
-                      {FORM_NOTICE}
-                    </span>
-
-                    <button
-                      type="submit"
-                      className="bg-white text-black rounded-full px-6 py-2.5 text-sm font-medium font-body inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer transition-transform duration-150 hover:scale-[1.02] active:scale-[0.98] hover:bg-white/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                    >
-                      <span>Xem trước yêu cầu</span>
-                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                    </button>
-                  </div>
-                </motion.form>
+                  {error}
+                </p>
               )}
-            </AnimatePresence>
+
+              <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <span className="text-xs font-body font-light text-white/75">
+                  {FORM_NOTICE}
+                </span>
+
+                <button
+                  type="submit"
+                  className="bg-white text-black rounded-full px-6 py-2.5 text-sm font-medium font-body inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer transition-transform duration-150 hover:scale-[1.02] active:scale-[0.98] hover:bg-white/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                >
+                  <span>Gửi yêu cầu tư vấn</span>
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </button>
+              </div>
+            </motion.form>
           </motion.div>
         </div>
       </div>
