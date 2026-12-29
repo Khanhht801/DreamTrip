@@ -53,7 +53,7 @@
   }
 
   .hero-background-skeleton,
-  .hero-background-image {
+  .hero-background-video {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -76,13 +76,13 @@
     transform: translateX(-100%);
   }
 
-  .hero-background-image {
+  .hero-background-video {
     object-fit: cover;
     opacity: 0;
     transition: opacity 350ms ease-out;
   }
 
-  .hero-background[data-state='ready'] .hero-background-image {
+  .hero-background[data-state='ready'] .hero-background-video {
     opacity: 1;
   }
 
@@ -198,7 +198,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-background-image {
+  .hero-background-video {
     transition: none;
   }
 

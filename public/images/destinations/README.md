@@ -45,7 +45,7 @@ chi tiết. Khi thêm hoặc đổi tên file, cập nhật manifest này để 
 
 - Các thẻ điểm đến và ảnh bìa tour dùng ảnh bìa tương ứng.
 - Tour liên tuyến có bộ ảnh của từng điểm dừng trong phần chi tiết tour.
-- Banner đầu trang dùng ảnh biển mây Tà Xùa.
+- Banner đầu trang giữ video nền ban đầu; ảnh Tà Xùa dùng trong các mục điểm đến và tour.
 - Nền góc chia sẻ dùng ảnh phố Hà Nội; cuối trang dùng ảnh Hội An.
 - Ảnh điểm đến trong mục lưu trú mô tả cảnh quan, không xác nhận cơ sở lưu trú.
 
