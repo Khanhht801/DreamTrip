@@ -12,30 +12,9 @@ interface ReflectionStory {
 }
 
 const STORIES: ReflectionStory[] = [
-  {
-    id: 'minh-thu',
-    quote:
-      'Khoảnh khắc sương sớm tan trên mặt hồ gương lúc sáu giờ giống như bước vào một bức ảnh tĩnh. Chẳng hề có tiếng động cơ ồn ào — chỉ có gió khẽ luồn qua tán hoa anh đào.',
-    author: 'Nguyễn Minh Thư',
-    role: 'Nhiếp ảnh gia kiến trúc, Hà Nội',
-    journey: 'Thung Lũng Hoa Anh Đào · Mùa Xuân',
-  },
-  {
-    id: 'quang-huy',
-    quote:
-      'Phần lớn các chuyến đi đều lấp đầy lịch trình bằng sự vội vã. Ở đây, phòng nghỉ mở thẳng ra hiên gỗ ngập nắng trên biển mây, và sau nhiều năm, tôi mới thấy thời gian thật sự chậm lại.',
-    author: 'Trần Quang Huy',
-    role: 'Kỹ sư thiết kế âm thanh, TP. Hồ Chí Minh',
-    journey: 'Lòng Hồ Gương · Nghỉ dưỡng 4 ngày',
-  },
-  {
-    id: 'lan-anh',
-    quote:
-      'Dạo bước trên triền cúc trắng khi tầng mây trôi ngay dưới đường chân trời làm thay đổi hoàn toàn cảm nhận của tôi về độ cao. Mọi thứ thật tĩnh lặng, thong dong và gần gũi với thiên nhiên.',
-    author: 'Phạm Lan Anh',
-    role: 'Họa sĩ minh họa thực vật, Đà Lạt',
-    journey: 'Sống Mây Vàng · Đợt khởi hành mùa Thu',
-  },
+  { id: 'slow-travel', quote: 'Chọn ít điểm dừng hơn để có thời gian tìm hiểu câu chuyện của mỗi nơi, thưởng thức món ăn địa phương và nghỉ ngơi đúng nghĩa.', author: 'Đi chậm để cảm nhận', role: 'Gợi ý từ DreamTrip', journey: 'Lên lịch trình theo nhịp riêng' },
+  { id: 'community', quote: 'Xin phép trước khi chụp ảnh, tôn trọng không gian sinh hoạt và lựa chọn sản phẩm địa phương là những việc nhỏ giúp chuyến đi có ý nghĩa hơn.', author: 'Tôn trọng cộng đồng', role: 'Gợi ý từ DreamTrip', journey: 'Khám phá văn hóa địa phương' },
+  { id: 'planning', quote: 'Trước khi quyết định, hãy kiểm tra điểm khởi hành, dịch vụ bao gồm, phụ thu và phương án khi thời tiết thay đổi.', author: 'Chuẩn bị rõ ràng', role: 'Gợi ý từ DreamTrip', journey: 'Chủ động trước mỗi chuyến đi' },
 ];
 
 const BACKDROP_URL = '/src/assets/images/stories_sky_blossoms_1796532356178.jpg';
@@ -92,7 +71,7 @@ export default function StoriesSection() {
           className="flex justify-center"
         >
           <div className="liquid-glass rounded-full px-3.5 py-1 text-xs font-medium text-white font-body">
-            Cảm Nhận Du Khách
+            Góc chia sẻ DreamTrip
           </div>
         </motion.div>
 
@@ -137,7 +116,7 @@ export default function StoriesSection() {
                   <button
                     type="button"
                     onClick={handlePrev}
-                    aria-label="Cảm nhận trước"
+                    aria-label="Gợi ý trước"
                     className="liquid-glass h-10 w-10 rounded-full flex items-center justify-center text-white cursor-pointer transition-transform duration-200 hover:scale-105 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                   >
                     <ChevronLeft className="h-4 w-4" aria-hidden="true" />
@@ -146,7 +125,7 @@ export default function StoriesSection() {
                   <button
                     type="button"
                     onClick={handleNext}
-                    aria-label="Cảm nhận tiếp theo"
+                    aria-label="Gợi ý tiếp theo"
                     className="liquid-glass h-10 w-10 rounded-full flex items-center justify-center text-white cursor-pointer transition-transform duration-200 hover:scale-105 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                   >
                     <ChevronRight className="h-4 w-4" aria-hidden="true" />

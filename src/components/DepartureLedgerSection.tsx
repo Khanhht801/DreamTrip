@@ -2,135 +2,26 @@ import { ArrowUpRight } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useMemo, useState } from 'react';
 import { LUXURY_EASE, LUXURY_VIEWPORT } from '../lib/motionConfig';
-import { TOUR_TITLES } from '../lib/tours';
+import { CONTENT_NOTICE, TOUR_LIST } from '../lib/tours';
 
 type DepartureFilter = 'all' | 'short' | 'long';
 
-interface DepartureWindow {
-  id: string;
-  category: Exclude<DepartureFilter, 'all'>;
-  dates: string;
-  seasonTag: string;
-  tourTitle: string;
-  region: string;
-  duration: string;
-  seatsNote: string;
-  tariff: string;
-}
-
-const DEPARTURES: DepartureWindow[] = [
-  {
-    id: 'apr-blossom',
-    category: 'short',
-    dates: '10/04 – 12/04/2026',
-    seasonTag: 'Hoa anh đào',
-    tourTitle: TOUR_TITLES.springShort,
-    region: 'Thung Lũng Hoa Anh Đào',
-    duration: '3 ngày / 2 đêm',
-    seatsNote: 'Còn 3 / 8 chỗ',
-    tariff: '12.800.000₫',
-  },
-  {
-    id: 'apr-lakes-loop',
-    category: 'long',
-    dates: '18/04 – 24/04/2026',
-    seasonTag: 'Hoa anh đào',
-    tourTitle: TOUR_TITLES.springLong,
-    region: 'Thung Lũng Hoa & Hồ Gương',
-    duration: '7 ngày / 6 đêm',
-    seatsNote: 'Còn 4 / 12 chỗ',
-    tariff: '36.800.000₫',
-  },
-  {
-    id: 'may-daisy',
-    category: 'short',
-    dates: '22/05 – 24/05/2026',
-    seasonTag: 'Đồng cỏ xanh',
-    tourTitle: TOUR_TITLES.meadowShort,
-    region: 'Đồng Cỏ Vùng Cao',
-    duration: '3 ngày / 2 đêm',
-    seatsNote: 'Còn 5 / 10 chỗ',
-    tariff: '14.900.000₫',
-  },
-  {
-    id: 'jun-alpine',
-    category: 'long',
-    dates: '12/06 – 17/06/2026',
-    seasonTag: 'Đồng cỏ xanh',
-    tourTitle: TOUR_TITLES.meadowLong,
-    region: 'Sống Núi & Đèo Thảo Nguyên',
-    duration: '6 ngày / 5 đêm',
-    seatsNote: 'Còn 2 / 10 chỗ',
-    tariff: '32.400.000₫',
-  },
-  {
-    id: 'jul-cloudline',
-    category: 'short',
-    dates: '18/07 – 19/07/2026',
-    seasonTag: 'Biển mây cao',
-    tourTitle: TOUR_TITLES.cloudShort,
-    region: 'Sống Mây',
-    duration: '2 ngày / 1 đêm',
-    seatsNote: 'Còn 2 / 6 chỗ',
-    tariff: '11.500.000₫',
-  },
-  {
-    id: 'aug-traverse',
-    category: 'long',
-    dates: '07/08 – 14/08/2026',
-    seasonTag: 'Biển mây cao',
-    tourTitle: TOUR_TITLES.cloudLong,
-    region: 'Sống Mây tới Hồ Gương',
-    duration: '8 ngày / 7 đêm',
-    seatsNote: 'Còn 5 / 10 chỗ',
-    tariff: '41.200.000₫',
-  },
-  {
-    id: 'sep-mirror',
-    category: 'short',
-    dates: '25/09 – 27/09/2026',
-    seasonTag: 'Thu hồ gương',
-    tourTitle: TOUR_TITLES.autumnShort,
-    region: 'Lòng Hồ Gương',
-    duration: '3 ngày / 2 đêm',
-    seatsNote: 'Còn 6 / 8 chỗ',
-    tariff: '13.600.000₫',
-  },
-  {
-    id: 'oct-foliage',
-    category: 'long',
-    dates: '09/10 – 14/10/2026',
-    seasonTag: 'Thu hồ gương',
-    tourTitle: TOUR_TITLES.autumnLong,
-    region: 'Hồ Gương & Rừng Lá Vàng',
-    duration: '6 ngày / 5 đêm',
-    seatsNote: 'Còn 4 / 10 chỗ',
-    tariff: '34.200.000₫',
-  },
-];
+const DEPARTURES = TOUR_LIST.map((tour) => ({
+  id: tour.id, category: tour.category, dates: 'Chưa công bố ngày đi',
+  seasonTag: 'Lịch trình gợi ý', tourTitle: tour.title, region: tour.region,
+  duration: tour.duration, seatsNote: 'Chưa mở bán', tariff: tour.tariff,
+}));
 
 const FILTER_TABS: Array<{ id: DepartureFilter; label: string }> = [
-  { id: 'all', label: 'Tất cả đợt' },
+  { id: 'all', label: 'Tất cả tour' },
   { id: 'short', label: 'Ngắn ngày' },
   { id: 'long', label: 'Dài ngày' },
 ];
 
 const INCLUSIONS = [
-  {
-    index: '01.',
-    title: 'Linh hoạt theo thời tiết',
-    detail: 'Hỗ trợ đổi sang đợt nắng đẹp gần nhất hoàn toàn miễn phí nếu tầm nhìn thung lũng không lý tưởng.',
-  },
-  {
-    index: '02.',
-    title: 'Giới hạn nhóm nhỏ',
-    detail: 'Mỗi đoàn chỉ nhận từ 6 đến 12 khách để giữ trọn sự yên tĩnh trên cung đường và tại lầu trà.',
-  },
-  {
-    index: '03.',
-    title: 'Chăm sóc trọn gói',
-    detail: 'Đã bao gồm đưa đón riêng, lưu trú nhà gỗ, bữa ăn bản địa, trà đạo và trang bị đi đường.',
-  },
+  { index: '01.', title: 'Ngày đi theo nhu cầu', detail: 'Chia sẻ thời gian dự kiến. Ngày khởi hành chỉ được xác nhận sau khi thống nhất lịch và dịch vụ.' },
+  { index: '02.', title: 'Quy mô nhóm phù hợp', detail: 'Số khách, phương tiện và mức vận động cần được trao đổi trước khi lập phương án cụ thể.' },
+  { index: '03.', title: 'Rõ từng hạng mục', detail: 'Báo giá cần nêu rõ vé tham quan, lưu trú, bữa ăn, phương tiện, phụ thu và điều kiện đổi hoặc hủy.' },
 ];
 
 interface DepartureLedgerSectionProps {
@@ -165,10 +56,10 @@ export default function DepartureLedgerSection({
         >
           <div>
             <div className="liquid-glass rounded-full px-3.5 py-1 text-xs font-medium text-white font-body inline-block mb-3">
-              Lịch Khởi Hành 2026
+              Thông tin khởi hành
             </div>
             <h2 className="font-heading italic font-medium text-3xl sm:text-5xl md:text-[3.35rem] text-foreground leading-[1.12] tracking-[-0.02em] text-balance">
-              Các Đợt Khởi Hành Nhóm Nhỏ Sắp Tới
+              Lên kế hoạch cho chuyến đi
             </h2>
           </div>
 
@@ -222,6 +113,7 @@ export default function DepartureLedgerSection({
             <span className="md:col-span-2 text-right">Đăng ký</span>
           </div>
 
+          <p className="py-4 text-sm font-body text-white/80">{CONTENT_NOTICE}</p>
           <div className="divide-y divide-white/15">
             {visibleDepartures.map((row, idx) => (
               <motion.div
@@ -275,7 +167,7 @@ export default function DepartureLedgerSection({
                     onClick={() => onSelectTour(row.tourTitle)}
                     className="bg-white/12 hover:bg-white text-white hover:text-black border border-white/25 hover:border-white rounded-full px-4 py-2 text-xs font-medium font-body inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                   >
-                    <span>Giữ chỗ</span>
+                    <span>Tìm hiểu</span>
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </button>
                 </div>

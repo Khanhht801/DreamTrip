@@ -3,6 +3,7 @@ import { motion } from 'motion/react';
 import { useState } from 'react';
 import { LUXURY_EASE, LUXURY_VIEWPORT } from '../lib/motionConfig';
 import { smoothScrollTo } from '../lib/smoothScroll';
+import { IMAGE_NOTICE } from '../lib/tours';
 
 interface ClosingSectionProps {
   onClaimSpot: () => void;
@@ -14,8 +15,8 @@ const PREFOOTER_IMAGE =
 const FOOTER_LINKS: Array<{ href: string; label: string }> = [
   { href: '#home', label: 'Trang chủ' },
   { href: '#worlds', label: 'Điểm đến' },
-  { href: '#atlas', label: 'Độ cao' },
-  { href: '#seasons', label: 'Bốn mùa' },
+  { href: '#atlas', label: 'Lưu trú' },
+  { href: '#seasons', label: 'Cảm hứng' },
   { href: '#tours', label: 'Tour' },
   { href: '#departures', label: 'Lịch trình' },
   { href: '#consultation', label: 'Tư vấn' },
@@ -51,7 +52,7 @@ export default function ClosingSection({ onClaimSpot }: ClosingSectionProps) {
           {!backdropError ? (
             <img
               src={PREFOOTER_IMAGE}
-              alt="Mặt hồ núi rộng lớn phản chiếu mây trắng và hàng hoa anh đào hồng ven bờ"
+              alt="Ảnh phong cảnh minh họa, không đại diện cho điểm đến Việt Nam cụ thể"
               loading="lazy"
               decoding="async"
               referrerPolicy="no-referrer"
@@ -79,16 +80,16 @@ export default function ClosingSection({ onClaimSpot }: ClosingSectionProps) {
             className="relative z-10 max-w-2xl mx-auto flex flex-col items-center"
           >
             <div className="liquid-glass rounded-full px-3.5 py-1 text-xs font-medium text-white font-body tabular-nums">
-              Các Đợt Khởi Hành Theo Mùa 2026
+              Hành trình Việt Nam
             </div>
 
             <h2 className="mt-4 font-heading italic font-medium text-3xl sm:text-5xl md:text-[3.6rem] text-white leading-[1.12] tracking-[-0.02em] text-balance">
-              Hành Trình Trên Tầng Mây Đang Chờ Bạn
+              Bắt đầu từ miền đất bạn muốn đến
             </h2>
 
             <p className="mt-3 text-sm md:text-base text-white/90 font-body font-light max-w-lg leading-relaxed">
-              Các đợt khởi hành nhóm nhỏ được chọn lọc đúng mùa hoa anh đào và
-              trời thu quang đãng. Giữ chỗ phòng nghỉ trước thềm mùa mới.
+              Tham khảo các lịch trình ngắn ngày và dài ngày, rồi lựa chọn
+              điểm đến, thời gian và trải nghiệm phù hợp với nhóm của bạn.
             </p>
 
             <button
@@ -96,7 +97,7 @@ export default function ClosingSection({ onClaimSpot }: ClosingSectionProps) {
               onClick={onClaimSpot}
               className="mt-6 bg-white text-black rounded-full px-6 py-3 text-sm font-medium font-body inline-flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer transition-transform duration-150 hover:scale-[1.02] active:scale-[0.98] hover:bg-white/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
-              <span>Đặt chỗ ngay</span>
+              <span>Tìm hiểu tour</span>
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </button>
           </motion.div>
@@ -182,9 +183,10 @@ export default function ClosingSection({ onClaimSpot }: ClosingSectionProps) {
           </div>
 
           <div className="mt-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-body font-light text-white/75 px-3 tabular-nums">
-            <span>© 2026 DreamTrip · Thung lũng Meridian</span>
-            <span>Khởi hành theo mùa Xuân &amp; Thu</span>
+            <span>© {new Date().getFullYear()} DreamTrip · Khám phá Việt Nam</span>
+            <span>Lịch trình gợi ý · Chưa mở bán</span>
           </div>
+          <p className="mt-4 text-center text-xs text-white/75 font-body">{IMAGE_NOTICE}</p>
         </motion.footer>
       </div>
     </section>

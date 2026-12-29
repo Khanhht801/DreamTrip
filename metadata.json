@@ -1,6 +1,5 @@
 {
-  "name": "Aetheris Space Voyages",
-  "description": "Pioneering deep-space vessels and crewed orbital voyages across the universe.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "name": "DreamTrip — Khám phá Việt Nam",
+  "description": "Tham khảo hành trình du lịch Việt Nam: thiên nhiên, di sản, văn hóa địa phương và nghỉ dưỡng biển đảo.",
+  "requestFramePermissions": []
 }

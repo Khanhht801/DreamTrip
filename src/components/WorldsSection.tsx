@@ -1,7 +1,9 @@
+import IllustrationNote from './IllustrationNote';
 import { ArrowUpRight, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useMemo, useState } from 'react';
 import { LUXURY_EASE, LUXURY_VIEWPORT } from '../lib/motionConfig';
+import { TOURS } from '../lib/tours';
 
 type HorizonCategory = 'all' | 'valleys' | 'lakes' | 'highlands';
 
@@ -20,57 +22,38 @@ interface HorizonWorld {
 }
 
 const HORIZONS: HorizonWorld[] = [
-  {
-    id: 'sakura-valley',
-    category: 'valleys',
-    meta: '1.420 m · Tháng 4–6 · Thung lũng hoa',
-    title: 'Thung Lũng Sông Hoa Anh Đào',
-    subtitle: 'Dòng sông phẳng lặng uốn lượn giữa những rặng anh đào hồng và mây trắng bồng bềnh.',
-    description:
-      'Tọa lạc bên khúc quanh êm đềm của dòng sông băng, Thung Lũng Sông Hoa Anh Đào mở cửa đúng mùa nở rộ. Du khách tản bộ qua những lối mòn hoa dại, dùng trà ven sông và ngắm mây trôi chậm trên sườn núi.',
-    elevation: '1.420 m',
-    season: 'Tháng 4 – Tháng 6',
-    duration: 'Hành trình 3 ngày',
-    imageSrc: '/src/assets/images/horizon_sakura_valley_1796531686002.jpg',
-    imageAlt:
-      'Thung lũng xanh với dòng sông êm đềm hai bên rợp hoa anh đào hồng dưới bầu trời mây trắng',
-  },
-  {
-    id: 'mirror-basin',
-    category: 'lakes',
-    meta: '2.180 m · Tháng 5–9 · Hồ trên cao',
-    title: 'Lòng Hồ Gương Núi Cao',
-    subtitle: 'Mặt nước phẳng như gương phản chiếu nguyên vẹn mây trời và những căn nhà gỗ ven bờ.',
-    description:
-      'Được bao bọc bởi các đỉnh đá hoa cương phủ tuyết và đồng cỏ thông xanh, Lòng Hồ Gương mang đến trải nghiệm chèo xuồng gỗ sáng sớm, hiên gỗ tuyết tùng đầy nắng và cảnh sắc phản chiếu hiếm có.',
-    elevation: '2.180 m',
-    season: 'Tháng 5 – Tháng 9',
-    duration: 'Nghỉ dưỡng 4 ngày',
-    imageSrc: '/src/assets/images/horizon_mirror_lake_1796531685521.jpg',
-    imageAlt:
-      'Hồ núi trong vắt phản chiếu mây trắng và đỉnh núi bên bờ hoa dại cùng nhà gỗ ven hồ',
-  },
-  {
-    id: 'golden-ridge',
-    category: 'highlands',
-    meta: '3.040 m · Tháng 6–10 · Sống mây',
-    title: 'Sống Mây Nắng Vàng',
-    subtitle: 'Những triền cỏ cao rực nắng ấm ngay phía trên biển mây trắng cuộn trôi.',
-    description:
-      'Nằm cao hơn hẳn tầng nghịch nhiệt, Sống Mây Nắng Vàng vẫn ngập tràn ánh sáng ngay cả khi thung lũng bên dưới chìm vào bóng râm — lý tưởng cho các buổi dạo bộ ngắm hoàng hôn toàn cảnh.',
-    elevation: '3.040 m',
-    season: 'Tháng 6 – Tháng 10',
-    duration: 'Khám phá 2 ngày',
-    imageSrc: '/src/assets/images/horizon_golden_ridge_1796531686408.jpg',
-    imageAlt:
-      'Sống núi đầy cỏ và hoa dại hồng đón nắng nhìn xuống biển mây trắng và những đỉnh núi xa',
-  },
+  { id: 'ninh-binh', category: 'valleys', meta: 'Miền Bắc · Núi đá vôi và sông nước', title: 'Ninh Bình',
+    subtitle: 'Khám phá Tràng An và dấu tích cố đô Hoa Lư.', description: TOURS.ninhBinh.summary,
+    elevation: 'Miền Bắc', season: 'Chọn ngày đi theo nhu cầu', duration: TOURS.ninhBinh.duration,
+    imageSrc: TOURS.ninhBinh.imageSrc, imageAlt: TOURS.ninhBinh.imageAlt },
+  { id: 'phu-quoc', category: 'lakes', meta: 'Miền Nam · Kỳ nghỉ biển đảo', title: 'Phú Quốc',
+    subtitle: 'Nghỉ biển và tìm hiểu sản vật địa phương.', description: TOURS.phuQuoc.summary,
+    elevation: 'Miền Nam', season: 'Kiểm tra thời tiết trước ngày đi', duration: TOURS.phuQuoc.duration,
+    imageSrc: TOURS.phuQuoc.imageSrc, imageAlt: TOURS.phuQuoc.imageAlt },
+  { id: 'sa-pa', category: 'highlands', meta: 'Miền Bắc · Bản làng và thung lũng', title: 'Sa Pa',
+    subtitle: 'Dành thời gian cho cảnh quan Mường Hoa và đời sống bản làng.', description: TOURS.saPa.summary,
+    elevation: 'Miền Bắc', season: 'Lịch trình tùy thời tiết', duration: TOURS.saPa.duration,
+    imageSrc: TOURS.saPa.imageSrc, imageAlt: TOURS.saPa.imageAlt },
+  { id: 'hoi-an', category: 'valleys', meta: 'Miền Trung · Văn hóa và di sản', title: 'Hội An',
+    subtitle: 'Dạo phố cổ, tìm hiểu nghề và thưởng thức ẩm thực địa phương.',
+    description: 'Hội An gợi mở những buổi dạo phố cổ, câu chuyện làng nghề và ẩm thực bên sông Thu Bồn. Có thể kết hợp điểm đến này trong hành trình Huế – Đà Nẵng – Hội An.',
+    elevation: 'Miền Trung', season: 'Chọn ngày đi theo nhu cầu', duration: `Tour liên tuyến · ${TOURS.centralHeritage.duration}`,
+    imageSrc: TOURS.centralHeritage.imageSrc, imageAlt: TOURS.centralHeritage.imageAlt },
+  { id: 'da-lat', category: 'highlands', meta: 'Cao nguyên · Cà phê và thiên nhiên', title: 'Đà Lạt',
+    subtitle: 'Nghỉ ngơi bên hồ và khám phá văn hóa cà phê.', description: TOURS.daLat.summary,
+    elevation: 'Cao nguyên', season: 'Hoạt động tùy thời tiết', duration: TOURS.daLat.duration,
+    imageSrc: TOURS.daLat.imageSrc, imageAlt: TOURS.daLat.imageAlt },
+  { id: 'can-tho', category: 'lakes', meta: 'Miền Nam · Văn hóa sông nước', title: 'Cần Thơ',
+    subtitle: 'Tìm hiểu nhịp sống ven sông và chợ nổi Cái Răng.',
+    description: 'Cần Thơ là điểm dừng để tìm hiểu văn hóa sông nước, chợ nổi Cái Răng và nhịp sống quanh bến Ninh Kiều. Lịch đi thuyền cần được kiểm tra theo điều kiện vận hành và hoạt động thực tế.',
+    elevation: 'Miền Nam', season: 'Theo điều kiện đường thủy', duration: `Tour liên tuyến · ${TOURS.mekong.duration}`,
+    imageSrc: TOURS.mekong.imageSrc, imageAlt: TOURS.mekong.imageAlt },
 ];
 
 const FILTERS: Array<{ id: HorizonCategory; label: string }> = [
   { id: 'all', label: 'Tất cả' },
-  { id: 'valleys', label: 'Thung lũng' },
-  { id: 'lakes', label: 'Hồ nước' },
+  { id: 'valleys', label: 'Di sản' },
+  { id: 'lakes', label: 'Biển và sông nước' },
   { id: 'highlands', label: 'Vùng cao' },
 ];
 
@@ -116,11 +99,12 @@ export default function WorldsSection({ onClaimSpot }: WorldsSectionProps) {
         >
           <div>
             <div className="liquid-glass rounded-full px-3.5 py-1 text-xs font-medium text-white font-body inline-block mb-3">
-              Điểm Đến Tuyển Chọn
+              Điểm đến Việt Nam
             </div>
             <h2 className="font-heading italic font-medium text-3xl sm:text-5xl md:text-[3.35rem] text-foreground leading-[1.12] tracking-[-0.02em] text-balance">
-              Những Miền Cảnh Quan Trên Tầng Mây
+              Từ miền di sản đến biển đảo
             </h2>
+            <IllustrationNote />
           </div>
 
           <div
@@ -270,9 +254,9 @@ export default function WorldsSection({ onClaimSpot }: WorldsSectionProps) {
 
               <div className="p-6 md:p-8">
                 <div className="flex flex-wrap items-center gap-3 text-xs font-body text-white/70 tabular-nums">
-                  <span>Cao độ: {selectedWorld.elevation}</span>
+                  <span>Khu vực: {selectedWorld.elevation}</span>
                   <span aria-hidden="true">·</span>
-                  <span>Mùa đẹp nhất: {selectedWorld.season}</span>
+                  <span>Lưu ý: {selectedWorld.season}</span>
                   <span aria-hidden="true">·</span>
                   <span>{selectedWorld.duration}</span>
                 </div>
@@ -300,7 +284,7 @@ export default function WorldsSection({ onClaimSpot }: WorldsSectionProps) {
                     }}
                     className="bg-white text-black rounded-full px-5 py-2 text-sm font-medium font-body inline-flex items-center gap-1.5 cursor-pointer hover:bg-white/90 transition-colors"
                   >
-                    <span>Đặt chỗ ngay</span>
+                    <span>Tìm hiểu tour</span>
                     <ArrowUpRight className="h-4 w-4" />
                   </button>
                 </div>

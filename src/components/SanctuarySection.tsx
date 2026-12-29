@@ -1,7 +1,9 @@
+import IllustrationNote from './IllustrationNote';
 import { ArrowUpRight, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useState } from 'react';
 import { LUXURY_EASE, LUXURY_VIEWPORT } from '../lib/motionConfig';
+import { TOURS } from '../lib/tours';
 
 interface SanctuaryFrame {
   id: string;
@@ -17,52 +19,20 @@ interface SanctuaryFrame {
 }
 
 const SANCTUARY_FRAMES: SanctuaryFrame[] = [
-  {
-    id: 'meadow',
-    badge: 'Đồi Hoa Anh Đào · 1.840 m',
-    title: 'Buổi Sáng Trên Đồng Cỏ',
-    subtitle: 'Những hiên gỗ mở rộng giữa sắc hoa xuân và làn gió núi yên bình.',
-    story:
-      'Nằm trên sườn đồi đón nắng phương nam, Đồi Hoa Anh Đào chào đón du khách bằng bầu không khí trong lành, lối đi phủ đầy hoa dại và những đám mây trắng trôi chậm phía chân trời.',
-    coordinates: '35.3606° B · Tầm nhìn quang đãng · Mùa xuân',
-    imageSrc: '/src/assets/images/sanctuary_meadow_1796529975693.jpg',
-    imageAlt:
-      'Sườn đồi xanh ngập nắng điểm xuyết hoa anh đào hồng và hoa dại dưới tầng mây trắng',
-    colClass: 'md:col-span-7',
-    aspectClass: 'aspect-[16/10]',
-  },
-  {
-    id: 'clouds',
-    badge: 'Đài Ngắm Biển Mây · 3.120 m',
-    title: 'Phía Trên Biển Mây Trắng',
-    subtitle: 'Đỉnh núi đầy nắng nơi thung lũng xanh thẳm gặp gỡ biển mây bồng bềnh.',
-    story:
-      'Tọa lạc trên cao độ vượt hẳn lớp sương thung lũng, Đài Ngắm Biển Mây lưu giữ trọn vẹn ánh nắng vàng dịu dàng và không gian tĩnh lặng tuyệt đối suốt cả ngày.',
-    coordinates: '36.1142° B · Sống núi cao · Nắng ấm cả ngày',
-    imageSrc: '/src/assets/images/sanctuary_clouds_1796529976527.jpg',
-    imageAlt:
-      'Toàn cảnh sống núi đầy nắng với cây hoa anh đào nhìn xuống thung lũng xanh và biển mây trắng',
-    colClass: 'md:col-span-5 md:mt-6',
-    aspectClass: 'aspect-[16/10] md:aspect-[4/3]',
-  },
+  { id: 'da-lat', badge: 'Đà Lạt · Cao nguyên', title: 'Khoảng nghỉ giữa thiên nhiên',
+    subtitle: 'Dành thời gian cho cà phê, cảnh quan và những buổi dạo bộ.', story: TOURS.daLat.summary,
+    coordinates: 'Lịch trình gợi ý · Đà Lạt', imageSrc: TOURS.daLat.imageSrc, imageAlt: TOURS.daLat.imageAlt,
+    colClass: 'md:col-span-7', aspectClass: 'aspect-[16/10]' },
+  { id: 'sa-pa', badge: 'Sa Pa · Thung lũng và bản làng', title: 'Một nhịp đi gần gũi',
+    subtitle: 'Khám phá cảnh quan và tìm hiểu đời sống địa phương.', story: TOURS.saPa.summary,
+    coordinates: 'Lịch trình gợi ý · Sa Pa', imageSrc: TOURS.saPa.imageSrc, imageAlt: TOURS.saPa.imageAlt,
+    colClass: 'md:col-span-5 md:mt-6', aspectClass: 'aspect-[16/10] md:aspect-[4/3]' },
 ];
 
 const SANCTUARY_PILLARS = [
-  {
-    index: '01.',
-    title: 'Nhịp đi thong thả',
-    body: 'Các chuyến khởi hành luôn được canh đúng khung sáng nắng trong, gió êm để trọn vẹn cảm giác nghỉ ngơi.',
-  },
-  {
-    index: '02.',
-    title: 'Kiến trúc tràn ngập ánh sáng',
-    body: 'Các lầu gỗ tuyết tùng và vách kính cong đón ánh sáng tự nhiên cùng khung cảnh mây trời vào tận phòng nghỉ.',
-  },
-  {
-    index: '03.',
-    title: 'Tôn trọng thiên nhiên nguyên bản',
-    body: 'Mỗi điểm dừng chân đều gìn giữ vẹn nguyên những rặng anh đào, hồ nước trong và thảm hoa dại vùng cao.',
-  },
+  { index: '01.', title: 'Nhịp đi phù hợp', body: 'Chọn số ngày và mức vận động phù hợp với thể lực, độ tuổi và mong muốn của nhóm.' },
+  { index: '02.', title: 'Trải nghiệm địa phương', body: 'Dành thời gian cho văn hóa, ẩm thực và những câu chuyện tại mỗi điểm dừng.' },
+  { index: '03.', title: 'Tôn trọng thiên nhiên', body: 'Giữ vệ sinh, tuân thủ quy định tham quan và hạn chế tác động đến cảnh quan.' },
 ];
 
 interface SanctuarySectionProps {
@@ -102,17 +72,18 @@ export default function SanctuarySection({ onClaimSpot }: SanctuarySectionProps)
           className="flex flex-col items-center text-center"
         >
           <div className="liquid-glass rounded-full px-3.5 py-1 text-xs font-medium text-white font-body mb-3">
-            Không Gian Nghỉ Dưỡng
+            Cảm hứng khám phá Việt Nam
           </div>
 
           <h2 className="font-heading italic font-medium text-3xl sm:text-5xl md:text-[3.4rem] text-foreground leading-[1.12] tracking-[-0.02em] max-w-3xl text-balance">
-            Nơi chân trời hòa vào sắc mây, và mỗi chuyến đi bắt đầu trong tĩnh lặng.
+            Mỗi miền đất, một cách cảm nhận.
           </h2>
+            <IllustrationNote />
 
           <p className="mt-4 text-sm md:text-base text-white/90 max-w-xl font-body font-light leading-relaxed">
-            Vượt xa những lịch trình vội vã, chúng tôi tạo dựng những chốn dừng
-            chân ngập nắng giữa tầng mây — nơi bạn thực sự hít thở khí trời trong
-            lành và tận hưởng sự an yên.
+            Từ thung lũng vùng cao đến phố cổ và biển đảo, DreamTrip gợi ý
+            những hành trình có thời gian khám phá, nghỉ ngơi và kết nối
+            với nhịp sống địa phương.
           </p>
         </motion.div>
 
@@ -287,7 +258,7 @@ export default function SanctuarySection({ onClaimSpot }: SanctuarySectionProps)
                     }}
                     className="bg-white text-black rounded-full px-5 py-2 text-sm font-medium font-body inline-flex items-center gap-1.5 cursor-pointer hover:bg-white/90 transition-colors"
                   >
-                    <span>Đặt chỗ ngay</span>
+                    <span>Tìm hiểu tour</span>
                     <ArrowUpRight className="h-4 w-4" />
                   </button>
                 </div>

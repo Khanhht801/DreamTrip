@@ -2,22 +2,18 @@ import { ArrowUpRight, Check } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { type FormEvent, useState } from 'react';
 import { LUXURY_EASE, LUXURY_VIEWPORT } from '../lib/motionConfig';
-import { ALL_SEASONAL_TOURS } from '../lib/tours';
+import { FORM_NOTICE, TOUR_OPTIONS as CATALOG_OPTIONS } from '../lib/tours';
 
 const TOUR_OPTIONS = [
   {
     value: 'Lịch trình riêng theo yêu cầu',
     label: 'Lịch trình riêng theo yêu cầu',
   },
-  ...ALL_SEASONAL_TOURS,
+  ...CATALOG_OPTIONS,
 ] as const;
 
 const SEASON_WINDOWS = [
-  'Mùa hoa anh đào · Tháng 3 – 4',
-  'Mùa đồng cỏ xanh · Tháng 5 – 6',
-  'Mùa biển mây cao · Tháng 7 – 8',
-  'Mùa thu hồ gương · Tháng 9 – 10',
-  'Thời gian linh hoạt',
+  'Chưa xác định ngày đi', 'Trong tháng tới', 'Trong 2–3 tháng tới', 'Đã có ngày dự kiến (ghi ở phần yêu cầu)',
 ] as const;
 
 const GUEST_OPTIONS = [
@@ -29,24 +25,9 @@ const GUEST_OPTIONS = [
 ] as const;
 
 const ADVISORY_POINTS = [
-  {
-    index: '01.',
-    title: 'Thiết kế cung đường theo nhịp riêng',
-    detail:
-      'Cân chỉnh quãng đường đi bộ, độ cao và nhà gỗ lưu trú phù hợp với phong cách nghỉ dưỡng — từ cuối tuần tĩnh lặng tới vòng thung lũng tám ngày.',
-  },
-  {
-    index: '02.',
-    title: 'Canh đúng mùa hoa & trời quang',
-    detail:
-      'Nhận tư vấn trực tiếp về tuần nở rộ hoa anh đào, khung giờ mặt hồ gương phản chiếu đẹp nhất và lịch đưa đón từng mùa.',
-  },
-  {
-    index: '03.',
-    title: 'Báo giá minh bạch cho nhóm & tour riêng',
-    detail:
-      'Chi tiết rõ ràng từng hạng mục lưu trú, hướng dẫn viên, xe đưa đón và bữa ăn trước khi bạn quyết định đặt chỗ.',
-  },
+  { index: '01.', title: 'Chọn hành trình phù hợp', detail: 'Trao đổi về điểm khởi hành, số ngày và mức vận động để lựa chọn tuyến đi cho nhóm.' },
+  { index: '02.', title: 'Kiểm tra điều kiện thực tế', detail: 'Hoạt động và thời điểm tham quan cần được rà soát theo ngày đi, thời tiết và lịch tiếp đón.' },
+  { index: '03.', title: 'Làm rõ ngân sách và dịch vụ', detail: 'Báo giá cần ghi rõ lưu trú, phương tiện, bữa ăn, vé tham quan, phụ thu và điều kiện đổi hoặc hủy.' },
 ];
 
 interface SubmittedSummary {
@@ -134,17 +115,16 @@ export default function ConsultationSection() {
           >
             <div>
               <div className="liquid-glass rounded-full px-3.5 py-1 text-xs font-medium text-white font-body inline-block mb-3">
-                Tư Vấn Riêng
+                Chuẩn bị yêu cầu tư vấn
               </div>
 
               <h2 className="font-heading italic font-medium text-3xl sm:text-5xl md:text-[3.2rem] text-foreground leading-[1.12] tracking-[-0.02em] text-balance">
-                Lên Kế Hoạch Hành Trình Cùng Cố Vấn
+                Phác thảo chuyến đi của bạn
               </h2>
 
               <p className="mt-3 text-sm md:text-base text-white/90 font-body font-light leading-relaxed max-w-md">
-                Chia sẻ mùa đi yêu thích, số ngày dự kiến và mong muốn riêng của
-                bạn. Đội ngũ của chúng tôi sẽ đề xuất lịch trình chi tiết hoàn
-                toàn miễn phí và chưa yêu cầu đặt cọc.
+                Chọn hành trình, thời gian dự kiến và mong muốn của nhóm để xem
+                lại thông tin trước khi liên hệ. {FORM_NOTICE}
               </p>
 
               <div className="mt-8 pt-6 border-t border-white/20 space-y-5">
@@ -178,11 +158,11 @@ export default function ConsultationSection() {
             </div>
 
             <div className="mt-8 pt-4 border-t border-white/15 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-body text-white/75 tabular-nums">
-              <span>Phản hồi trong 24 giờ</span>
+              <span>Lịch trình theo nhu cầu</span>
               <span aria-hidden="true">·</span>
               <span>Nhóm nhỏ &amp; tour riêng</span>
               <span aria-hidden="true">·</span>
-              <span>Chưa cần đặt cọc</span>
+              <span>Chưa xác nhận dịch vụ</span>
             </div>
           </motion.div>
 
@@ -209,7 +189,7 @@ export default function ConsultationSection() {
                   </div>
 
                   <h3 className="font-heading italic font-medium text-2xl sm:text-3xl text-white leading-snug">
-                    Đã Nhận Yêu Cầu Tư Vấn
+                    Bản xem trước yêu cầu
                   </h3>
 
                   <p className="mt-2.5 text-sm font-body font-light text-white/85 max-w-md mx-auto leading-relaxed">
@@ -217,8 +197,7 @@ export default function ConsultationSection() {
                     <span className="text-white font-medium">
                       {submittedData.fullName}
                     </span>
-                    . Chúng tôi đã ghi nhận thông tin và sẽ liên hệ lại với bạn
-                    qua{' '}
+                    . Đây là thông tin liên hệ bạn đã nhập:{' '}
                     <span className="text-white font-medium">
                       {submittedData.contact}
                     </span>
@@ -259,7 +238,7 @@ export default function ConsultationSection() {
                     onClick={handleReset}
                     className="mt-7 bg-white text-black rounded-full px-6 py-2.5 text-sm font-medium font-body cursor-pointer transition-transform duration-150 hover:scale-[1.02] active:scale-[0.98] hover:bg-white/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                   >
-                    Gửi yêu cầu khác
+                    Soạn yêu cầu khác
                   </button>
                 </motion.div>
               ) : (
@@ -275,7 +254,7 @@ export default function ConsultationSection() {
                 >
                   <div className="flex flex-wrap items-baseline justify-between gap-2 pb-3 border-b border-white/15">
                     <h3 className="font-heading italic font-medium text-2xl sm:text-3xl text-white leading-snug">
-                      Đăng Ký Nhận Tư Vấn
+                      Thông tin chuyến đi dự kiến
                     </h3>
                     <span className="text-xs font-body text-white/65">
                       Cần email hoặc số điện thoại
@@ -367,7 +346,7 @@ export default function ConsultationSection() {
                         htmlFor="consult-season"
                         className="block font-body text-xs font-medium text-white/85 mb-1.5"
                       >
-                        Thời điểm dự kiến đi
+                        Thời gian dự kiến đi
                       </label>
                       <select
                         id="consult-season"
@@ -424,7 +403,7 @@ export default function ConsultationSection() {
                         rows={3}
                         value={notes}
                         onChange={(e) => setNotes(e.target.value)}
-                        placeholder="Chế độ ăn uống, tốc độ di chuyển mong muốn, thời gian chụp ảnh hoặc yêu cầu phòng riêng..."
+                        placeholder="Ngày đi cụ thể, điểm khởi hành, ngân sách, chế độ ăn hoặc yêu cầu phòng riêng..."
                         className="w-full rounded-2xl bg-white/10 border border-white/20 px-4 py-2.5 text-sm font-body text-white placeholder:text-white/45 focus:outline-none focus:border-white transition-colors duration-150 resize-none"
                       />
                     </div>
@@ -441,14 +420,14 @@ export default function ConsultationSection() {
 
                   <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <span className="text-xs font-body font-light text-white/75">
-                      Thông tin của bạn chỉ được dùng để lên kế hoạch tư vấn.
+                      {FORM_NOTICE}
                     </span>
 
                     <button
                       type="submit"
                       className="bg-white text-black rounded-full px-6 py-2.5 text-sm font-medium font-body inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer transition-transform duration-150 hover:scale-[1.02] active:scale-[0.98] hover:bg-white/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                     >
-                      <span>Gửi yêu cầu tư vấn</span>
+                      <span>Xem trước yêu cầu</span>
                       <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                     </button>
                   </div>

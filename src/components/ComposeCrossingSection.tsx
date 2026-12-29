@@ -2,151 +2,22 @@ import { ArrowUpRight, Minus, Plus } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useMemo, useState } from 'react';
 import { LUXURY_EASE, LUXURY_VIEWPORT } from '../lib/motionConfig';
-import { TOUR_TITLES, formatVnd } from '../lib/tours';
+import { PRICE_LABEL, TRAVEL_STYLES } from '../lib/tours';
 
 type TripDuration = 'short' | 'long';
-type SeasonChoice = 'spring' | 'meadow' | 'cloud' | 'autumn';
+type SeasonChoice = typeof TRAVEL_STYLES[number]['id'];
 type FocusChoice = 'trails' | 'wellness' | 'photo';
-
-interface MatchedVoyage {
-  tourTitle: string;
-  durationBadge: string;
-  region: string;
-  elevation: string;
-  stayName: string;
-  perGuestVnd: number;
-  imageSrc: string;
-  imageAlt: string;
-}
-
-const VOYAGE_MATRIX: Record<TripDuration, Record<SeasonChoice, MatchedVoyage>> = {
-  short: {
-    spring: {
-      tourTitle: TOUR_TITLES.springShort,
-      durationBadge: '3 ngày / 2 đêm',
-      region: 'Thung Lũng Hoa Anh Đào',
-      elevation: '1.420 m',
-      stayName: 'Lầu Gỗ Ven Sông',
-      perGuestVnd: 12800000,
-      imageSrc: '/src/assets/images/tour_blossom_footpath_1796613063815.jpg',
-      imageAlt: 'Lối đi ven sông rợp hoa anh đào hồng ngập nắng',
-    },
-    meadow: {
-      tourTitle: TOUR_TITLES.meadowShort,
-      durationBadge: '3 ngày / 2 đêm',
-      region: 'Đồng Cỏ Vùng Cao',
-      elevation: '1.840 m',
-      stayName: 'Biệt Thự Gỗ Tuyết Tùng',
-      perGuestVnd: 14900000,
-      imageSrc: '/src/assets/images/tour_meadow_lodge_1796613064577.jpg',
-      imageAlt: 'Hiên gỗ biệt thự nhìn ra đồng cỏ hoa cúc trắng',
-    },
-    cloud: {
-      tourTitle: TOUR_TITLES.cloudShort,
-      durationBadge: '2 ngày / 1 đêm',
-      region: 'Sống Mây',
-      elevation: '3.040 m',
-      stayName: 'Trạm Nghỉ Kính Sống Mây',
-      perGuestVnd: 11500000,
-      imageSrc: '/src/assets/images/season_cloud_sea_1796612567827.jpg',
-      imageAlt: 'Đỉnh cỏ xanh phía trên biển mây trắng sáng rực',
-    },
-    autumn: {
-      tourTitle: TOUR_TITLES.autumnShort,
-      durationBadge: '3 ngày / 2 đêm',
-      region: 'Lòng Hồ Gương',
-      elevation: '2.180 m',
-      stayName: 'Nhà Gỗ Nổi Ven Hồ',
-      perGuestVnd: 13600000,
-      imageSrc: '/src/assets/images/season_autumn_mirror_1796612569476.jpg',
-      imageAlt: 'Mặt hồ mùa thu phẳng lặng phản chiếu hàng cây lá vàng',
-    },
-  },
-  long: {
-    spring: {
-      tourTitle: TOUR_TITLES.springLong,
-      durationBadge: '7 ngày / 6 đêm',
-      region: 'Thung Lũng Hoa & Hồ Gương',
-      elevation: '1.420 – 2.180 m',
-      stayName: 'Lầu Gỗ & Khu Nghỉ Bờ Hồ',
-      perGuestVnd: 36800000,
-      imageSrc: '/src/assets/images/tour_lakeside_canoe_1796613063989.jpg',
-      imageAlt: 'Xuồng gỗ neo bên cầu gỗ trên mặt hồ xanh ngọc',
-    },
-    meadow: {
-      tourTitle: TOUR_TITLES.meadowLong,
-      durationBadge: '6 ngày / 5 đêm',
-      region: 'Đồng Cỏ & Đèo Núi Cao',
-      elevation: '1.840 – 2.980 m',
-      stayName: 'Hệ Thống Nhà Gỗ Thảo Nguyên',
-      perGuestVnd: 32400000,
-      imageSrc: '/src/assets/images/tour_highland_pass_1796613064332.jpg',
-      imageAlt: 'Đường mòn sống núi phía trên tầng mây trắng',
-    },
-    cloud: {
-      tourTitle: TOUR_TITLES.cloudLong,
-      durationBadge: '8 ngày / 7 đêm',
-      region: 'Sống Mây tới Hồ Gương',
-      elevation: '2.180 – 3.040 m',
-      stayName: 'Trạm Kính & Nhà Gỗ Tuyết Tùng',
-      perGuestVnd: 41200000,
-      imageSrc: '/src/assets/images/atlas_cloudline_lounge_1796614263064.jpg',
-      imageAlt: 'Phòng kính cong ốp gỗ sồi nhìn xuống biển mây',
-    },
-    autumn: {
-      tourTitle: TOUR_TITLES.autumnLong,
-      durationBadge: '6 ngày / 5 đêm',
-      region: 'Hồ Gương & Rừng Lá Vàng',
-      elevation: '2.180 – 2.640 m',
-      stayName: 'Khu Nghỉ Rừng Lá Vàng',
-      perGuestVnd: 34200000,
-      imageSrc: '/src/assets/images/atlas_pier_breakfast_1796614262098.jpg',
-      imageAlt: 'Bữa sáng trên cầu gỗ nhìn ra mặt hồ núi phẳng lặng',
-    },
-  },
-};
-
-const ALL_VOYAGE_PREVIEWS: MatchedVoyage[] = [
-  ...Object.values(VOYAGE_MATRIX.short),
-  ...Object.values(VOYAGE_MATRIX.long),
-];
 
 const DURATION_OPTIONS: Array<{ id: TripDuration; label: string; sub: string }> = [
   { id: 'short', label: 'Chuyến ngắn ngày', sub: '2–3 ngày' },
-  { id: 'long', label: 'Hành trình dài ngày', sub: '6–8 ngày' },
+  { id: 'long', label: 'Hành trình dài ngày', sub: '4–5 ngày' },
 ];
+const SEASON_OPTIONS = TRAVEL_STYLES.map((style) => ({ id: style.id, label: style.label, months: 'Lịch trình gợi ý' }));
 
-const SEASON_OPTIONS: Array<{ id: SeasonChoice; label: string; months: string }> = [
-  { id: 'spring', label: 'Hoa anh đào', months: 'Tháng 3 – 4' },
-  { id: 'meadow', label: 'Đồng cỏ xanh', months: 'Tháng 5 – 6' },
-  { id: 'cloud', label: 'Biển mây cao', months: 'Tháng 7 – 8' },
-  { id: 'autumn', label: 'Thu hồ gương', months: 'Tháng 9 – 10' },
-];
-
-const FOCUS_OPTIONS: Array<{
-  id: FocusChoice;
-  label: string;
-  ritual: string;
-  fieldKit: string;
-}> = [
-  {
-    id: 'trails',
-    label: 'Dạo bộ & sống núi',
-    ritual: 'Đi bộ sáng sớm trên sống núi kèm bữa trưa dã ngoại giữa đồng cỏ',
-    fieldKit: 'Áo giữ nhiệt len mỏng, gậy hỗ trợ nhẹ, bản đồ giấy tuyến đường',
-  },
-  {
-    id: 'wellness',
-    label: 'Tắm gỗ & trà đạo',
-    ritual: 'Ngâm bồn gỗ Hinoki hướng núi, thưởng trà đạo và lịch trình thong thả',
-    fieldKit: 'Đồ lanh mặc nhà, tinh dầu gỗ tuyết tùng, bình giữ nhiệt thảo mộc',
-  },
-  {
-    id: 'photo',
-    label: 'Ánh sáng & nhiếp ảnh',
-    ritual: 'Đón bình minh tại cầu gỗ hồ và vị trí ngồi riêng trong trạm quan sát',
-    fieldKit: 'Ghi chú kính lọc sáng, điểm đặt chân máy bình minh, biểu đồ mây trời',
-  },
+const FOCUS_OPTIONS: Array<{ id: FocusChoice; label: string; ritual: string; fieldKit: string }> = [
+  { id: 'trails', label: 'Khám phá thiên nhiên', ritual: 'Ưu tiên cảnh quan và đi bộ; cung đường được điều chỉnh theo thể lực và thời tiết.', fieldKit: 'Giày đi bộ, nước uống, áo khoác và đồ che mưa phù hợp điểm đến.' },
+  { id: 'wellness', label: 'Nghỉ dưỡng', ritual: 'Ưu tiên khoảng nghỉ, hạn chế lịch di chuyển dày; cơ sở lưu trú cần xác nhận riêng.', fieldKit: 'Trang phục thoải mái và vật dụng cá nhân phù hợp nhu cầu nghỉ ngơi.' },
+  { id: 'photo', label: 'Văn hóa và nhiếp ảnh', ritual: 'Ưu tiên tìm hiểu đời sống địa phương; xin phép trước khi chụp ảnh người dân.', fieldKit: 'Máy ảnh hoặc điện thoại, pin dự phòng và túi bảo vệ thiết bị.' },
 ];
 
 interface ComposeCrossingSectionProps {
@@ -157,13 +28,16 @@ export default function ComposeCrossingSection({
   onSelectTour,
 }: ComposeCrossingSectionProps) {
   const [duration, setDuration] = useState<TripDuration>('short');
-  const [season, setSeason] = useState<SeasonChoice>('spring');
+  const [season, setSeason] = useState<SeasonChoice>('heritage');
   const [focus, setFocus] = useState<FocusChoice>('wellness');
   const [guests, setGuests] = useState(2);
   const [thumbError, setThumbError] = useState<Record<string, boolean>>({});
 
   const matched = useMemo(
-    () => VOYAGE_MATRIX[duration][season],
+    () => {
+      const style = TRAVEL_STYLES.find((item) => item.id === season) ?? TRAVEL_STYLES[0];
+      return duration === 'short' ? style.shortTour : style.longTour;
+    },
     [duration, season]
   );
 
@@ -177,7 +51,7 @@ export default function ComposeCrossingSection({
     [season]
   );
 
-  const totalEstimate = matched.perGuestVnd * guests;
+  const allVoyagePreviews = TRAVEL_STYLES.flatMap((style) => [style.shortTour, style.longTour]);
 
   return (
     <section
@@ -194,16 +68,16 @@ export default function ComposeCrossingSection({
         >
           <div>
             <div className="liquid-glass rounded-full px-3.5 py-1 text-xs font-medium text-white font-body inline-block mb-3">
-              Thiết Kế Hành Trình Riêng
+              Gợi ý hành trình
             </div>
             <h2 className="font-heading italic font-medium text-3xl sm:text-5xl md:text-[3.35rem] text-foreground leading-[1.12] tracking-[-0.02em] text-balance max-w-2xl">
-              Tự Phối Nhịp Đi Cho Chuyến Nghỉ Của Bạn
+              Chọn chuyến đi phù hợp với bạn
             </h2>
           </div>
 
           <p className="text-sm md:text-base text-white/85 max-w-md font-body font-light leading-relaxed">
-            Chọn thời lượng, mùa hoa, phong cách trải nghiệm và số người đi để
-            xem ngay gói hành trình gợi ý kèm chi phí ước tính trọn gói.
+            Chọn thời lượng, nhóm điểm đến, sở thích và số khách để tham khảo
+            hành trình. Giá và dịch vụ cần được xác nhận theo ngày đi.
           </p>
         </motion.div>
 
@@ -221,7 +95,7 @@ export default function ComposeCrossingSection({
                   01. Thời lượng chuyến đi
                 </span>
                 <span className="text-xs font-body text-white/65">
-                  Cuối tuần nhẹ nhàng hoặc trọn tuần
+                  Từ 2 đến 5 ngày
                 </span>
               </div>
               <div className="grid grid-cols-2 gap-2.5">
@@ -258,10 +132,10 @@ export default function ComposeCrossingSection({
             <div className="pt-5 border-t border-white/15">
               <div className="flex items-baseline justify-between gap-2 mb-3">
                 <span className="text-xs font-body font-medium text-white/85 tabular-nums">
-                  02. Mùa bạn muốn đi
+                  02. Nhóm điểm đến
                 </span>
                 <span className="text-xs font-body text-white/65">
-                  Lịch hoa nở &amp; trời quang
+                  Chọn cảm hứng chuyến đi
                 </span>
               </div>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -363,11 +237,11 @@ export default function ComposeCrossingSection({
             <div>
               <div className="flex items-start gap-4">
                 <div className="relative h-16 w-20 rounded-2xl overflow-hidden bg-sky-900/40 shrink-0 shadow-sm">
-                  {ALL_VOYAGE_PREVIEWS.map((preview) => {
-                    const isActive = preview.tourTitle === matched.tourTitle;
+                  {allVoyagePreviews.map((preview) => {
+                    const isActive = preview.title === matched.title;
                     return (
                       <div
-                        key={preview.tourTitle}
+                        key={preview.title}
                         aria-hidden={!isActive}
                         className={`absolute inset-0 transform-gpu transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                           isActive
@@ -375,7 +249,7 @@ export default function ComposeCrossingSection({
                             : 'opacity-0 scale-[1.03] pointer-events-none z-0'
                         }`}
                       >
-                        {!thumbError[preview.tourTitle] ? (
+                        {!thumbError[preview.title] ? (
                           <img
                             src={preview.imageSrc}
                             alt={isActive ? preview.imageAlt : ''}
@@ -386,7 +260,7 @@ export default function ComposeCrossingSection({
                             onError={() =>
                               setThumbError((prev) => ({
                                 ...prev,
-                                [preview.tourTitle]: true,
+                                [preview.title]: true,
                               }))
                             }
                             className="w-full h-full object-cover"
@@ -400,23 +274,23 @@ export default function ComposeCrossingSection({
                 </div>
 
                 <motion.div
-                  key={`compose-title-${matched.tourTitle}`}
+                  key={`compose-title-${matched.title}`}
                   initial={{ opacity: 0, y: 4 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.24, ease: LUXURY_EASE }}
                   className="min-w-0"
                 >
                   <p className="text-xs font-body text-white/75 tabular-nums truncate">
-                    {selectedSeason.months} · {matched.durationBadge}
+                    {selectedSeason.months} · {matched.duration}
                   </p>
                   <h3 className="font-heading italic font-medium text-xl sm:text-2xl text-white leading-snug mt-0.5">
-                    {matched.tourTitle}
+                    {matched.title}
                   </h3>
                 </motion.div>
               </div>
 
               <motion.div
-                key={`compose-meta-${matched.tourTitle}-${focus}`}
+                key={`compose-meta-${matched.title}-${focus}`}
                 initial={{ opacity: 0, y: 4 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.24, ease: LUXURY_EASE }}
@@ -425,10 +299,10 @@ export default function ComposeCrossingSection({
                 <div className="mt-5 pt-4 border-t border-white/15 grid grid-cols-2 gap-4">
                   <div>
                     <span className="block text-[11px] font-body text-white/65">
-                      Vùng &amp; cao độ
+                      Điểm đến &amp; điểm khởi hành
                     </span>
                     <span className="mt-0.5 block text-xs sm:text-sm font-body font-medium text-white tabular-nums">
-                      {matched.region} · {matched.elevation}
+                      {matched.region} · Khởi hành từ {matched.departurePoint}
                     </span>
                   </div>
                   <div>
@@ -452,7 +326,7 @@ export default function ComposeCrossingSection({
                   </div>
                   <div>
                     <span className="block text-[11px] font-body text-white/65">
-                      Hành trang chuẩn bị sẵn
+                      Hành trang nên chuẩn bị
                     </span>
                     <p className="mt-0.5 text-xs sm:text-sm font-body font-light text-white/90 leading-relaxed">
                       {selectedFocus.fieldKit}
@@ -465,25 +339,25 @@ export default function ComposeCrossingSection({
             <div className="mt-6 pt-4 border-t border-white/20 flex flex-wrap items-end justify-between gap-4">
               <div>
                 <span className="block text-[11px] font-body text-white/75 tabular-nums">
-                  {formatVnd(matched.perGuestVnd)} / khách ·{' '}
+                  {guests} khách dự kiến ·{' '}
                   {guests >= 6 ? 'Đoàn riêng' : 'Nhóm nhỏ'}
                 </span>
                 <div className="flex items-baseline gap-2 mt-0.5">
                   <span className="font-body font-semibold text-2xl sm:text-3xl text-white tabular-nums leading-none">
-                    {formatVnd(totalEstimate)}
+                    {PRICE_LABEL}
                   </span>
                   <span className="text-xs font-body text-white/70">
-                    ước tính trọn gói
+                    giá theo ngày đi và dịch vụ
                   </span>
                 </div>
               </div>
 
               <button
                 type="button"
-                onClick={() => onSelectTour(matched.tourTitle)}
+                onClick={() => onSelectTour(matched.title)}
                 className="bg-white text-black rounded-full px-5 py-2.5 text-xs sm:text-sm font-medium font-body inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer transition-transform duration-150 hover:scale-[1.02] active:scale-[0.98] hover:bg-white/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
-                <span>Đặt gói này</span>
+                <span>Tìm hiểu tour này</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>

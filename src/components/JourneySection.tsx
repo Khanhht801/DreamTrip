@@ -13,58 +13,10 @@ interface JourneyStep {
 }
 
 const JOURNEY_STEPS: JourneyStep[] = [
-  {
-    number: '01',
-    timing: 'Trước 4 tuần',
-    title: 'Thăm Khám & Tư Vấn',
-    summary:
-      'Kiểm tra sức khỏe nhẹ nhàng và định hướng thích ứng độ cao theo thể trạng riêng, hoàn toàn không yêu cầu tập luyện nặng.',
-    detailTitle: 'Thiết Lập Nhịp Đi Phù Hợp',
-    checklist: [
-      'Trao đổi riêng về độ cao cùng bác sĩ đồng hành của chuyến đi',
-      'Điều chỉnh nhịp di chuyển khớp với khung thời tiết mùa bạn chọn',
-      'Điều phối riêng xe đưa đón từ bờ biển và nơi lưu trú trước khởi hành',
-    ],
-  },
-  {
-    number: '02',
-    timing: 'Trước 2 tuần',
-    title: 'Gặp Gỡ & Xem Lộ Trình',
-    summary:
-      'Làm quen với trưởng đoàn và các bạn đồng hành để xem trước cung đường qua thung lũng, hồ gương và sống mây.',
-    detailTitle: 'Rà Soát Cung Đường & Thời Tiết',
-    checklist: [
-      'Cập nhật dự báo tầm nhìn thực tế tại Đồi Hoa và Lòng Hồ Gương',
-      'Trải nghiệm trước không gian khoang kính và nội thất tại nhà chờ',
-      'Chốt thực đơn theo mùa và sở thích trà đạo cho suốt hành trình',
-    ],
-  },
-  {
-    number: '03',
-    timing: 'Trước 48 giờ',
-    title: 'Chuẩn Bị Trang Phục & Nghỉ Đêm',
-    summary:
-      'Nhận trang phục nhẹ thoáng chuyên dụng và nghỉ ngơi tại nhà gỗ ven hồ trong đêm trước giờ bình minh khởi hành.',
-    detailTitle: 'Một Đêm Tĩnh Lặng Bên Hồ',
-    checklist: [
-      'Trang phục may đo gọn nhẹ, giữ ấm tốt khi lên các tầng mây cao',
-      'Nghỉ đêm yên ả bên bến gỗ trong lúc sương sớm còn giăng mặt hồ',
-      'Hành lý được chuyển thẳng về phòng Kính Toàn Cảnh của bạn',
-    ],
-  },
-  {
-    number: '04',
-    timing: 'Sáng khởi hành',
-    title: 'Cất Cánh Êm Ái',
-    summary:
-      'Lên khoang dọc cầu gỗ lúc rạng đông khi hệ thống đẩy tĩnh lặng đưa bạn nhẹ nhàng vươn lên bầu trời quang đãng.',
-    detailTitle: 'Đón Bình Minh Tại Bến Alpha',
-    checklist: [
-      'Dạo bộ ven hồ tới bến khởi hành trước giờ cất cánh 90 phút',
-      'Khoang kính toàn cảnh cách âm êm dịu từ mọi vị trí ghế ngồi',
-      'Thưởng thức trà sớm khi hành trình chạm tới biển mây trắng xóa',
-    ],
-  },
+  { number: '01', timing: 'Khi bắt đầu lên kế hoạch', title: 'Chọn điểm đến', summary: 'Xác định nơi muốn đến, số ngày, số khách và mức ngân sách dự kiến.', detailTitle: 'Nhu cầu của nhóm', checklist: ['Chọn điểm khởi hành và ngày đi dự kiến', 'Trao đổi về trẻ em, người cao tuổi và mức vận động', 'Ghi lại nhu cầu ăn uống và lưu trú'] },
+  { number: '02', timing: 'Trước khi đặt dịch vụ', title: 'Thống nhất lịch trình', summary: 'Rà soát tuyến đi, phương tiện và dịch vụ trước khi quyết định.', detailTitle: 'Thông tin cần xác nhận', checklist: ['Kiểm tra thời gian di chuyển giữa các điểm', 'Xác nhận giá, khoản bao gồm và phụ thu', 'Đọc điều kiện thanh toán, đổi và hủy'] },
+  { number: '03', timing: 'Trước ngày khởi hành', title: 'Chuẩn bị hành trang', summary: 'Kiểm tra giấy tờ, hành lý và thời tiết phù hợp với chuyến đi.', detailTitle: 'Danh sách chuẩn bị', checklist: ['Mang giấy tờ theo yêu cầu của phương tiện và nơi lưu trú', 'Chuẩn bị trang phục, giày và đồ che mưa phù hợp', 'Lưu thông tin liên hệ điều hành được cung cấp khi xác nhận'] },
+  { number: '04', timing: 'Ngày khởi hành', title: 'Bắt đầu chuyến đi', summary: 'Có mặt tại điểm hẹn theo thời gian đã thống nhất và kiểm tra hành lý.', detailTitle: 'Sẵn sàng lên đường', checklist: ['Kiểm tra lại giờ đón và điểm hẹn', 'Tuân thủ hướng dẫn an toàn tại mỗi điểm tham quan', 'Tôn trọng văn hóa, người dân và cảnh quan địa phương'] },
 ];
 
 interface JourneySectionProps {
@@ -91,16 +43,16 @@ export default function JourneySection({ onClaimSpot }: JourneySectionProps) {
         >
           <div>
             <div className="liquid-glass rounded-full px-3.5 py-1 text-xs font-medium text-white font-body inline-block mb-3">
-              Quy Trình Khởi Hành
+              Chuẩn bị chuyến đi
             </div>
             <h2 className="font-heading italic font-medium text-3xl sm:text-5xl md:text-[3.35rem] text-foreground leading-[1.12] tracking-[-0.02em] text-balance">
-              Từ Ngày Chuẩn Bị Tới Giờ Cất Cánh
+              Từ ý tưởng đến ngày lên đường
             </h2>
           </div>
 
           <p className="text-sm md:text-base text-white/85 max-w-sm font-body font-light leading-relaxed">
-            Mỗi chuyến đi diễn ra theo nhịp chậm rãi — bốn bước nhẹ nhàng từ
-            khâu chuẩn bị đến buổi sáng vượt mây.
+            Bốn bước để chuẩn bị một chuyến đi Việt Nam phù hợp với nhu cầu,
+            thời gian và nhịp di chuyển của bạn.
           </p>
         </motion.div>
 
@@ -197,7 +149,7 @@ export default function JourneySection({ onClaimSpot }: JourneySectionProps) {
                 onClick={onClaimSpot}
                 className="bg-white text-black rounded-full px-5 py-2.5 text-sm font-medium font-body inline-flex items-center gap-2 whitespace-nowrap shrink-0 self-start lg:self-center cursor-pointer transition-colors duration-150 hover:bg-white/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
-                <span>Bắt đầu bước {activeStep.number}</span>
+                <span>Chuẩn bị yêu cầu tư vấn</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </button>
           </motion.div>

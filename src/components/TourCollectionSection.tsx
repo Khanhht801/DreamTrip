@@ -1,287 +1,18 @@
+import IllustrationNote from './IllustrationNote';
 import { ArrowUpRight, Calendar, Compass, Footprints, Users } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useMemo, useState } from 'react';
 import { LUXURY_EASE, LUXURY_VIEWPORT } from '../lib/motionConfig';
-import { TOUR_TITLES } from '../lib/tours';
+import { CONTENT_NOTICE, TOUR_LIST } from '../lib/tours';
 
 type TourDurationFilter = 'all' | 'short' | 'long';
 
-interface ItineraryLeg {
-  dayLabel: string;
-  title: string;
-  elevationMeta: string;
-  morning: string;
-  afternoon: string;
-  eveningStay: string;
-}
-
-interface CuratedTour {
-  id: string;
-  category: Exclude<TourDurationFilter, 'all'>;
-  categoryLabel: string;
-  title: string;
-  region: string;
-  duration: string;
-  groupSize: string;
-  pace: string;
-  tariff: string;
-  summary: string;
-  imageSrc: string;
-  imageAlt: string;
-  itinerary: ItineraryLeg[];
-}
-
-const CURATED_TOURS: CuratedTour[] = [
-  {
-    id: 'blossom-river-walk',
-    category: 'short',
-    categoryLabel: 'Ngắn ngày · 3 ngày',
-    title: TOUR_TITLES.springShort,
-    region: 'Thung Lũng Sông Hoa Anh Đào',
-    duration: '3 ngày / 2 đêm',
-    groupSize: 'Tối đa 8 khách',
-    pace: 'Nhẹ nhàng · 6 km/ngày',
-    tariff: '12.800.000₫ / khách',
-    summary:
-      'Kỳ nghỉ cuối tuần thư thái đúng mùa anh đào nở rộ, nối liền lối đi bộ lát đá cổ với những lầu trà gỗ tuyết tùng ven sông.',
-    imageSrc: '/src/assets/images/tour_blossom_footpath_1796613063815.jpg',
-    imageAlt:
-      'Lối đi lát đá và cầu gỗ bắc qua dòng sông êm đềm rợp bóng hoa anh đào hồng dưới trời xanh',
-    itinerary: [
-      {
-        dayLabel: 'Ngày 01',
-        title: 'Đón đoàn & dạo bước ven sông hoa',
-        elevationMeta: '1.420 m · 4,5 km đường sông',
-        morning: 'Đưa đón từ bến biển vào Thung Lũng Hoa Anh Đào, thưởng thức trà matcha chào đón bên bờ đá.',
-        afternoon: 'Dạo bộ cùng hướng dẫn viên qua cầu gỗ dưới tán anh đào đang vào độ nở đẹp nhất.',
-        eveningStay: 'Lầu Gỗ Ven Sông · Suite hướng vườn',
-      },
-      {
-        dayLabel: 'Ngày 02',
-        title: 'Lầu trà ven suối & hoàng hôn thung lũng',
-        elevationMeta: '1.510 m · 6,2 km vòng tròn',
-        morning: 'Đi bộ sáng sớm giữa làn sương mỏng dọc bờ kè trước khi đông khách.',
-        afternoon: 'Trải nghiệm trà đạo thủ công trên hiên gỗ đón nắng nhìn ra mây trôi.',
-        eveningStay: 'Lầu Gỗ Ven Sông · Bồn ngâm tuyết tùng',
-      },
-      {
-        dayLabel: 'Ngày 03',
-        title: 'Bữa sáng vườn hoa & trở về',
-        elevationMeta: '1.420 m · 2,5 km lối vườn',
-        morning: 'Dùng bữa sáng ngoài trời giữa triền hoa dại và không khí xuân trong lành.',
-        afternoon: 'Dạo bước nhẹ nhàng ra bến thung lũng và xe đưa về trước giờ chiều.',
-        eveningStay: 'Trả phòng & đưa đón về điểm hẹn',
-      },
-    ],
-  },
-  {
-    id: 'daisy-meadow-crossing',
-    category: 'short',
-    categoryLabel: 'Ngắn ngày · 3 ngày',
-    title: TOUR_TITLES.meadowShort,
-    region: 'Đồng Cỏ Vùng Cao',
-    duration: '3 ngày / 2 đêm',
-    groupSize: 'Tối đa 10 khách',
-    pace: 'Vừa phải · 8 km/ngày',
-    tariff: '14.900.000₫ / khách',
-    summary:
-      'Bước thẳng từ hiên gỗ tuyết tùng ngập nắng vào đồng hoa cúc trắng trải dài, bên những dòng suối tuyết tan và đỉnh núi hùng vĩ.',
-    imageSrc: '/src/assets/images/tour_meadow_lodge_1796613064577.jpg',
-    imageAlt:
-      'Hiên biệt thự gỗ tuyết tùng với ghế vải lanh nhìn ra đồng hoa cúc trắng và dãy núi tuyết',
-    itinerary: [
-      {
-        dayLabel: 'Ngày 01',
-        title: 'Chào đón tại Nhà Gỗ Thảo Nguyên',
-        elevationMeta: '1.840 m · 4 km dạo đồng cỏ',
-        morning: 'Nhận phòng tại hiên biệt thự gỗ nhìn thẳng về rặng núi tuyết phía xa.',
-        afternoon: 'Dạo bước nhẹ nhàng qua thảm hoa cúc trắng ven con suối hạ nguồn.',
-        eveningStay: 'Biệt Thự Gỗ Tuyết Tùng · Ban công đón nắng',
-      },
-      {
-        dayLabel: 'Ngày 02',
-        title: 'Cung đường đồng cỏ trên cao',
-        elevationMeta: '2.260 m · 9,5 km vòng núi',
-        morning: 'Men theo đường mòn lên trên rừng thông tới các triền hoa dại lộng gió.',
-        afternoon: 'Dùng bữa trưa dã ngoại giữa đồng cỏ nhìn xuống thung lũng và tầng mây tích.',
-        eveningStay: 'Biệt Thự Gỗ Tuyết Tùng · Tiệc tối ấm cúng',
-      },
-      {
-        dayLabel: 'Ngày 03',
-        title: 'Bình minh hiên gỗ & xuống thung lũng',
-        elevationMeta: '1.840 m · 3,2 km lối suối',
-        morning: 'Thưởng thức cà phê sáng thong thả khi nắng mai tan dần lớp sương sớm.',
-        afternoon: 'Dạo bước cuối cùng bên bờ suối trước khi xe đón về lúc 15:00.',
-        eveningStay: 'Trả phòng & trở về',
-      },
-    ],
-  },
-  {
-    id: 'cloudline-sunrise-ridge',
-    category: 'short',
-    categoryLabel: 'Ngắn ngày · 2 ngày',
-    title: TOUR_TITLES.cloudShort,
-    region: 'Sống Mây',
-    duration: '2 ngày / 1 đêm',
-    groupSize: 'Tối đa 6 khách',
-    pace: 'Vừa phải · 7 km/ngày',
-    tariff: '11.500.000₫ / khách',
-    summary:
-      'Một đêm nghỉ trên cao độ 3.040m phía trên biển mây trắng, đón ánh bình minh đầu tiên nhuộm vàng những đỉnh đá granite.',
-    imageSrc: '/src/assets/images/season_cloud_sea_1796612567827.jpg',
-    imageAlt:
-      'Đỉnh núi cỏ xanh ngập nắng nhìn xuống biển mây trắng sáng rực và đỉnh núi xa',
-    itinerary: [
-      {
-        dayLabel: 'Ngày 01',
-        title: 'Chinh phục Sống Mây',
-        elevationMeta: '3.040 m · 6,5 km sống núi',
-        morning: 'Di chuyển lên yên núi cao khi biển mây chiều bắt đầu kết tụ bên dưới.',
-        afternoon: 'Dạo bộ trên triền cỏ hoa ngập nắng nằm hẳn phía trên tầng sương.',
-        eveningStay: 'Trạm Nghỉ Kính Sống Mây · Phòng toàn cảnh',
-      },
-      {
-        dayLabel: 'Ngày 02',
-        title: 'Bình minh biển mây & trở về',
-        elevationMeta: '3.040 m · 5 km sườn nam',
-        morning: 'Uống trà nóng tại điểm ngắm cỏ xanh khi mặt trời lên trên rìa biển mây.',
-        afternoon: 'Xuống dốc nhẹ nhàng qua rừng thông về lại trạm thung lũng lúc 14:30.',
-        eveningStay: 'Kết thúc hành trình',
-      },
-    ],
-  },
-  {
-    id: 'spring-blossom-lakes-loop',
-    category: 'long',
-    categoryLabel: 'Dài ngày · 7 ngày',
-    title: TOUR_TITLES.springLong,
-    region: 'Thung Lũng Hoa & Hồ Gương',
-    duration: '7 ngày / 6 đêm',
-    groupSize: 'Tối đa 12 khách',
-    pace: 'Cân bằng · 7–10 km/ngày',
-    tariff: '36.800.000₫ / khách',
-    summary:
-      'Hành trình mùa xuân trọn vẹn nhất kết nối những con đường anh đào ven sông, buổi sáng chèo xuồng gỗ qua Hồ Gương và đêm nghỉ tại nhà gỗ bờ hồ.',
-    imageSrc: '/src/assets/images/tour_lakeside_canoe_1796613063989.jpg',
-    imageAlt:
-      'Chiếc xuồng gỗ thủ công neo bên cầu gỗ trên hồ núi xanh ngọc phản chiếu mây trắng và núi tuyết',
-    itinerary: [
-      {
-        dayLabel: 'Ngày 1–2',
-        title: 'Thung Lũng Hoa Anh Đào & lầu trà',
-        elevationMeta: '1.420 m · 11 km trong 2 ngày',
-        morning: 'Nhận phòng và tản bộ trên những lối đá rợp hoa anh đào dọc bờ sông.',
-        afternoon: 'Dạo thuyền ngắn và thưởng thức trà theo mùa cùng người trồng trà địa phương.',
-        eveningStay: 'Lầu Gỗ Ven Sông · 2 đêm',
-      },
-      {
-        dayLabel: 'Ngày 3–5',
-        title: 'Chèo xuồng Hồ Gương & rừng thông',
-        elevationMeta: '2.180 m · 18 km ven hồ',
-        morning: 'Chèo xuồng gỗ thủ công lướt trên mặt hồ phẳng lặng trước khi gió nổi.',
-        afternoon: 'Khám phá những vịnh nhỏ yên tĩnh, mũi đất hoa dại và hiên gỗ ngắm cảnh.',
-        eveningStay: 'Khu Nghỉ Bờ Hồ Gương · 3 đêm',
-      },
-      {
-        dayLabel: 'Ngày 6–7',
-        title: 'Đài ngắm toàn cảnh & chia tay',
-        elevationMeta: '2.480 m · 9 km đường đèo',
-        morning: 'Leo nhẹ lên điểm cao phía bắc để thu trọn cả thung lũng và lòng hồ vào tầm mắt.',
-        afternoon: 'Bữa trưa chia tay bên hồ và xe đưa đón êm ái trở về.',
-        eveningStay: 'Nhà Gỗ Đỉnh Đồi · Đêm cuối & khởi hành',
-      },
-    ],
-  },
-  {
-    id: 'alpine-valley-expedition',
-    category: 'long',
-    categoryLabel: 'Dài ngày · 6 ngày',
-    title: TOUR_TITLES.meadowLong,
-    region: 'Sống Núi & Đèo Thảo Nguyên',
-    duration: '6 ngày / 5 đêm',
-    groupSize: 'Tối đa 10 khách',
-    pace: 'Năng động · 10–13 km/ngày',
-    tariff: '32.400.000₫ / khách',
-    summary:
-      'Vượt qua chuỗi đèo núi cao nối liền nhau phía trên biển mây cuộn trôi, mỗi tối dừng chân nghỉ dưỡng trong những căn nhà gỗ ấm áp.',
-    imageSrc: '/src/assets/images/tour_highland_pass_1796613064332.jpg',
-    imageAlt:
-      'Đường mòn sống núi cao uốn lượn qua sườn hoa dại phía trên biển mây trắng',
-    itinerary: [
-      {
-        dayLabel: 'Ngày 1–2',
-        title: 'Từ thung lũng lên đồng cỏ cao',
-        elevationMeta: '1.950 m · 19 km tăng độ cao dần',
-        morning: 'Rời thảm hoa hạ nguồn men theo suối trong hướng lên yên rừng thông.',
-        afternoon: 'Băng qua sườn núi quang đãng dưới vòm mây tích trắng xóa.',
-        eveningStay: 'Nhà Gỗ Thảo Nguyên Cao · 2 đêm',
-      },
-      {
-        dayLabel: 'Ngày 3–4',
-        title: 'Vượt sống núi trên biển mây',
-        elevationMeta: '2.980 m · 22 km đường đỉnh',
-        morning: 'Bước lên sống núi khoáng đạt nhìn xuống biển mây bao la phủ kín thung lũng.',
-        afternoon: 'Nghỉ chân tại các trạm đá cổ uống trà thảo mộc ấm áp.',
-        eveningStay: 'Trạm Nghỉ Yên Núi · 2 đêm',
-      },
-      {
-        dayLabel: 'Ngày 5–6',
-        title: 'Xuống dốc hoa dại & trở về',
-        elevationMeta: '1.720 m · 12 km đổ dốc',
-        morning: 'Hạ xuống triền nam ngập nắng xen giữa hoa cúc dại và thông xanh.',
-        afternoon: 'Thư giãn phòng xông gỗ tuyết tùng và dùng bữa tối kết thúc hành trình.',
-        eveningStay: 'Nhà Nông Trại Thung Lũng · Trả phòng ngày 6',
-      },
-    ],
-  },
-  {
-    id: 'golden-foliage-grand-tour',
-    category: 'long',
-    categoryLabel: 'Dài ngày · 6 ngày',
-    title: TOUR_TITLES.autumnLong,
-    region: 'Hồ Gương & Rừng Lá Vàng',
-    duration: '6 ngày / 5 đêm',
-    groupSize: 'Tối đa 10 khách',
-    pace: 'Nhẹ nhàng · 7–9 km/ngày',
-    tariff: '34.200.000₫ / khách',
-    summary:
-      'Sáu ngày thu trong trẻo dành riêng cho những ai mê mặt hồ gương phẳng lặng, rừng thông vàng hổ phách và bầu trời xanh sâu lắng.',
-    imageSrc: '/src/assets/images/season_autumn_mirror_1796612569476.jpg',
-    imageAlt:
-      'Mặt hồ núi mùa thu phẳng lặng phản chiếu rừng cây lá vàng, mây trắng và đỉnh núi tuyết',
-    itinerary: [
-      {
-        dayLabel: 'Ngày 1–2',
-        title: 'Đặt chân tới Hồ Gương mùa thu',
-        elevationMeta: '2.180 m · 13 km vòng hồ',
-        morning: 'Dạo bộ bình minh ngắm sắc lá vàng phản chiếu trên mặt nước bên núi tuyết.',
-        afternoon: 'Vẽ ký họa ven bờ và hướng dẫn chụp ảnh ánh sáng tự nhiên.',
-        eveningStay: 'Nhà Kính Hồ Gương · 2 đêm',
-      },
-      {
-        dayLabel: 'Ngày 3–4',
-        title: 'Đèo rừng lá vàng & lầu trà cổ',
-        elevationMeta: '2.640 m · 16 km đường rừng',
-        morning: 'Leo nhẹ những lối mòn trải đầy lá kim vàng óng dưới nắng thu dịu.',
-        afternoon: 'Thưởng trà rang ấm áp trong lầu trà gỗ cổ giữa thung lũng.',
-        eveningStay: 'Khu Nghỉ Rừng Lá Vàng · 2 đêm',
-      },
-      {
-        dayLabel: 'Ngày 5–6',
-        title: 'Chuyến thuyền lặng & chia tay',
-        elevationMeta: '2.180 m · 8 km băng đồng',
-        morning: 'Chuyến thuyền gỗ êm ả lướt qua trọn mặt hồ Gương buổi sáng.',
-        afternoon: 'Tiệc trà chia tay tại sân gỗ trước khi xe đưa về bến biển.',
-        eveningStay: 'Khu Nghỉ Rừng Lá Vàng · Trả phòng ngày 6',
-      },
-    ],
-  },
-];
+const CURATED_TOURS = TOUR_LIST;
 
 const FILTERS: Array<{ id: TourDurationFilter; label: string }> = [
   { id: 'all', label: 'Tất cả tour' },
   { id: 'short', label: 'Ngắn ngày · 2–3 ngày' },
-  { id: 'long', label: 'Dài ngày · 6–8 ngày' },
+  { id: 'long', label: 'Dài ngày · 4–5 ngày' },
 ];
 
 interface TourCollectionSectionProps {
@@ -350,11 +81,12 @@ export default function TourCollectionSection({
         >
           <div>
             <div className="liquid-glass rounded-full px-3.5 py-1 text-xs font-medium text-white font-body inline-block mb-3">
-              Bộ Sưu Tập Tour
+              Tour Việt Nam
             </div>
             <h2 className="font-heading italic font-medium text-3xl sm:text-5xl md:text-[3.35rem] text-foreground leading-[1.12] tracking-[-0.02em] text-balance">
-              Chuyến Đi Ngắn Ngày &amp; Hành Trình Dài Ngày
+              Khám phá Việt Nam theo nhịp riêng
             </h2>
+            <IllustrationNote />
           </div>
 
           <div
@@ -564,7 +296,7 @@ export default function TourCollectionSection({
                     <div>
                       <span className="inline-flex items-center gap-1.5 text-[11px] font-body text-white/70">
                         <Compass className="h-3.5 w-3.5" aria-hidden="true" />
-                        Trọn gói
+                        Báo giá
                       </span>
                       <span className="mt-0.5 block text-xs sm:text-sm font-body font-medium text-white tabular-nums">
                         {activeTour.tariff}
@@ -575,7 +307,7 @@ export default function TourCollectionSection({
                   <div className="mt-5 pt-5 border-t border-white/15">
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <span className="text-xs font-body font-medium text-white/80">
-                        Chi tiết lịch trình từng chặng
+                        Lịch trình gợi ý theo ngày
                       </span>
 
                       <div
@@ -652,14 +384,14 @@ export default function TourCollectionSection({
 
                   <div className="mt-6 pt-4 border-t border-white/15 flex flex-wrap items-center justify-between gap-3">
                     <span className="text-xs font-body font-light text-white/75">
-                      Bao gồm xe đưa đón, hướng dẫn viên &amp; lưu trú nhà gỗ
+                      {CONTENT_NOTICE}
                     </span>
                     <button
                       type="button"
                       onClick={() => onSelectTour(activeTour.title)}
                       className="bg-white text-black rounded-full px-5 py-2.5 text-xs sm:text-sm font-medium font-body inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer transition-transform duration-150 hover:scale-[1.02] active:scale-[0.98] hover:bg-white/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                     >
-                      <span>Đặt tour này</span>
+                      <span>Tìm hiểu tour này</span>
                       <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                     </button>
                   </div>

@@ -1,7 +1,9 @@
+import IllustrationNote from './IllustrationNote';
 import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useState } from 'react';
 import { LUXURY_EASE, LUXURY_VIEWPORT } from '../lib/motionConfig';
+import { TOURS } from '../lib/tours';
 
 interface DayMoment {
   id: string;
@@ -14,50 +16,10 @@ interface DayMoment {
 }
 
 const DAY_MOMENTS: DayMoment[] = [
-  {
-    id: 'dawn-mist',
-    tabLabel: 'Sương sớm',
-    timeMeta: '06:15 · Sương mai · 12°C Gió nhẹ',
-    title: 'Ánh Sáng Đầu Ngày Trên Mặt Hồ',
-    description:
-      'Những dải sương mỏng trôi ngang mặt hồ phẳng lặng khi tia nắng hồng đầu tiên chạm nhẹ lên rặng hoa anh đào ven cầu gỗ.',
-    imageSrc: '/src/assets/images/moment_dawn_mist_1796531901091.jpg',
-    imageAlt:
-      'Bình minh mờ sương bên hồ núi cao phản chiếu bầu trời hồng nhạt, hoa anh đào và bến xuồng gỗ',
-  },
-  {
-    id: 'sunlit-meadow',
-    tabLabel: 'Đồng nắng',
-    timeMeta: '11:40 · Nắng trưa · 19°C Trời quang',
-    title: 'Dọc Dòng Suối Hoa Dại',
-    description:
-      'Những đám mây trắng vươn cao phía trên đỉnh tuyết trong khi dòng suối mát lành uốn mình qua thảm hoa dại rực rỡ giữa thung lũng.',
-    imageSrc: '/src/assets/images/moment_sunlit_meadow_1796531903159.jpg',
-    imageAlt:
-      'Đồng cỏ giữa trưa ngập nắng đầy hoa dại trắng và hồng bên dòng suối trong dưới tầng mây tích',
-  },
-  {
-    id: 'blossom-canopy',
-    tabLabel: 'Tán hoa chiều',
-    timeMeta: '15:20 · Gió chiều · 21°C Nắng dịu',
-    title: 'Dưới Tán Anh Đào Rợp Bóng',
-    description:
-      'Tản bộ trên lối nhỏ sườn đồi phủ đầy cánh hoa hồng mỏng manh, phóng tầm mắt qua những triền cỏ xanh mướt và mặt hồ êm ả.',
-    imageSrc: '/src/assets/images/moment_blossom_canopy_1796531903038.jpg',
-    imageAlt:
-      'Góc nhìn qua những cành hoa anh đào hồng hướng ra đồi xanh, mặt hồ phẳng lặng và mây chiều',
-  },
-  {
-    id: 'golden-lake',
-    tabLabel: 'Hoàng hôn hồ',
-    timeMeta: '17:45 · Giờ vàng · 16°C Tĩnh gió',
-    title: 'Phản Chiếu Ánh Nắng Chiều',
-    description:
-      'Nắng chiều nhuộm vàng những vách đá hoa cương và mái nhà gỗ ven bờ, trong khi mặt hồ soi rõ sắc trời biến chuyển trong tĩnh lặng.',
-    imageSrc: '/src/assets/images/moment_golden_lake_1796531902668.jpg',
-    imageAlt:
-      'Hồ núi lúc hoàng hôn phản chiếu mây trời nhuộm nắng ấm, đỉnh núi và những căn nhà gỗ ven bờ',
-  },
+  { id: 'heritage', tabLabel: 'Di sản', timeMeta: 'Ninh Bình · Lịch trình gợi ý', title: 'Giữa núi đá vôi và dấu tích cố đô', description: TOURS.ninhBinh.summary, imageSrc: TOURS.ninhBinh.imageSrc, imageAlt: TOURS.ninhBinh.imageAlt },
+  { id: 'highlands', tabLabel: 'Bản làng', timeMeta: 'Sa Pa · Lịch trình gợi ý', title: 'Tìm hiểu đời sống vùng cao', description: TOURS.saPa.summary, imageSrc: TOURS.saPa.imageSrc, imageAlt: TOURS.saPa.imageAlt },
+  { id: 'coffee', tabLabel: 'Cà phê', timeMeta: 'Đà Lạt · Lịch trình gợi ý', title: 'Một khoảng nghỉ trên cao nguyên', description: TOURS.daLat.summary, imageSrc: TOURS.daLat.imageSrc, imageAlt: TOURS.daLat.imageAlt },
+  { id: 'island', tabLabel: 'Biển đảo', timeMeta: 'Phú Quốc · Lịch trình gợi ý', title: 'Thư giãn theo nhịp sống đảo', description: TOURS.phuQuoc.summary, imageSrc: TOURS.phuQuoc.imageSrc, imageAlt: TOURS.phuQuoc.imageAlt },
 ];
 
 interface ExperiencesSectionProps {
@@ -97,16 +59,17 @@ export default function ExperiencesSection({
             Trải Nghiệm
           </div>
           <h2 className="font-heading italic font-medium text-3xl sm:text-5xl md:text-[3.35rem] text-foreground leading-[1.12] tracking-[-0.02em] text-balance max-w-2xl">
-            Bốn Khoảnh Khắc Một Ngày Giữa Tầng Mây
+            Những trải nghiệm mang dấu ấn Việt Nam
           </h2>
+            <IllustrationNote />
           <p className="mt-3 text-sm md:text-base text-white/90 max-w-xl font-body font-light leading-relaxed">
-            Cảm nhận sắc trời biến chuyển từng giờ, từ làn sương sớm bên cầu gỗ
-            tới ánh nắng chiều vàng ươm trên mặt hồ núi cao.
+            Chọn trải nghiệm gần với sở thích của bạn, từ di sản và bản làng
+            đến văn hóa cà phê và những ngày nghỉ biển.
           </p>
 
           <div
             role="tablist"
-            aria-label="Các khoảnh khắc trong ngày"
+            aria-label="Chọn trải nghiệm du lịch"
             className="liquid-glass rounded-full p-1.5 inline-flex flex-wrap items-center justify-center gap-1 mt-6 mb-6"
           >
             {DAY_MOMENTS.map((moment, idx) => {
@@ -201,7 +164,7 @@ export default function ExperiencesSection({
               <button
                 type="button"
                 onClick={handlePrev}
-                aria-label="Khoảnh khắc trước"
+                aria-label="Trải nghiệm trước"
                 className="liquid-glass h-9 w-9 rounded-full flex items-center justify-center text-white cursor-pointer transition-transform duration-200 hover:scale-105 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 <ChevronLeft className="h-4 w-4" aria-hidden="true" />
@@ -209,7 +172,7 @@ export default function ExperiencesSection({
               <button
                 type="button"
                 onClick={handleNext}
-                aria-label="Khoảnh khắc tiếp theo"
+                aria-label="Trải nghiệm tiếp theo"
                 className="liquid-glass h-9 w-9 rounded-full flex items-center justify-center text-white cursor-pointer transition-transform duration-200 hover:scale-105 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 <ChevronRight className="h-4 w-4" aria-hidden="true" />
@@ -238,7 +201,7 @@ export default function ExperiencesSection({
               onClick={onClaimSpot}
               className="liquid-glass-strong rounded-full px-5 py-2.5 text-sm font-medium text-white font-body inline-flex items-center gap-2 whitespace-nowrap shrink-0 self-start sm:self-end cursor-pointer transition-transform duration-150 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
-              <span>Đặt khung giờ này</span>
+              <span>Tìm hiểu trải nghiệm</span>
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </button>
           </div>

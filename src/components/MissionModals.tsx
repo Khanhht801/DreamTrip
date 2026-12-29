@@ -1,7 +1,7 @@
 import { ArrowUpRight, Check, Pause, Play, Volume2, VolumeX, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { type FormEvent, useEffect, useRef, useState } from 'react';
-import { ALL_SEASONAL_TOURS, TOUR_TITLES } from '../lib/tours';
+import { FORM_NOTICE, IMAGE_NOTICE, TOUR_LIST, TOUR_OPTIONS, TOURS } from '../lib/tours';
 import type { NavSection } from './Navbar';
 
 export type ActiveModal =
@@ -17,110 +17,23 @@ interface MissionModalsProps {
   onOpenClaim: () => void;
 }
 
-const SECTION_DETAILS: Record<
-  Exclude<NavSection, 'home'>,
-  {
-    title: string;
-    subtitle: string;
-    items: Array<{ name: string; meta: string; description: string }>;
-  }
-> = {
-  voyages: {
-    title: 'Các hành trình nổi bật 2026',
-    subtitle: 'Những tuyến du lịch nghỉ dưỡng và khám phá theo mùa khởi hành từ Thung lũng Meridian.',
-    items: [
-      {
-        name: TOUR_TITLES.springShort,
-        meta: 'Tháng 3 – 4 · 3 ngày 2 đêm · Tối đa 8 khách',
-        description:
-          'Chuyến đi cuối tuần thư thái dọc bờ sông rợp bóng hoa anh đào nở rộ, nghỉ tại lầu gỗ ven suối.',
-      },
-      {
-        name: TOUR_TITLES.springLong,
-        meta: 'Tháng 3 – 4 · 7 ngày 6 đêm · Tối đa 12 khách',
-        description:
-          'Hành trình trọn vẹn kết nối thung lũng hoa anh đào, chèo xuồng gỗ qua hồ gương và nghỉ tại nhà gỗ tuyết tùng.',
-      },
-      {
-        name: TOUR_TITLES.cloudLong,
-        meta: 'Tháng 7 – 8 · 8 ngày 7 đêm · Tối đa 10 khách',
-        description:
-          'Băng qua sống núi cao 3.040m trên biển mây trắng sáng rực và hạ xuống lòng hồ yên ả giữa rừng thông.',
-      },
-    ],
-  },
-  worlds: {
-    title: 'Các miền cảnh quan',
-    subtitle: 'Ba vùng địa hình đặc trưng được chọn lọc cho trải nghiệm thiên nhiên yên tĩnh.',
-    items: [
-      {
-        name: 'Thung Lũng Sông Hoa Anh Đào',
-        meta: 'Cao độ 1.420 m',
-        description:
-          'Lối mòn lát đá chạy dọc dòng sông băng trong vắt, rợp bóng anh đào hồng mỗi độ xuân về.',
-      },
-      {
-        name: 'Lòng Hồ Gương Núi Cao',
-        meta: 'Cao độ 2.180 m',
-        description:
-          'Mặt hồ phẳng lặng phản chiếu nguyên vẹn mây trắng, đỉnh núi tuyết và các căn nhà gỗ ven bờ.',
-      },
-      {
-        name: 'Sống Mây Nắng Vàng',
-        meta: 'Cao độ 3.040 m',
-        description:
-          'Đường sống núi đầy cỏ hoa nằm phía trên lớp sương mù, đón ánh nắng suốt từ bình minh tới hoàng hôn.',
-      },
-    ],
-  },
-  innovation: {
-    title: 'Dịch vụ & Tiêu chuẩn lưu trú',
-    subtitle: 'Đồng hành cùng các thương hiệu lưu trú thủ công Aeon, Vela, Apex, Orbit và Zeno.',
-    items: [
-      {
-        name: 'Kiến trúc gỗ tuyết tùng & kính toàn cảnh',
-        meta: 'Ánh sáng tự nhiên 270°',
-        description:
-          'Các khu nghỉ dưỡng và nhà quan sát mở rộng tầm nhìn thẳng ra biển mây và mặt hồ phẳng lặng.',
-      },
-      {
-        name: 'Bồn tắm gỗ Hinoki & trà đạo vùng cao',
-        meta: 'Chăm sóc thủ công',
-        description:
-          'Trải nghiệm ngâm mình thư giãn bên hiên gỗ hướng núi cùng thực đơn trà và nông sản theo mùa.',
-      },
-      {
-        name: 'Cam kết linh hoạt theo thời tiết',
-        meta: 'Hỗ trợ đổi lịch miễn phí',
-        description:
-          'Chủ động dời sang đợt nắng đẹp gần nhất nếu tầm nhìn thung lũng không đạt điều kiện lý tưởng.',
-      },
-    ],
-  },
-  'plan-launch': {
-    title: 'Chuẩn bị trước chuyến đi',
-    subtitle: 'Bốn bước nhẹ nhàng từ tư vấn lộ trình đến sáng khởi hành giữa màn sương.',
-    items: [
-      {
-        name: '01. Trao đổi & thiết kế lộ trình',
-        meta: 'Trước 4 tuần',
-        description:
-          'Tư vấn nhịp độ di chuyển, độ cao phù hợp và thực đơn cá nhân hóa theo nhu cầu của từng đoàn.',
-      },
-      {
-        name: '02. Dự báo mùa hoa & trang bị',
-        meta: 'Trước 2 tuần',
-        description:
-          'Cập nhật lịch nở hoa, thời tiết sống mây và hướng dẫn mang theo trang phục gọn nhẹ.',
-      },
-      {
-        name: '03. Đón tại bến & khởi hành',
-        meta: 'Ngày khởi hành',
-        description:
-          'Xe đưa đón riêng đến bến gỗ ven hồ, nhận phòng nghỉ nhẹ trước khi bắt đầu hành trình chính.',
-      },
-    ],
-  },
+const SECTION_DETAILS: Record<Exclude<NavSection, 'home'>, {
+  title: string; subtitle: string; items: Array<{ name: string; meta: string; description: string }>;
+}> = {
+  voyages: { title: 'Hành trình Việt Nam', subtitle: 'Lịch trình gợi ý, chưa mở bán; giá và ngày đi cần xác nhận.',
+    items: TOUR_LIST.map((tour) => ({ name: tour.title, meta: `Khởi hành từ ${tour.departurePoint}`, description: tour.summary })) },
+  worlds: { title: 'Điểm đến Việt Nam', subtitle: 'Cảm hứng từ thiên nhiên, di sản và văn hóa địa phương.',
+    items: [TOURS.ninhBinh, TOURS.saPa, TOURS.phuQuoc].map((tour) => ({ name: tour.region, meta: tour.duration, description: tour.summary })) },
+  innovation: { title: 'Thông tin dịch vụ', subtitle: 'Các hạng mục cần thống nhất trước khi đặt tour.', items: [
+    { name: 'Phương tiện và điểm đón', meta: 'Theo lịch trình', description: 'Xác nhận điểm khởi hành, giờ đón và phương tiện. Vé máy bay hoặc tàu chỉ bao gồm khi báo giá ghi rõ.' },
+    { name: 'Lưu trú và bữa ăn', meta: 'Theo báo giá', description: 'Thống nhất cơ sở lưu trú, hạng phòng, số bữa ăn, nhu cầu ăn riêng và phụ thu.' },
+    { name: 'Điều kiện đặt dịch vụ', meta: 'Cần xác nhận', description: 'Đọc điều kiện thanh toán, đổi hoặc hủy và phương án khi thời tiết ảnh hưởng lịch trình.' },
+  ] },
+  'plan-launch': { title: 'Chuẩn bị trước chuyến đi', subtitle: 'Chủ động thông tin để có hành trình phù hợp.', items: [
+    { name: 'Chọn ngày và điểm đến', meta: 'Lên kế hoạch', description: 'Xác định số khách, ngân sách và mức vận động phù hợp với nhóm.' },
+    { name: 'Rà soát dịch vụ', meta: 'Trước khi đặt', description: 'Thống nhất lịch trình, giá, khoản bao gồm và phụ thu.' },
+    { name: 'Chuẩn bị hành lý', meta: 'Trước ngày đi', description: 'Kiểm tra giấy tờ, thời tiết, điểm hẹn và hành trang cá nhân.' },
+  ] },
 };
 
 export default function MissionModals({
@@ -129,8 +42,8 @@ export default function MissionModals({
   onClose,
   onOpenClaim,
 }: MissionModalsProps) {
-  const [selectedVoyage, setSelectedVoyage] = useState<string>(TOUR_TITLES.springShort);
-  const [cabinClass, setCabinClass] = useState('Phòng Kính Toàn Cảnh');
+  const [selectedVoyage, setSelectedVoyage] = useState<string>(TOURS.ninhBinh.title);
+  const [cabinClass, setCabinClass] = useState('Khách sạn');
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [error, setError] = useState('');
@@ -231,10 +144,10 @@ export default function MissionModals({
               <div className="flex items-center justify-between px-6 py-4 border-b border-white/15 bg-slate-950/90">
                 <div>
                   <h2 className="font-heading italic text-2xl text-white">
-                    Thước phim hành trình trên tầng mây
+                    Cảm hứng cho những chuyến đi
                   </h2>
                   <p className="font-body text-xs text-white/70">
-                    Cảnh quay toàn cảnh · Thung lũng Meridian
+                    {IMAGE_NOTICE}
                   </p>
                 </div>
                 <button
@@ -298,7 +211,7 @@ export default function MissionModals({
                     }}
                     className="bg-white text-black rounded-full px-4 py-2 text-xs font-medium font-body inline-flex items-center gap-1.5 cursor-pointer hover:bg-white/90 transition-colors"
                   >
-                    <span>Đặt chỗ</span>
+                    <span>Tìm hiểu tour</span>
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </button>
                 </div>
@@ -365,7 +278,7 @@ export default function MissionModals({
                   onClick={onOpenClaim}
                   className="bg-white text-black rounded-full px-5 py-2 text-sm font-medium font-body inline-flex items-center gap-1.5 cursor-pointer hover:bg-white/90 transition-colors"
                 >
-                  <span>Đặt chỗ ngay</span>
+                  <span>Tìm hiểu tour</span>
                   <ArrowUpRight className="h-4 w-4" />
                 </button>
               </div>
@@ -384,16 +297,16 @@ export default function MissionModals({
               <div className="flex items-start justify-between gap-4 mb-6">
                 <div>
                   <h2 className="font-heading italic text-3xl md:text-4xl text-white leading-snug">
-                    Giữ chỗ hành trình
+                    Tìm hiểu hành trình
                   </h2>
                   <p className="font-body text-sm text-white/75 mt-1">
-                    Đăng ký ưu tiên cho các đợt khởi hành mùa đẹp nhất năm 2026.
+                    {FORM_NOTICE}
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={resetAndClose}
-                  aria-label="Đóng hộp thoại đặt chỗ"
+                  aria-label="Đóng hộp thoại tìm hiểu tour"
                   className="h-10 w-10 rounded-full flex items-center justify-center text-white/80 hover:text-white hover:bg-white/10 transition-colors cursor-pointer shrink-0"
                 >
                   <X className="h-5 w-5" />
@@ -406,12 +319,12 @@ export default function MissionModals({
                     <Check className="h-6 w-6" />
                   </div>
                   <h3 className="font-heading italic text-3xl text-white">
-                    Đã ghi nhận yêu cầu giữ chỗ
+                    Bản xem trước yêu cầu
                   </h3>
                   <p className="font-body text-sm text-white/80 mt-2 max-w-sm mx-auto leading-relaxed">
-                    Cảm ơn {fullName}. Chúng tôi đã ghi nhận yêu cầu ưu tiên cho{' '}
+                    {fullName}, bạn đang quan tâm đến{' '}
                     <span className="text-white font-medium">{selectedVoyage}</span>{' '}
-                    ({cabinClass}) và sẽ gửi lịch trình chi tiết qua{' '}
+                    với loại hình lưu trú mong muốn: {cabinClass}. Email đã nhập:{' '}
                     <span className="text-white font-medium">{email}</span>.
                   </p>
                   <button
@@ -437,7 +350,7 @@ export default function MissionModals({
                       onChange={(e) => setSelectedVoyage(e.target.value)}
                       className="w-full rounded-2xl bg-white/10 border border-white/20 px-4 py-2.5 text-sm font-body text-white focus:outline-none focus:border-white"
                     >
-                      {ALL_SEASONAL_TOURS.map((tour) => (
+                      {TOUR_OPTIONS.map((tour) => (
                         <option
                           key={tour.value}
                           value={tour.value}
@@ -451,10 +364,10 @@ export default function MissionModals({
 
                   <div>
                     <span className="block font-body text-xs font-medium text-white/80 mb-1.5">
-                      Hạng phòng lưu trú
+                      Loại hình lưu trú mong muốn
                     </span>
                     <div className="grid grid-cols-2 gap-2">
-                      {['Phòng Kính Toàn Cảnh', 'Phòng Gỗ Tiêu Chuẩn'].map((tier) => (
+                      {['Khách sạn', 'Homestay'].map((tier) => (
                         <button
                           key={tier}
                           type="button"
@@ -523,7 +436,7 @@ export default function MissionModals({
                       type="submit"
                       className="bg-white text-black rounded-full px-5 py-2.5 text-sm font-medium font-body inline-flex items-center gap-1.5 cursor-pointer hover:bg-white/90 transition-colors"
                     >
-                      <span>Xác nhận giữ chỗ</span>
+                      <span>Xem trước yêu cầu</span>
                       <ArrowUpRight className="h-4 w-4" />
                     </button>
                   </div>

@@ -94,7 +94,7 @@ export default function Navbar({
             onClick={onClaimSpot}
             className="bg-white text-black rounded-full px-4 py-1.5 text-sm font-medium font-body inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 ml-1 cursor-pointer transition-colors duration-200 hover:bg-white/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
-            <span>Đặt chỗ</span>
+            <span>Tìm hiểu tour</span>
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </button>
         </nav>
@@ -106,7 +106,7 @@ export default function Navbar({
           onClick={onClaimSpot}
           className="md:hidden bg-white text-black rounded-full px-4 py-1.5 text-sm font-medium font-body inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer transition-colors duration-200 hover:bg-white/90"
         >
-          <span>Đặt chỗ</span>
+          <span>Tìm hiểu tour</span>
           <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
         </button>
       </div>

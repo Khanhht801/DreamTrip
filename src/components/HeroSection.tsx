@@ -2,6 +2,7 @@ import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { motion, useScroll, useSpring, useTransform } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
 import { getLenisInstance, smoothScrollTo } from '../lib/smoothScroll';
+import { CONTENT_NOTICE, IMAGE_NOTICE } from '../lib/tours';
 import ClosingSection from './ClosingSection';
 import ComposeCrossingSection from './ComposeCrossingSection';
 import ConsultationSection from './ConsultationSection';
@@ -21,7 +22,7 @@ import WorldsSection from './WorldsSection';
 const HERO_VIDEO_URL =
   'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260306_115329_5e00c9c5-4d69-49b7-94c3-9c31c60bb644.mp4';
 
-const PARTNERS = ['Aeon', 'Vela', 'Apex', 'Orbit', 'Zeno'] as const;
+const TRAVEL_THEMES = ['Di sản', 'Thiên nhiên', 'Biển đảo', 'Văn hóa', 'Nghỉ dưỡng'] as const;
 
 export default function HeroSection() {
   const [activeSection, setActiveSection] = useState<NavSection>('home');
@@ -131,7 +132,7 @@ export default function HeroSection() {
                 Mới
               </span>
               <span className="text-xs sm:text-sm text-foreground/95 pr-3 font-body">
-                Mùa Hoa Anh Đào &amp; Hồ Gương 2026 Đã Mở Đặt Chỗ
+                Gợi ý hành trình khám phá Việt Nam
               </span>
             </motion.div>
 
@@ -139,7 +140,7 @@ export default function HeroSection() {
             <h1
               className="text-4xl sm:text-6xl md:text-7xl lg:text-[4.65rem] font-heading italic font-medium text-foreground leading-[1.12] max-w-4xl justify-center tracking-[-0.02em]"
             >
-              Vượt Qua Tầng Mây Chạm Tới Những Miền Bình Yên
+              Khám phá Việt Nam theo cách của bạn
             </h1>
 
             {/* c) Mô tả ngắn */}
@@ -149,9 +150,9 @@ export default function HeroSection() {
               transition={{ duration: 1.05, delay: 0.55, ease: 'easeOut' }}
               className="mt-4 text-sm md:text-base text-white/95 max-w-2xl font-body font-light leading-relaxed"
             >
-              Khám phá những thung lũng ngập tràn hoa anh đào, hồ nước phản chiếu
-              mây trời và các hành trình nghỉ dưỡng ngắn ngày, dài ngày được thiết
-              kế riêng cho những tâm hồn yêu thiên nhiên.
+              Từ cảnh quan Ninh Bình, bản làng Sa Pa đến di sản miền Trung và
+              biển đảo Phú Quốc. Chọn hành trình phù hợp với thời gian, sở thích
+              và nhịp đi của bạn.
             </motion.p>
 
             {/* d) 2 nút hành động chính */}
@@ -189,14 +190,14 @@ export default function HeroSection() {
               transition={{ duration: 0.9, delay: 0.85, ease: 'easeOut' }}
               className="liquid-glass rounded-full px-4 py-1 text-xs font-medium text-white font-body"
             >
-              Đồng hành cùng những thương hiệu lưu trú và lữ hành tinh tuyển
+              Cảm hứng từ những miền đất Việt Nam
             </motion.div>
 
             <ul
-              aria-label="Đối tác đồng hành"
+              aria-label="Chủ đề trải nghiệm"
               className="flex flex-wrap items-center justify-center gap-10 md:gap-16"
             >
-              {PARTNERS.map((partner, idx) => (
+              {TRAVEL_THEMES.map((partner, idx) => (
                 <motion.li
                   key={partner}
                   initial={false}
@@ -212,6 +213,7 @@ export default function HeroSection() {
                 </motion.li>
               ))}
             </ul>
+            <p className="max-w-3xl text-center text-xs text-white/85 font-body leading-relaxed">{CONTENT_NOTICE} {IMAGE_NOTICE}</p>
           </footer>
         </div>
       </section>
@@ -237,7 +239,7 @@ export default function HeroSection() {
       {/* Bespoke Crossing Composer: Custom Trip Length, Season, Focus & Guest Estimator */}
       <ComposeCrossingSection onSelectTour={(tourName) => handleClaimSpot(tourName)} />
 
-      {/* 2026 Departure Calendar & Seat Availability Ledger */}
+      {/* Departure planning: confirmed dates and inventory are not available yet. */}
       <DepartureLedgerSection onSelectTour={(tourName) => handleClaimSpot(tourName)} />
 
       {/* Section 4: The Journey (Minimal Numbered Editorial) */}
