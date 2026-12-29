@@ -1,0 +1,6 @@
+{
+  "name": "Aetheris Space Voyages",
+  "description": "Pioneering deep-space vessels and crewed orbital voyages across the universe.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
