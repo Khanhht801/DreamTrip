@@ -1,6 +1,6 @@
 import { ArrowUpRight, Calendar, Compass, Footprints, Users } from 'lucide-react';
 import { motion } from 'motion/react';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { LUXURY_EASE, LUXURY_VIEWPORT } from '../lib/motionConfig';
 import { CONTENT_NOTICE, TOUR_LIST } from '../lib/tours';
 import TourPhotoGallery from './TourPhotoGallery';
@@ -22,6 +22,7 @@ interface TourCollectionSectionProps {
 export default function TourCollectionSection({
   onSelectTour,
 }: TourCollectionSectionProps) {
+  const tourSelectorRef = useRef<HTMLDivElement>(null);
   const [filter, setFilter] = useState<TourDurationFilter>('all');
   const [selectedTourId, setSelectedTourId] = useState<string>(
     CURATED_TOURS[0].id
@@ -42,6 +43,16 @@ export default function TourCollectionSection({
       visibleTours.find((t) => t.id === selectedTourId) ?? visibleTours[0],
     [visibleTours, selectedTourId]
   );
+
+  // Keep the selected card in view after switching mobile duration filters.
+  useEffect(() => {
+    if (!window.matchMedia('(max-width: 767px)').matches) return;
+    const selector = tourSelectorRef.current;
+    const selectedCard = selector?.querySelector<HTMLButtonElement>('[aria-pressed="true"]');
+    if (selector && selectedCard) {
+      selector.scrollTo({ left: selectedCard.offsetLeft, behavior: 'instant' });
+    }
+  }, [filter, activeTour.id]);
 
   const safeLegIndex = Math.min(
     activeLegIndex,
@@ -129,7 +140,10 @@ export default function TourCollectionSection({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={LUXURY_VIEWPORT}
             transition={{ duration: 0.95, ease: LUXURY_EASE }}
-            className="lg:col-span-5 space-y-2.5"
+            ref={tourSelectorRef}
+            role="group"
+            aria-label="Chọn hành trình"
+            className="tour-selector lg:col-span-5"
           >
             {visibleTours.map((tour, idx) => {
               const isSelected = tour.id === activeTour.id;
@@ -147,6 +161,7 @@ export default function TourCollectionSection({
                   }}
                   onClick={() => handleSelectTourItem(tour.id)}
                   aria-pressed={isSelected}
+                  aria-controls="tour-details"
                   className={`w-full text-left rounded-3xl p-4 sm:p-5 border transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
                     isSelected
                       ? 'liquid-glass-strong border-white/35 shadow-lg'
@@ -190,6 +205,7 @@ export default function TourCollectionSection({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={LUXURY_VIEWPORT}
             transition={{ duration: 0.95, delay: 0.08, ease: LUXURY_EASE }}
+            id="tour-details"
             className="lg:col-span-7 liquid-glass-strong rounded-[28px] overflow-hidden shadow-2xl"
           >
             <div className="relative aspect-[16/9] w-full bg-sky-900/30 overflow-hidden">

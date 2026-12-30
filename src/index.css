@@ -291,3 +291,30 @@
     }
   }
 }
+
+@layer components {
+  .tour-selector {
+    position: relative;
+    display: grid;
+    gap: 0.625rem;
+  }
+
+  @media (max-width: 47.999rem) {
+    .tour-selector {
+      display: flex;
+      gap: 0.75rem;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: thin;
+      scrollbar-color: rgb(255 255 255 / 45%) transparent;
+      padding: 0.25rem 0.25rem 0.75rem;
+    }
+
+    .tour-selector > button {
+      flex: 0 0 calc(100% - 2rem);
+      scroll-snap-align: start;
+      scroll-margin-inline: 0.25rem;
+    }
+  }
+}
