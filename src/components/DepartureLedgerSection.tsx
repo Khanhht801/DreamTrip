@@ -1,8 +1,9 @@
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, ChevronDown } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useMemo, useState } from 'react';
 import { LUXURY_EASE, LUXURY_VIEWPORT } from '../lib/motionConfig';
 import { CONTENT_NOTICE, TOUR_LIST } from '../lib/tours';
+import DeparturePicker from './DeparturePicker';
 
 type DepartureFilter = 'all' | 'short' | 'long';
 
@@ -32,6 +33,9 @@ export default function DepartureLedgerSection({
   onSelectTour,
 }: DepartureLedgerSectionProps) {
   const [filter, setFilter] = useState<DepartureFilter>('all');
+  const [pickerFilter, setPickerFilter] = useState<DepartureFilter>('all');
+  const [selectedDepartureId, setSelectedDepartureId] = useState(DEPARTURES[0].id);
+  const [pickerOpen, setPickerOpen] = useState(false);
 
   const visibleDepartures = useMemo(
     () =>
@@ -40,6 +44,20 @@ export default function DepartureLedgerSection({
         : DEPARTURES.filter((item) => item.category === filter),
     [filter]
   );
+
+  const pickerDepartures = useMemo(
+    () => pickerFilter === 'all' ? DEPARTURES : DEPARTURES.filter((item) => item.category === pickerFilter),
+    [pickerFilter]
+  );
+  const activeDeparture = DEPARTURES.find((item) => item.id === selectedDepartureId) ?? DEPARTURES[0];
+
+  const handleFilterChange = (nextFilter: DepartureFilter) => {
+    setFilter(nextFilter);
+    const nextList = nextFilter === 'all' ? DEPARTURES : DEPARTURES.filter((item) => item.category === nextFilter);
+    if (!nextList.some((item) => item.id === selectedDepartureId)) {
+      setSelectedDepartureId(nextList[0].id);
+    }
+  };
 
   return (
     <section
@@ -66,7 +84,7 @@ export default function DepartureLedgerSection({
           <div
             role="tablist"
             aria-label="Lọc lịch khởi hành theo thời lượng"
-            className="liquid-glass rounded-full p-1.5 inline-flex flex-wrap items-center gap-1 self-start lg:self-auto shrink-0"
+            className="liquid-glass rounded-full p-1.5 hidden md:inline-flex flex-wrap items-center gap-1 self-start lg:self-auto shrink-0"
           >
             {FILTER_TABS.map((tab) => {
               const isSelected = filter === tab.id;
@@ -76,7 +94,7 @@ export default function DepartureLedgerSection({
                   type="button"
                   role="tab"
                   aria-selected={isSelected}
-                  onClick={() => setFilter(tab.id)}
+                  onClick={() => handleFilterChange(tab.id)}
                   className={`relative rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-medium font-body whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer ${
                     isSelected
                       ? 'text-black'
@@ -97,6 +115,25 @@ export default function DepartureLedgerSection({
             })}
           </div>
         </motion.div>
+
+        <button
+          type="button"
+          onClick={() => {
+            setPickerFilter(filter);
+            setPickerOpen(true);
+          }}
+          aria-haspopup="dialog"
+          aria-expanded={pickerOpen}
+          aria-controls="departure-picker"
+          className="liquid-glass-strong mb-5 flex min-h-16 w-full items-center justify-between gap-4 rounded-3xl p-4 text-left md:hidden cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        >
+          <span className="min-w-0 font-body">
+            <span className="block text-xs text-white/80">Chọn chuyến đi</span>
+            <span className="mt-1 block text-sm font-semibold leading-snug text-white">{activeDeparture.tourTitle}</span>
+            <span className="mt-1 block text-xs text-white/80">{activeDeparture.duration}</span>
+          </span>
+          <ChevronDown className="h-5 w-5 shrink-0 text-white" aria-hidden="true" />
+        </button>
 
         <motion.div
           initial={{ opacity: 0, y: 18 }}
@@ -126,7 +163,8 @@ export default function DepartureLedgerSection({
                   delay: idx * 0.045,
                   ease: LUXURY_EASE,
                 }}
-                className="py-4 md:py-4.5 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4 items-start md:items-center"
+                data-departure-id={row.id}
+                className={`py-4 md:py-4.5 ${row.id === activeDeparture.id ? 'grid' : 'hidden'} md:grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4 items-start md:items-center`}
               >
                 <div className="md:col-span-3 font-body">
                   <span className="block text-sm font-medium text-white tabular-nums">
@@ -205,6 +243,20 @@ export default function DepartureLedgerSection({
           ))}
         </div>
       </div>
+      <DeparturePicker
+        open={pickerOpen}
+        onClose={() => setPickerOpen(false)}
+        filter={pickerFilter}
+        filters={FILTER_TABS}
+        onFilterChange={setPickerFilter}
+        departures={pickerDepartures}
+        selectedId={activeDeparture.id}
+        onSelect={(id) => {
+          setSelectedDepartureId(id);
+          setFilter(pickerFilter);
+          setPickerOpen(false);
+        }}
+      />
     </section>
   );
 }

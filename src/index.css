@@ -318,3 +318,43 @@
     }
   }
 }
+
+@layer components {
+  .departure-picker {
+    position: fixed;
+    inset: auto 0 0;
+    width: 100%;
+    max-width: 36rem;
+    max-height: min(82dvh, 42rem);
+    margin: 0 auto;
+    padding: 0 0 env(safe-area-inset-bottom);
+    overflow: hidden;
+    border: 1px solid rgb(255 255 255 / 35%);
+    border-bottom: 0;
+    border-radius: 1.75rem 1.75rem 0 0;
+    background: linear-gradient(160deg, #96b3d1, #6e94bc);
+    color: white;
+    box-shadow: 0 -12px 48px rgb(20 42 68 / 25%);
+  }
+
+  .departure-picker[open] {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .departure-picker::backdrop {
+    background: rgb(15 30 48 / 55%);
+    backdrop-filter: blur(3px);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .departure-picker[open] {
+      animation: departure-picker-enter 220ms ease-out;
+    }
+  }
+}
+
+@keyframes departure-picker-enter {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
