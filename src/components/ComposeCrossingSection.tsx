@@ -56,21 +56,21 @@ export default function ComposeCrossingSection({
   return (
     <section
       id="compose"
-      className="scroll-section relative z-10 bg-background text-foreground py-12 md:py-16 px-6 md:px-12 lg:px-16 border-t border-white/15"
+      className="scroll-section relative z-10 bg-background text-foreground section-spacing border-t border-white/15"
     >
-      <div className="max-w-6xl mx-auto">
+      <div className="content-shell">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={LUXURY_VIEWPORT}
           transition={{ duration: 0.95, ease: LUXURY_EASE }}
-          className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8"
+          className="section-intro"
         >
           <div>
             <div className="liquid-glass rounded-full px-3.5 py-1 text-xs font-medium text-white font-body inline-block mb-3">
               Gợi ý hành trình
             </div>
-            <h2 className="font-heading italic font-medium text-3xl sm:text-5xl md:text-[3.35rem] text-foreground leading-[1.12] tracking-[-0.02em] text-balance max-w-2xl">
+            <h2 className="font-heading italic font-medium section-title text-foreground leading-[1.12] tracking-[-0.02em] text-balance max-w-2xl">
               Chọn chuyến đi phù hợp với bạn
             </h2>
           </div>
@@ -138,7 +138,7 @@ export default function ComposeCrossingSection({
                   Chọn cảm hứng chuyến đi
                 </span>
               </div>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <div className="grid grid-cols-2 xl:grid-cols-4 gap-2">
                 {SEASON_OPTIONS.map((opt) => {
                   const isActive = season === opt.id;
                   return (
@@ -153,7 +153,7 @@ export default function ComposeCrossingSection({
                           : 'bg-white/6 hover:bg-white/12 text-white border-white/15'
                       }`}
                     >
-                      <span className="block text-xs font-medium font-body truncate">
+                      <span className="block text-xs font-medium font-body">
                         {opt.label}
                       </span>
                       <span
@@ -280,7 +280,7 @@ export default function ComposeCrossingSection({
                   transition={{ duration: 0.24, ease: LUXURY_EASE }}
                   className="min-w-0"
                 >
-                  <p className="text-xs font-body text-white/75 tabular-nums truncate">
+                  <p className="text-xs font-body text-white/75 tabular-nums">
                     {selectedSeason.months} · {matched.duration}
                   </p>
                   <h3 className="font-heading italic font-medium text-xl sm:text-2xl text-white leading-snug mt-0.5">
@@ -342,7 +342,7 @@ export default function ComposeCrossingSection({
                   {guests} khách dự kiến ·{' '}
                   {guests >= 6 ? 'Đoàn riêng' : 'Nhóm nhỏ'}
                 </span>
-                <div className="flex items-baseline gap-2 mt-0.5">
+                <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 mt-0.5">
                   <span className="font-body font-semibold text-2xl sm:text-3xl text-white tabular-nums leading-none">
                     {PRICE_LABEL}
                   </span>

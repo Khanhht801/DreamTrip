@@ -30,21 +30,21 @@ export default function SeasonalCompassSection({
   return (
     <section
       id="seasons"
-      className="scroll-section relative z-10 bg-background text-foreground py-12 md:py-16 px-6 md:px-12 lg:px-16 border-t border-white/15"
+      className="scroll-section relative z-10 bg-background text-foreground section-spacing border-t border-white/15"
     >
-      <div className="max-w-6xl mx-auto">
+      <div className="content-shell">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={LUXURY_VIEWPORT}
           transition={{ duration: 0.95, ease: LUXURY_EASE }}
-          className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8"
+          className="section-intro"
         >
           <div>
             <div className="liquid-glass rounded-full px-3.5 py-1 text-xs font-medium text-white font-body inline-block mb-3">
               Cảm hứng du lịch
             </div>
-            <h2 className="font-heading italic font-medium text-3xl sm:text-5xl md:text-[3.35rem] text-foreground leading-[1.12] tracking-[-0.02em] text-balance">
+            <h2 className="font-heading italic font-medium section-title text-foreground leading-[1.12] tracking-[-0.02em] text-balance">
               Chọn trải nghiệm bạn yêu thích
             </h2>
           </div>
@@ -90,7 +90,7 @@ export default function SeasonalCompassSection({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={LUXURY_VIEWPORT}
             transition={{ duration: 0.95, ease: LUXURY_EASE }}
-            className="lg:col-span-7 relative rounded-[28px] overflow-hidden shadow-xl min-h-[300px] sm:min-h-[380px] lg:h-full bg-sky-900/20"
+            className="lg:col-span-7 relative flex flex-col rounded-[28px] overflow-hidden shadow-xl min-h-[300px] sm:min-h-[380px] lg:h-full bg-sky-900/20"
           >
             <div className="absolute inset-0">
               {SEASONS.map((item, idx) => {
@@ -138,7 +138,7 @@ export default function SeasonalCompassSection({
               />
             </div>
 
-            <div className="relative z-10 h-full flex flex-col justify-between p-5 sm:p-7">
+            <div className="relative z-10 flex-1 flex flex-col justify-between gap-16 p-5 sm:p-7">
               <span className="liquid-glass rounded-full px-3.5 py-1.5 text-xs font-medium text-white font-body self-start tabular-nums">
                 {season.months}
               </span>
@@ -239,7 +239,7 @@ export default function SeasonalCompassSection({
                 </div>
             </motion.div>
 
-            <div className="mt-5 pt-4 border-t border-white/15 flex items-center justify-between gap-3">
+            <div className="mt-5 pt-4 border-t border-white/15 flex flex-wrap items-center justify-between gap-3">
               <span className="text-xs font-body font-light text-white/75">
                 Lịch trình có thể điều chỉnh theo nhóm
               </span>

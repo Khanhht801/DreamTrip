@@ -1,5 +1,6 @@
 import { ArrowUpRight, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
+import { createPortal } from 'react-dom';
 import { useEffect, useMemo, useState } from 'react';
 import { LUXURY_EASE, LUXURY_VIEWPORT } from '../lib/motionConfig';
 import { TOURS } from '../lib/tours';
@@ -91,21 +92,21 @@ export default function WorldsSection({ onClaimSpot }: WorldsSectionProps) {
   return (
     <section
       id="worlds"
-      className="scroll-section relative z-10 bg-background text-foreground py-12 md:py-16 px-6 md:px-12 lg:px-16 border-t border-white/15"
+      className="scroll-section relative z-10 bg-background text-foreground section-spacing border-t border-white/15"
     >
-      <div className="max-w-6xl mx-auto">
+      <div className="content-shell">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={LUXURY_VIEWPORT}
           transition={{ duration: 0.95, ease: LUXURY_EASE }}
-          className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8"
+          className="section-intro"
         >
           <div>
             <div className="liquid-glass rounded-full px-3.5 py-1 text-xs font-medium text-white font-body inline-block mb-3">
               Điểm đến Việt Nam
             </div>
-            <h2 className="font-heading italic font-medium text-3xl sm:text-5xl md:text-[3.35rem] text-foreground leading-[1.12] tracking-[-0.02em] text-balance">
+            <h2 className="font-heading italic font-medium section-title text-foreground leading-[1.12] tracking-[-0.02em] text-balance">
               Từ miền di sản đến biển đảo
             </h2>
           </div>
@@ -113,7 +114,7 @@ export default function WorldsSection({ onClaimSpot }: WorldsSectionProps) {
           <div
             role="group"
             aria-label="Lọc điểm đến theo địa hình"
-            className="liquid-glass rounded-full p-1 inline-flex items-center gap-1 self-start md:self-auto shrink-0"
+            className="liquid-glass rounded-2xl sm:rounded-full p-1 inline-flex flex-wrap items-center gap-1 self-start md:self-auto shrink-0"
           >
             {FILTERS.map((filter) => {
               const isSelected = activeCategory === filter.id;
@@ -141,8 +142,8 @@ export default function WorldsSection({ onClaimSpot }: WorldsSectionProps) {
             const isHeroSpan = activeCategory !== 'all' || idx === 0;
             const spanClass = isHeroSpan ? 'md:col-span-12' : 'md:col-span-6';
             const aspectClass = isHeroSpan
-              ? 'aspect-[16/9] md:aspect-[21/9]'
-              : 'aspect-[16/10]';
+              ? 'aspect-[4/3] sm:aspect-[16/9] lg:aspect-[21/9]'
+              : 'aspect-[4/3] lg:aspect-[16/10]';
 
             return (
               <motion.article
@@ -212,90 +213,93 @@ export default function WorldsSection({ onClaimSpot }: WorldsSectionProps) {
         </div>
       </div>
 
-      <AnimatePresence>
-        {selectedWorld && (
-          <motion.div
-            key="world-detail-modal"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.35, ease: 'easeOut' }}
-            onClick={() => setSelectedWorld(null)}
-            role="dialog"
-            aria-modal="true"
-            aria-label={selectedWorld.title}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/65 backdrop-blur-md p-4 md:p-8"
-          >
+      {createPortal(
+        <AnimatePresence>
+          {selectedWorld && (
             <motion.div
-              initial={{ opacity: 0, scale: 0.96, y: 12 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.96, y: 12 }}
+              key="world-detail-modal"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
               transition={{ duration: 0.35, ease: 'easeOut' }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-3xl rounded-3xl overflow-hidden bg-slate-900/90 backdrop-blur-xl border border-white/20 text-white shadow-2xl"
+              onClick={() => setSelectedWorld(null)}
+              role="dialog"
+              aria-modal="true"
+              aria-label={selectedWorld.title}
+              data-lenis-prevent className="dialog-backdrop fixed inset-0 z-[70] flex items-center justify-center bg-slate-950/65 backdrop-blur-md p-4 md:p-8"
             >
-              <div className="relative aspect-[16/9] w-full bg-slate-800">
-                <img
-                  src={selectedWorld.imageSrc}
-                  alt={selectedWorld.imageAlt}
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover"
-                />
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-black/20"
-                />
-                <button
-                  type="button"
-                  onClick={() => setSelectedWorld(null)}
-                  aria-label="Đóng chi tiết điểm đến"
-                  className="absolute top-4 right-4 liquid-glass h-10 w-10 rounded-full flex items-center justify-center text-white hover:bg-white/15 transition-colors cursor-pointer"
-                >
-                  <X className="h-5 w-5" />
-                </button>
-              </div>
-
-              <div className="p-6 md:p-8">
-                <div className="flex flex-wrap items-center gap-3 text-xs font-body text-white/70 tabular-nums">
-                  <span>Khu vực: {selectedWorld.elevation}</span>
-                  <span aria-hidden="true">·</span>
-                  <span>Lưu ý: {selectedWorld.season}</span>
-                  <span aria-hidden="true">·</span>
-                  <span>{selectedWorld.duration}</span>
-                </div>
-
-                <h3 className="font-heading italic font-medium text-3xl md:text-4xl text-white mt-2 leading-snug">
-                  {selectedWorld.title}
-                </h3>
-                <p className="font-body text-sm md:text-base font-light text-white/85 mt-3 leading-relaxed">
-                  {selectedWorld.description}
-                </p>
-
-                <div className="mt-6 pt-5 border-t border-white/15 flex items-center justify-end gap-3">
+              <motion.div
+                initial={{ opacity: 0, scale: 0.96, y: 12 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.96, y: 12 }}
+                transition={{ duration: 0.35, ease: 'easeOut' }}
+                onClick={(e) => e.stopPropagation()}
+                className="relative w-full max-w-3xl rounded-3xl overflow-y-auto max-h-[calc(100dvh-2rem)] overscroll-contain bg-slate-900/90 backdrop-blur-xl border border-white/20 text-white shadow-2xl"
+              >
+                <div className="relative aspect-[16/9] w-full bg-slate-800">
+                  <img
+                    src={selectedWorld.imageSrc}
+                    alt={selectedWorld.imageAlt}
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-cover"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-black/20"
+                  />
                   <button
                     type="button"
                     onClick={() => setSelectedWorld(null)}
-                    className="px-4 py-2 text-sm font-body text-white/80 hover:text-white transition-colors cursor-pointer"
+                    aria-label="Đóng chi tiết điểm đến"
+                    className="absolute top-4 right-4 liquid-glass h-10 w-10 rounded-full flex items-center justify-center text-white hover:bg-white/15 transition-colors cursor-pointer"
                   >
-                    Đóng
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSelectedWorld(null);
-                      onClaimSpot();
-                    }}
-                    className="bg-white text-black rounded-full px-5 py-2 text-sm font-medium font-body inline-flex items-center gap-1.5 cursor-pointer hover:bg-white/90 transition-colors"
-                  >
-                    <span>Tìm hiểu tour</span>
-                    <ArrowUpRight className="h-4 w-4" />
+                    <X className="h-5 w-5" />
                   </button>
                 </div>
-              </div>
+
+                <div className="p-6 md:p-8">
+                  <div className="flex flex-wrap items-center gap-3 text-xs font-body text-white/70 tabular-nums">
+                    <span>Khu vực: {selectedWorld.elevation}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>Lưu ý: {selectedWorld.season}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>{selectedWorld.duration}</span>
+                  </div>
+
+                  <h3 className="font-heading italic font-medium text-3xl md:text-4xl text-white mt-2 leading-snug">
+                    {selectedWorld.title}
+                  </h3>
+                  <p className="font-body text-sm md:text-base font-light text-white/85 mt-3 leading-relaxed">
+                    {selectedWorld.description}
+                  </p>
+
+                  <div className="mt-6 pt-5 border-t border-white/15 flex items-center justify-end gap-3">
+                    <button
+                      type="button"
+                      onClick={() => setSelectedWorld(null)}
+                      className="px-4 py-2 text-sm font-body text-white/80 hover:text-white transition-colors cursor-pointer"
+                    >
+                      Đóng
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSelectedWorld(null);
+                        onClaimSpot();
+                      }}
+                      className="bg-white text-black rounded-full px-5 py-2 text-sm font-medium font-body inline-flex items-center gap-1.5 cursor-pointer hover:bg-white/90 transition-colors"
+                    >
+                      <span>Tìm hiểu tour</span>
+                      <ArrowUpRight className="h-4 w-4" />
+                    </button>
+                  </div>
+                </div>
+              </motion.div>
             </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          )}
+        </AnimatePresence>,
+        document.body
+      )}
     </section>
   );
 }

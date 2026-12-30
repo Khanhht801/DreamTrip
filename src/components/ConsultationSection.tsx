@@ -85,9 +85,9 @@ export default function ConsultationSection() {
   return (
     <section
       id="consultation"
-      className="scroll-section relative z-10 bg-background text-foreground py-12 md:py-16 px-6 md:px-12 lg:px-16 border-t border-white/15"
+      className="scroll-section relative z-10 bg-background text-foreground section-spacing border-t border-white/15"
     >
-      <div className="max-w-6xl mx-auto">
+      <div className="content-shell">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
           {/* Left Column: Editorial Invitation & Advisory Highlights */}
           <motion.div
@@ -102,7 +102,7 @@ export default function ConsultationSection() {
                 Đăng ký tư vấn
               </div>
 
-              <h2 className="font-heading italic font-medium text-3xl sm:text-5xl md:text-[3.2rem] text-foreground leading-[1.12] tracking-[-0.02em] text-balance">
+              <h2 className="font-heading italic font-medium section-title text-foreground leading-[1.12] tracking-[-0.02em] text-balance">
                 Phác thảo chuyến đi của bạn
               </h2>
 

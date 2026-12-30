@@ -37,9 +37,9 @@ export default function ClosingSection({ onClaimSpot }: ClosingSectionProps) {
   return (
     <section
       id="reserve"
-      className="scroll-section relative z-10 bg-background text-foreground pt-12 pb-10 px-6 md:px-12 lg:px-16 border-t border-white/15"
+      className="scroll-section relative z-10 bg-background text-foreground section-spacing border-t border-white/15"
     >
-      <div className="max-w-6xl mx-auto">
+      <div className="content-shell">
         {/* Pre-Footer Full-Bleed Landscape Invitation */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}

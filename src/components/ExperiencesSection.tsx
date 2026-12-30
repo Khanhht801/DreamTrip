@@ -45,9 +45,9 @@ export default function ExperiencesSection({
   return (
     <section
       id="experiences"
-      className="scroll-section relative z-10 bg-background text-foreground py-12 md:py-16 px-6 md:px-12 lg:px-16 border-t border-white/15"
+      className="scroll-section relative z-10 bg-background text-foreground section-spacing border-t border-white/15"
     >
-      <div className="max-w-6xl mx-auto">
+      <div className="content-shell">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -58,7 +58,7 @@ export default function ExperiencesSection({
           <div className="liquid-glass rounded-full px-3.5 py-1 text-xs font-medium text-white font-body mb-3">
             Trải Nghiệm
           </div>
-          <h2 className="font-heading italic font-medium text-3xl sm:text-5xl md:text-[3.35rem] text-foreground leading-[1.12] tracking-[-0.02em] text-balance max-w-2xl">
+          <h2 className="font-heading italic font-medium section-title text-foreground leading-[1.12] tracking-[-0.02em] text-balance max-w-2xl">
             Những trải nghiệm mang dấu ấn Việt Nam
           </h2>
           <p className="mt-3 text-sm md:text-base text-white/90 max-w-xl font-body font-light leading-relaxed">
@@ -106,7 +106,7 @@ export default function ExperiencesSection({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={LUXURY_VIEWPORT}
           transition={{ duration: 0.95, ease: LUXURY_EASE }}
-          className="relative rounded-[28px] overflow-hidden shadow-xl aspect-[16/10] md:aspect-[16/8.5] bg-sky-900/20"
+          className="relative rounded-[28px] overflow-hidden shadow-xl flex flex-col min-h-[400px] sm:min-h-[440px] lg:min-h-[480px] bg-sky-900/20"
         >
           <div className="absolute inset-0">
             {DAY_MOMENTS.map((moment, idx) => {
@@ -179,7 +179,7 @@ export default function ExperiencesSection({
             </div>
           </div>
 
-          <div className="absolute inset-x-0 bottom-0 z-10 p-5 sm:p-7 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div className="relative mt-auto z-10 p-5 sm:p-7 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <motion.div
               key={`caption-${activeMoment.id}`}
               initial={{ opacity: 0, y: 6 }}

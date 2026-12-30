@@ -207,3 +207,87 @@
     transform: none;
   }
 }
+
+@layer components {
+  /* One reading width and spacing rhythm across the long landing page. */
+  .content-shell {
+    width: 100%;
+    max-width: 68rem;
+    margin-inline: auto;
+  }
+
+  .section-spacing {
+    padding: clamp(2.5rem, 5vw, 4rem) clamp(1rem, 4vw, 3rem);
+    scroll-margin-top: 6rem;
+  }
+
+  .section-intro {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+    margin-bottom: clamp(1.5rem, 3vw, 2rem);
+  }
+
+  .section-title {
+    max-width: 22ch;
+    font-size: clamp(1.875rem, 3.6vw, 3rem);
+    line-height: 1.18;
+    text-wrap: balance;
+  }
+
+  .section-intro > div:first-child {
+    min-width: 0;
+  }
+
+  .section-intro > p {
+    max-width: 38ch;
+  }
+
+  .scroll-section .grid > * {
+    min-width: 0;
+  }
+
+  .scroll-section [role='tablist'] {
+    max-width: 100%;
+    border-radius: 1.25rem;
+  }
+
+  .scroll-section [role='tablist'] button {
+    min-height: 2.75rem;
+    white-space: normal;
+  }
+
+  .dialog-backdrop {
+    padding-top: max(1rem, env(safe-area-inset-top));
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+
+  @media (min-width: 80rem) {
+    .section-intro {
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+
+    .section-intro > div:first-child {
+      flex: 1;
+    }
+  }
+
+  @media (max-width: 39.999rem) {
+    .scroll-section input,
+    .scroll-section select,
+    .scroll-section textarea,
+    .dialog-backdrop input,
+    .dialog-backdrop select {
+      font-size: 1rem;
+    }
+
+    #sanctuary article > button,
+    #worlds article > button {
+      min-height: 17.5rem;
+    }
+  }
+}

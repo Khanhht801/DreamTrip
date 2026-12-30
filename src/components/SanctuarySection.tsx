@@ -1,5 +1,6 @@
 import { ArrowUpRight, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
+import { createPortal } from 'react-dom';
 import { useEffect, useState } from 'react';
 import { LUXURY_EASE, LUXURY_VIEWPORT } from '../lib/motionConfig';
 import { TOURS } from '../lib/tours';
@@ -22,11 +23,11 @@ const SANCTUARY_FRAMES: SanctuaryFrame[] = [
   { id: 'da-lat', badge: 'Đà Lạt · Cao nguyên', title: 'Khoảng nghỉ giữa thiên nhiên',
     subtitle: 'Dành thời gian cho cà phê, cảnh quan và những buổi dạo bộ.', story: TOURS.daLat.summary,
     coordinates: 'Lịch trình gợi ý · Đà Lạt', imageSrc: DESTINATION_IMAGES.daLat.detail.src, imageAlt: DESTINATION_IMAGES.daLat.detail.alt,
-    colClass: 'md:col-span-7', aspectClass: 'aspect-[16/10]' },
+    colClass: 'lg:col-span-7', aspectClass: 'aspect-[4/3] sm:aspect-[16/10]' },
   { id: 'sa-pa', badge: 'Sa Pa · Thung lũng và bản làng', title: 'Một nhịp đi gần gũi',
     subtitle: 'Khám phá cảnh quan và tìm hiểu đời sống địa phương.', story: TOURS.saPa.summary,
     coordinates: 'Lịch trình gợi ý · Sa Pa', imageSrc: DESTINATION_IMAGES.saPa.detail.src, imageAlt: DESTINATION_IMAGES.saPa.detail.alt,
-    colClass: 'md:col-span-5 md:mt-6', aspectClass: 'aspect-[16/10] md:aspect-[4/3]' },
+    colClass: 'lg:col-span-5 lg:mt-6', aspectClass: 'aspect-[4/3] sm:aspect-[16/10] lg:aspect-[4/3]' },
 ];
 
 const SANCTUARY_PILLARS = [
@@ -56,14 +57,14 @@ export default function SanctuarySection({ onClaimSpot }: SanctuarySectionProps)
   return (
     <section
       id="sanctuary"
-      className="scroll-section relative z-10 bg-background text-foreground py-12 md:py-16 px-6 md:px-12 lg:px-16 overflow-hidden"
+      className="scroll-section relative z-10 bg-background text-foreground section-spacing overflow-hidden"
     >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-black/15 to-transparent"
       />
 
-      <div className="relative max-w-6xl mx-auto">
+      <div className="relative content-shell">
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -75,7 +76,7 @@ export default function SanctuarySection({ onClaimSpot }: SanctuarySectionProps)
             Cảm hứng khám phá Việt Nam
           </div>
 
-          <h2 className="max-w-full whitespace-nowrap font-heading italic font-medium text-[clamp(0.875rem,4.7vw,3.4rem)] text-foreground leading-[1.12] tracking-[-0.02em]">
+          <h2 className="max-w-3xl text-balance font-heading italic font-medium section-title text-foreground leading-[1.12] tracking-[-0.02em]">
             Mỗi miền đất, một cách cảm nhận.
           </h2>
 
@@ -86,7 +87,7 @@ export default function SanctuarySection({ onClaimSpot }: SanctuarySectionProps)
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-8 mt-8 md:mt-10 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 mt-8 md:mt-10 items-start">
           {SANCTUARY_FRAMES.map((frame, idx) => (
             <motion.article
               key={frame.id}
@@ -184,88 +185,91 @@ export default function SanctuarySection({ onClaimSpot }: SanctuarySectionProps)
         </div>
       </div>
 
-      <AnimatePresence>
-        {selectedFrame && (
-          <motion.div
-            key="sanctuary-lightbox"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.35, ease: 'easeOut' }}
-            onClick={() => setSelectedFrame(null)}
-            role="dialog"
-            aria-modal="true"
-            aria-label={selectedFrame.title}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/65 backdrop-blur-md p-4 md:p-8"
-          >
+      {createPortal(
+        <AnimatePresence>
+          {selectedFrame && (
             <motion.div
-              initial={{ opacity: 0, scale: 0.96, y: 12 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.96, y: 12 }}
+              key="sanctuary-lightbox"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
               transition={{ duration: 0.35, ease: 'easeOut' }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-3xl rounded-3xl overflow-hidden bg-slate-900/90 backdrop-blur-xl border border-white/20 text-white shadow-2xl"
+              onClick={() => setSelectedFrame(null)}
+              role="dialog"
+              aria-modal="true"
+              aria-label={selectedFrame.title}
+              data-lenis-prevent className="dialog-backdrop fixed inset-0 z-[70] flex items-center justify-center bg-slate-950/65 backdrop-blur-md p-4 md:p-8"
             >
-              <div className="relative aspect-[16/9] w-full bg-slate-800">
-                <img
-                  src={selectedFrame.imageSrc}
-                  alt={selectedFrame.imageAlt}
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover"
-                />
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-black/20"
-                />
-                <button
-                  type="button"
-                  onClick={() => setSelectedFrame(null)}
-                  aria-label="Đóng xem trước"
-                  className="absolute top-4 right-4 liquid-glass h-10 w-10 rounded-full flex items-center justify-center text-white hover:bg-white/15 transition-colors cursor-pointer"
-                >
-                  <X className="h-5 w-5" />
-                </button>
-                <span className="absolute top-4 left-4 liquid-glass rounded-full px-3.5 py-1.5 text-xs font-medium text-white font-body tabular-nums">
-                  {selectedFrame.badge}
-                </span>
-              </div>
-
-              <div className="p-6 md:p-8">
-                <p className="font-body text-xs text-white/65 tracking-wide tabular-nums">
-                  {selectedFrame.coordinates}
-                </p>
-                <h3 className="font-heading italic font-medium text-3xl md:text-4xl text-white mt-1 leading-snug">
-                  {selectedFrame.title}
-                </h3>
-                <p className="font-body text-sm md:text-base font-light text-white/85 mt-3 leading-relaxed">
-                  {selectedFrame.story}
-                </p>
-
-                <div className="mt-6 pt-5 border-t border-white/15 flex items-center justify-end gap-3">
+              <motion.div
+                initial={{ opacity: 0, scale: 0.96, y: 12 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.96, y: 12 }}
+                transition={{ duration: 0.35, ease: 'easeOut' }}
+                onClick={(e) => e.stopPropagation()}
+                className="relative w-full max-w-3xl rounded-3xl overflow-y-auto max-h-[calc(100dvh-2rem)] overscroll-contain bg-slate-900/90 backdrop-blur-xl border border-white/20 text-white shadow-2xl"
+              >
+                <div className="relative aspect-[16/9] w-full bg-slate-800">
+                  <img
+                    src={selectedFrame.imageSrc}
+                    alt={selectedFrame.imageAlt}
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-cover"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-black/20"
+                  />
                   <button
                     type="button"
                     onClick={() => setSelectedFrame(null)}
-                    className="px-4 py-2 text-sm font-body text-white/80 hover:text-white transition-colors cursor-pointer"
+                    aria-label="Đóng xem trước"
+                    className="absolute top-4 right-4 liquid-glass h-10 w-10 rounded-full flex items-center justify-center text-white hover:bg-white/15 transition-colors cursor-pointer"
                   >
-                    Đóng
+                    <X className="h-5 w-5" />
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSelectedFrame(null);
-                      onClaimSpot();
-                    }}
-                    className="bg-white text-black rounded-full px-5 py-2 text-sm font-medium font-body inline-flex items-center gap-1.5 cursor-pointer hover:bg-white/90 transition-colors"
-                  >
-                    <span>Tìm hiểu tour</span>
-                    <ArrowUpRight className="h-4 w-4" />
-                  </button>
+                  <span className="absolute top-4 left-4 liquid-glass rounded-full px-3.5 py-1.5 text-xs font-medium text-white font-body tabular-nums">
+                    {selectedFrame.badge}
+                  </span>
                 </div>
-              </div>
+
+                <div className="p-6 md:p-8">
+                  <p className="font-body text-xs text-white/65 tracking-wide tabular-nums">
+                    {selectedFrame.coordinates}
+                  </p>
+                  <h3 className="font-heading italic font-medium text-3xl md:text-4xl text-white mt-1 leading-snug">
+                    {selectedFrame.title}
+                  </h3>
+                  <p className="font-body text-sm md:text-base font-light text-white/85 mt-3 leading-relaxed">
+                    {selectedFrame.story}
+                  </p>
+
+                  <div className="mt-6 pt-5 border-t border-white/15 flex items-center justify-end gap-3">
+                    <button
+                      type="button"
+                      onClick={() => setSelectedFrame(null)}
+                      className="px-4 py-2 text-sm font-body text-white/80 hover:text-white transition-colors cursor-pointer"
+                    >
+                      Đóng
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSelectedFrame(null);
+                        onClaimSpot();
+                      }}
+                      className="bg-white text-black rounded-full px-5 py-2 text-sm font-medium font-body inline-flex items-center gap-1.5 cursor-pointer hover:bg-white/90 transition-colors"
+                    >
+                      <span>Tìm hiểu tour</span>
+                      <ArrowUpRight className="h-4 w-4" />
+                    </button>
+                  </div>
+                </div>
+              </motion.div>
             </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          )}
+        </AnimatePresence>,
+        document.body
+      )}
     </section>
   );
 }

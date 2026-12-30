@@ -97,7 +97,7 @@ export default function HeroSection() {
       <section
         ref={heroSectionRef}
         id="home"
-        className="relative min-h-screen w-full overflow-hidden bg-background flex flex-col"
+        className="relative min-h-svh w-full overflow-hidden bg-background flex flex-col"
       >
         <HeroBackground videoUrl={HERO_VIDEO_URL} />
 
@@ -109,7 +109,7 @@ export default function HeroSection() {
         />
 
         {/* Content wrapper (z-10) */}
-        <div className="relative z-10 flex-1 flex flex-col min-h-screen">
+        <div className="relative z-10 flex-1 flex flex-col min-h-svh">
           {/* Navbar (z-50) */}
           <Navbar
             activeSection={activeSection}
@@ -120,7 +120,7 @@ export default function HeroSection() {
           {/* Hero Content (centered) with gentle GPU scroll glide */}
           <motion.main
             style={{ y: heroContentY, opacity: heroContentOpacity }}
-            className="hero-content-enter flex-1 flex flex-col items-center justify-center text-center px-4 pt-24 will-change-transform"
+            className="hero-content-enter flex-1 flex flex-col items-center justify-center text-center px-5 pt-28 pb-4 sm:px-8 sm:pt-32 will-change-transform"
           >
             {/* a) Nhãn nhỏ */}
             <motion.div
@@ -141,10 +141,10 @@ export default function HeroSection() {
             <h1
               className="w-full max-w-5xl font-heading italic text-foreground leading-[1.15] tracking-[-0.02em]"
             >
-              <span className="block whitespace-nowrap text-[clamp(1.75rem,6vw,4.65rem)] font-medium">
+              <span className="block text-balance text-[clamp(2rem,6vw,4.65rem)] font-medium">
                 Khám phá Việt Nam
               </span>
-              <strong className="mt-2 block whitespace-nowrap text-[clamp(1rem,4.5vw,3.3rem)] font-bold">
+              <strong className="mt-2 block text-balance text-[clamp(1.5rem,4.5vw,3.3rem)] font-bold">
                 Mỗi hành trình, một câu chuyện
               </strong>
             </h1>
@@ -154,7 +154,7 @@ export default function HeroSection() {
               initial={false}
               animate={{ filter: 'blur(0px)', opacity: 1, y: 0 }}
               transition={{ duration: 1.05, delay: 0.55, ease: 'easeOut' }}
-              className="mt-4 text-sm md:text-base text-white/95 max-w-2xl font-body font-light leading-relaxed"
+              className="mt-4 text-sm md:text-base text-white/95 max-w-xl font-body font-light leading-relaxed"
             >
               Từ cảnh quan Ninh Bình, bản làng Sa Pa đến di sản miền Trung và
               biển đảo Phú Quốc.{' '}
@@ -176,7 +176,7 @@ export default function HeroSection() {
           </motion.main>
 
           {/* Thanh đối tác ở cuối Hero */}
-          <footer className="flex flex-col items-center gap-4 pb-8 px-4">
+          <footer className="flex flex-col items-center gap-3 pb-6 px-5 sm:pb-8">
             <motion.div
               initial={false}
               animate={{ opacity: 1, y: 0 }}
@@ -188,7 +188,7 @@ export default function HeroSection() {
 
             <ul
               aria-label="Chủ đề trải nghiệm"
-              className="flex flex-wrap items-center justify-center gap-10 md:gap-16"
+              className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 sm:gap-x-10 lg:gap-x-14"
             >
               {TRAVEL_THEMES.map((partner, idx) => (
                 <motion.li
@@ -200,7 +200,7 @@ export default function HeroSection() {
                     delay: 0.9 + idx * 0.09,
                     ease: 'easeOut',
                   }}
-                  className="text-xl md:text-2xl font-heading italic text-white tracking-tight"
+                  className="text-lg sm:text-xl lg:text-2xl font-heading italic text-white tracking-tight"
                 >
                   {partner}
                 </motion.li>

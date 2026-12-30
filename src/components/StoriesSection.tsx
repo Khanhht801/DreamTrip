@@ -37,7 +37,7 @@ export default function StoriesSection() {
   return (
     <section
       id="stories"
-      className="scroll-section relative z-10 bg-background text-foreground py-12 md:py-16 px-6 md:px-12 lg:px-16 border-t border-white/15 overflow-hidden"
+      className="scroll-section relative z-10 bg-background text-foreground section-spacing border-t border-white/15 overflow-hidden"
     >
       {/* Soft blurred sky & cherry blossom backdrop promoted to its own GPU layer */}
       {!imageError && (

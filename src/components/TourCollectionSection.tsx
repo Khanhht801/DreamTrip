@@ -69,21 +69,21 @@ export default function TourCollectionSection({
   return (
     <section
       id="tours"
-      className="scroll-section relative z-10 bg-background text-foreground py-12 md:py-16 px-6 md:px-12 lg:px-16 border-t border-white/15"
+      className="scroll-section relative z-10 bg-background text-foreground section-spacing border-t border-white/15"
     >
-      <div className="max-w-6xl mx-auto">
+      <div className="content-shell">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={LUXURY_VIEWPORT}
           transition={{ duration: 0.95, ease: LUXURY_EASE }}
-          className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8"
+          className="section-intro"
         >
           <div>
             <div className="liquid-glass rounded-full px-3.5 py-1 text-xs font-medium text-white font-body inline-block mb-3">
               Tour Việt Nam
             </div>
-            <h2 className="font-heading italic font-medium text-3xl sm:text-5xl md:text-[3.35rem] text-foreground leading-[1.12] tracking-[-0.02em] text-balance">
+            <h2 className="font-heading italic font-medium section-title text-foreground leading-[1.12] tracking-[-0.02em] text-balance">
               Khám phá Việt Nam theo nhịp riêng
             </h2>
           </div>

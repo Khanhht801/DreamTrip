@@ -30,22 +30,22 @@ export default function JourneySection({ onClaimSpot }: JourneySectionProps) {
   return (
     <section
       id="journey"
-      className="scroll-section relative z-10 bg-background text-foreground py-12 md:py-16 px-6 md:px-12 lg:px-16 border-t border-white/15"
+      className="scroll-section relative z-10 bg-background text-foreground section-spacing border-t border-white/15"
     >
-      <div className="max-w-6xl mx-auto">
+      <div className="content-shell">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={LUXURY_VIEWPORT}
           transition={{ duration: 0.95, ease: LUXURY_EASE }}
-          className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10"
+          className="section-intro"
         >
           <div>
             <div className="liquid-glass rounded-full px-3.5 py-1 text-xs font-medium text-white font-body inline-block mb-3">
               Chuẩn bị chuyến đi
             </div>
-            <h2 className="font-heading italic font-medium text-3xl sm:text-5xl md:text-[3.35rem] text-foreground leading-[1.12] tracking-[-0.02em] text-balance">
+            <h2 className="font-heading italic font-medium section-title text-foreground leading-[1.12] tracking-[-0.02em] text-balance">
               Từ ý tưởng đến ngày lên đường
             </h2>
           </div>
@@ -82,7 +82,7 @@ export default function JourneySection({ onClaimSpot }: JourneySectionProps) {
                   <span className="font-body font-semibold text-4xl md:text-5xl text-white/95 tabular-nums leading-none tracking-[-0.03em]">
                     {step.number}
                   </span>
-                  <span className="text-xs font-body text-white/70 tracking-wide whitespace-nowrap">
+                  <span className="text-xs font-body text-white/70 tracking-wide text-right">
                     {step.timing}
                   </span>
                 </div>

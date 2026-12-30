@@ -30,9 +30,9 @@ export default function Navbar({
       initial={{ opacity: 0, y: -12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.9, ease: 'easeOut' }}
-      className="fixed top-4 left-0 right-0 z-50 px-8 lg:px-16"
+      className="fixed top-4 left-0 right-0 z-50 px-4 sm:px-6 lg:px-10"
     >
-      <div className="flex items-center justify-between">
+      <div className="content-shell flex items-center justify-between gap-4">
         {/* Bên trái: Biểu trưng DreamTrip */}
         <a
           href="#home"
@@ -67,7 +67,7 @@ export default function Navbar({
         {/* Ở giữa (desktop): thanh điều hướng kính mờ */}
         <nav
           aria-label="Điều hướng chính"
-          className="hidden md:flex items-center gap-1 liquid-glass rounded-full px-2 py-1.5"
+          className="hidden lg:flex items-center gap-1 liquid-glass rounded-full px-2 py-1.5"
         >
           {NAV_ITEMS.map((item) => {
             const isActive = activeSection === item.id;
@@ -100,11 +100,11 @@ export default function Navbar({
         </nav>
 
         {/* Khoảng cân bằng desktop / CTA mobile */}
-        <div className="hidden md:block w-12 shrink-0" aria-hidden="true" />
+        <div className="hidden lg:block w-12 shrink-0" aria-hidden="true" />
         <button
           type="button"
           onClick={onClaimSpot}
-          className="md:hidden bg-white text-black rounded-full px-4 py-1.5 text-sm font-medium font-body inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer transition-colors duration-200 hover:bg-white/90"
+          className="lg:hidden min-h-11 bg-white text-black rounded-full px-4 py-1.5 text-sm font-medium font-body inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer transition-colors duration-200 hover:bg-white/90"
         >
           <span>Tìm hiểu tour</span>
           <ArrowUpRight className="h-4 w-4" aria-hidden="true" />

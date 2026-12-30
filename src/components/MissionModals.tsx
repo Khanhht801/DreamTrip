@@ -97,7 +97,7 @@ export default function MissionModals({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.35, ease: 'easeOut' }}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 backdrop-blur-md p-4 md:p-8"
+          data-lenis-prevent className="dialog-backdrop fixed inset-0 z-[70] flex items-center justify-center bg-slate-950/70 backdrop-blur-md p-4 md:p-8"
           onClick={resetAndClose}
           role="dialog"
           aria-modal="true"
@@ -109,7 +109,7 @@ export default function MissionModals({
               exit={{ opacity: 0, scale: 0.96, y: 12 }}
               transition={{ duration: 0.35, ease: 'easeOut' }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-2xl rounded-3xl bg-slate-950/90 backdrop-blur-xl border border-white/20 p-6 md:p-8 text-white shadow-2xl"
+              className="max-h-[calc(100dvh-2rem)] overflow-y-auto overscroll-contain relative w-full max-w-2xl rounded-3xl bg-slate-950/90 backdrop-blur-xl border border-white/20 p-6 md:p-8 text-white shadow-2xl"
             >
               <div className="flex items-start justify-between gap-4 mb-6">
                 <div>
@@ -175,7 +175,7 @@ export default function MissionModals({
               exit={{ opacity: 0, scale: 0.96, y: 12 }}
               transition={{ duration: 0.35, ease: 'easeOut' }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-lg rounded-3xl bg-slate-950/90 backdrop-blur-xl border border-white/20 p-6 md:p-8 text-white shadow-2xl"
+              className="max-h-[calc(100dvh-2rem)] overflow-y-auto overscroll-contain relative w-full max-w-lg rounded-3xl bg-slate-950/90 backdrop-blur-xl border border-white/20 p-6 md:p-8 text-white shadow-2xl"
             >
               <div className="flex items-start justify-between gap-4 mb-6">
                 <div>
