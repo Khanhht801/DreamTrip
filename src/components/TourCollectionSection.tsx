@@ -1,4 +1,4 @@
-import { ArrowUpRight, Calendar, Compass, Footprints, Users } from 'lucide-react';
+import { ArrowUpRight, Calendar, ChevronLeft, ChevronRight, Compass, Footprints, Users } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { LUXURY_EASE, LUXURY_VIEWPORT } from '../lib/motionConfig';
@@ -23,6 +23,7 @@ export default function TourCollectionSection({
   onSelectTour,
 }: TourCollectionSectionProps) {
   const tourSelectorRef = useRef<HTMLDivElement>(null);
+  const [carouselIndex, setCarouselIndex] = useState(0);
   const [filter, setFilter] = useState<TourDurationFilter>('all');
   const [selectedTourId, setSelectedTourId] = useState<string>(
     CURATED_TOURS[0].id
@@ -51,6 +52,7 @@ export default function TourCollectionSection({
     const selectedCard = selector?.querySelector<HTMLButtonElement>('[aria-pressed="true"]');
     if (selector && selectedCard) {
       selector.scrollTo({ left: selectedCard.offsetLeft, behavior: 'instant' });
+      setCarouselIndex(Array.from(selector.children).indexOf(selectedCard));
     }
   }, [filter, activeTour.id]);
 
@@ -60,8 +62,26 @@ export default function TourCollectionSection({
   );
   const activeLeg = activeTour.itinerary[safeLegIndex];
 
+  const handleTourScroll = () => {
+    const selector = tourSelectorRef.current;
+    if (!selector || !window.matchMedia('(max-width: 767px)').matches) return;
+    const cards = Array.from(selector.children) as HTMLButtonElement[];
+    const maxScroll = selector.scrollWidth - selector.clientWidth;
+    let nearestIndex = 0;
+    let nearestDistance = Infinity;
+    cards.forEach((card, index) => {
+      const distance = Math.abs(Math.min(card.offsetLeft, maxScroll) - selector.scrollLeft);
+      if (distance < nearestDistance) {
+        nearestDistance = distance;
+        nearestIndex = index;
+      }
+    });
+    setCarouselIndex(nearestIndex);
+  };
+
   const handleFilterChange = (nextFilter: TourDurationFilter) => {
     setFilter(nextFilter);
+    setCarouselIndex(0);
     const nextList =
       nextFilter === 'all'
         ? CURATED_TOURS
@@ -75,6 +95,15 @@ export default function TourCollectionSection({
   const handleSelectTourItem = (tourId: string) => {
     setSelectedTourId(tourId);
     setActiveLegIndex(0);
+    const selector = tourSelectorRef.current;
+    if (selector && window.matchMedia('(max-width: 767px)').matches) {
+      const index = visibleTours.findIndex((tour) => tour.id === tourId);
+      const card = selector.children[index] as HTMLButtonElement | undefined;
+      if (card) {
+        selector.scrollTo({ left: card.offsetLeft, behavior: 'instant' });
+        setCarouselIndex(index);
+      }
+    }
   };
 
   return (
@@ -135,70 +164,102 @@ export default function TourCollectionSection({
         </motion.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={LUXURY_VIEWPORT}
-            transition={{ duration: 0.95, ease: LUXURY_EASE }}
-            ref={tourSelectorRef}
-            role="group"
-            aria-label="Chọn hành trình"
-            className="tour-selector lg:col-span-5"
-          >
-            {visibleTours.map((tour, idx) => {
-              const isSelected = tour.id === activeTour.id;
-              return (
-                <motion.button
-                  key={tour.id}
+          <div className="min-w-0 lg:col-span-5">
+            <div className="mb-2 flex items-center justify-between gap-3 md:hidden">
+              <span className="text-xs font-body text-white/85">Vuốt để xem tour</span>
+              <div className="flex items-center gap-3">
+                <span className="text-xs font-body text-white/85 tabular-nums" aria-live="polite" aria-atomic="true">
+                  {Math.min(carouselIndex + 1, visibleTours.length)} / {visibleTours.length}
+                </span>
+                <button
                   type="button"
-                  initial={{ opacity: 0, y: 12 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={LUXURY_VIEWPORT}
-                  transition={{
-                    duration: 0.8,
-                    delay: idx * 0.06,
-                    ease: LUXURY_EASE,
-                  }}
-                  onClick={() => handleSelectTourItem(tour.id)}
-                  aria-pressed={isSelected}
-                  aria-controls="tour-details"
-                  className={`w-full text-left rounded-3xl p-4 sm:p-5 border transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
-                    isSelected
-                      ? 'liquid-glass-strong border-white/35 shadow-lg'
-                      : 'bg-white/6 hover:bg-white/12 border-white/15'
-                  }`}
+                  aria-label="Tour trước"
+                  aria-controls="tour-selector"
+                  disabled={carouselIndex === 0}
+                  onClick={() => handleSelectTourItem(visibleTours[carouselIndex - 1].id)}
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-white/30 bg-white/15 text-white cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-white"
                 >
-                  <div className="flex items-center justify-between gap-2 text-xs font-body text-white/75">
-                    <span>{tour.categoryLabel}</span>
-                    <span className="tabular-nums font-medium text-white/95">
-                      {tour.tariff}
-                    </span>
-                  </div>
-
-                  <div className="mt-1.5 flex items-center justify-between gap-3">
-                    <div>
-                      <h3 className="font-heading italic font-medium text-xl sm:text-[1.35rem] text-white leading-snug">
-                        {tour.title}
-                      </h3>
-                      <p className="mt-1 text-xs font-body font-light text-white/80">
-                        {tour.region} · {tour.pace}
-                      </p>
+                  <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  aria-label="Tour tiếp theo"
+                  aria-controls="tour-selector"
+                  disabled={carouselIndex >= visibleTours.length - 1}
+                  onClick={() => handleSelectTourItem(visibleTours[carouselIndex + 1].id)}
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-white/30 bg-white/15 text-white cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-white"
+                >
+                  <ChevronRight className="h-5 w-5" aria-hidden="true" />
+                </button>
+              </div>
+            </div>
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={LUXURY_VIEWPORT}
+              transition={{ duration: 0.95, ease: LUXURY_EASE }}
+              ref={tourSelectorRef}
+              id="tour-selector"
+              onScroll={handleTourScroll}
+              role="group"
+              aria-label="Chọn hành trình"
+              className="tour-selector"
+            >
+              {visibleTours.map((tour, idx) => {
+                const isSelected = tour.id === activeTour.id;
+                return (
+                  <motion.button
+                    key={tour.id}
+                    type="button"
+                    initial={{ opacity: 0, y: 12 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={LUXURY_VIEWPORT}
+                    transition={{
+                      duration: 0.8,
+                      delay: idx * 0.06,
+                      ease: LUXURY_EASE,
+                    }}
+                    onClick={() => handleSelectTourItem(tour.id)}
+                    aria-pressed={isSelected}
+                    aria-controls="tour-details"
+                    className={`w-full text-left rounded-3xl p-4 sm:p-5 border transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
+                      isSelected
+                        ? 'liquid-glass-strong border-white/35 shadow-lg'
+                        : 'bg-white/6 hover:bg-white/12 border-white/15'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2 text-xs font-body text-white/75">
+                      <span>{tour.categoryLabel}</span>
+                      <span className="tabular-nums font-medium text-white/95">
+                        {tour.tariff}
+                      </span>
                     </div>
 
-                    <span
-                      className={`h-8 w-8 rounded-full flex items-center justify-center shrink-0 transition-colors duration-150 ${
-                        isSelected
-                          ? 'bg-white text-black'
-                          : 'bg-white/12 text-white'
-                      }`}
-                    >
-                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                    </span>
-                  </div>
-                </motion.button>
-              );
-            })}
-          </motion.div>
+                    <div className="mt-1.5 flex items-center justify-between gap-3">
+                      <div>
+                        <h3 className="font-heading italic font-medium text-xl sm:text-[1.35rem] text-white leading-snug">
+                          {tour.title}
+                        </h3>
+                        <p className="mt-1 text-xs font-body font-light text-white/80">
+                          {tour.region} · {tour.pace}
+                        </p>
+                      </div>
+
+                      <span
+                        className={`h-8 w-8 rounded-full flex items-center justify-center shrink-0 transition-colors duration-150 ${
+                          isSelected
+                            ? 'bg-white text-black'
+                            : 'bg-white/12 text-white'
+                        }`}
+                      >
+                        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                      </span>
+                    </div>
+                  </motion.button>
+                );
+              })}
+            </motion.div>
+          </div>
 
           <motion.div
             initial={{ opacity: 0, y: 18 }}
